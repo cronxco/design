@@ -1,0 +1,8 @@
+{
+  "summary": "A stacked field with helper text, and a grouped toggle row.",
+  "rules": [
+    "12.5",
+    "11"
+  ],
+  "notes": "Jinja: add your CSRF field if the app uses one."
+}

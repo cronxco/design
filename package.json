@@ -1,0 +1,58 @@
+{
+  "name": "@cronxco/design",
+  "version": "0.1.0",
+  "description": "Spark design tokens, daisyUI themes, design rules and a read-only MCP server.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cronxco/design.git"
+  },
+  "bin": {
+    "cronx-design-mcp": "dist/mcp.mjs"
+  },
+  "exports": {
+    "./theme.css": "./dist/theme.css",
+    "./cdn.css": "./dist/cdn.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./glyphs.json": "./dist/glyphs.json"
+  },
+  "files": [
+    "dist",
+    "fonts",
+    "DESIGN_LANGUAGE.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs && esbuild mcp/server.mjs --bundle --platform=node --format=esm --target=node20 --outfile=dist/mcp.mjs --log-level=warning --banner:js=\"import{createRequire}from'node:module';const require=createRequire(import.meta.url);\"",
+    "test": "node --test test/*.test.mjs",
+    "prepack": "npm run build && npm test",
+    "prepublishOnly": "node -e \"if(require('./package.json').license==='UNLICENSED')throw Error('Choose a licence before publishing')\""
+  },
+  "peerDependencies": {
+    "daisyui": "^5",
+    "tailwindcss": "^4"
+  },
+  "peerDependenciesMeta": {
+    "daisyui": {
+      "optional": true
+    },
+    "tailwindcss": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@tailwindcss/cli": "^4.3.3",
+    "daisyui": "^5.8.3",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.3",
+    "zod": "^4.6.7"
+  }
+}

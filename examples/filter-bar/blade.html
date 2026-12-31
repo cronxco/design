@@ -1,0 +1,16 @@
+<form class="card bg-base-200">
+    <div class="card-body gap-3 p-4 sm:flex-row sm:items-end">
+        <label class="flex-1 text-sm">Search
+            <input type="search" class="input mt-1 w-full" wire:model.live.debounce.300ms="search">
+        </label>
+        <label class="text-sm">Status
+            <select class="select mt-1 w-full" wire:model.live="status">
+                <option value="">All</option>
+                @foreach ($statuses as $status)
+                    <option value="{{ $status }}">{{ $status }}</option>
+                @endforeach
+            </select>
+        </label>
+        <button type="button" class="btn btn-outline" wire:click="clearFilters">Clear filters</button>
+    </div>
+</form>

@@ -1,0 +1,8 @@
+<div class="space-y-3 py-12 text-center">
+    <x-icon :name="$icon" class="mx-auto size-12 text-base-content/70" aria-hidden="true" />
+    <h3 class="text-lg font-medium">{{ $title }}</h3>
+    <p class="text-base-content/70">{{ $message }}</p>
+    @if ($actionUrl)
+        <a href="{{ $actionUrl }}" class="btn btn-primary">{{ $actionLabel }}</a>
+    @endif
+</div>

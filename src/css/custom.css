@@ -1,0 +1,43 @@
+/* Anything a model wrote sits on the generated surface (DESIGN_LANGUAGE.md
+   §3.5): a diagonal spark-to-ember wash over the card ground with an ember
+   hairline. Text on it stays base-content. One per card; rows inside stay
+   plain. */
+.surface-generated {
+    background-color: var(--color-base-200);
+    background-image: linear-gradient(
+        to bottom right,
+        color-mix(
+            in oklab,
+            var(--color-spark) var(--generated-spark),
+            transparent
+        ),
+        color-mix(
+            in oklab,
+            var(--color-ember) var(--generated-ember),
+            transparent
+        )
+    );
+    border: 1px solid color-mix(in oklab, var(--color-ember) 30%, transparent);
+}
+
+@media (prefers-contrast: more) {
+    .surface-generated {
+        border-color: var(--color-ember);
+    }
+}
+
+/* The hero value colour (DESIGN_LANGUAGE.md §3.6): the card's domain ink
+   (`--hero-ink`, set by the card shell) in light mode, falling back to
+   base-content; the dark theme sets `--color-hero` to amber. */
+@utility text-hero {
+    color: var(--color-hero, var(--hero-ink, var(--color-base-content)));
+}
+
+/*
+ * Linked event cards in Flint briefings (design language §7.3): the card's
+ * domain tint at 9% mixed into base-100, so the fill stays opaque content,
+ * not glass. The card sets --card-tint to its domain's fill token.
+ */
+.surface-domain-tint {
+    background: color-mix(in oklab, var(--card-tint, transparent) 9%, var(--color-base-100));
+}

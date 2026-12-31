@@ -1,0 +1,48 @@
+# @cronxco/design
+
+Spark's tokens, daisyUI themes, glyph names and design rules, plus a read-only MCP server that serves them to agents.
+
+## Use it
+
+**Apps that build Tailwind** (`npm i -D @cronxco/design`):
+
+```css
+@import "tailwindcss";
+@import "@cronxco/design/theme.css";
+```
+
+`theme.css` also loads the daisyUI plugin, so remove the app's own `@plugin "daisyui"` block. Fonts are optional: import `@cronxco/design/fonts.css` to self-host them.
+
+**Apps that load daisyUI from a CDN**: load `dist/cdn.css` after daisyUI, at a pinned version. It is plain CSS and defines its own classes for the domain colours.
+
+**Spark iOS**: add this repository as a Swift package and `import CronxDesign`. Names are prefixed (`CronxColor`, `CronxPalette`, `CronxSpacing`, `CronxRadius`, `CronxGlyph`), so they can sit beside SparkUI's during the move.
+
+**Claude Code**, in `.mcp.json`:
+
+```json
+{ "mcpServers": { "design": { "command": "npx", "args": ["--no-install", "cronx-design-mcp"] } } }
+```
+
+| Tool | Use it for |
+| --- | --- |
+| `get_tokens` | A value, and the class to use for it |
+| `get_rules` | The rules for a component, by section or search |
+| `get_example` | Correct markup in Blade or Jinja |
+
+## Change it
+
+Edit only `tokens.json`, `glyphs.json`, `DESIGN_LANGUAGE.md`, `examples/` and `src/`. Then run:
+
+```sh
+npm run build
+npm test
+```
+
+Commit the regenerated `Sources/` and `Package.swift`. `dist/` is built when the package is packed.
+
+- Removing or renaming a token is a major version. Changing a value is a minor version.
+- Section numbers in `DESIGN_LANGUAGE.md` are part of the MCP interface. Do not reuse one.
+
+## Licences
+
+The bundled fonts are under the SIL Open Font License 1.1; the texts are in `fonts/`. Font Awesome files are not included, only icon names. The package itself has no licence yet, and `npm publish` stops until `license` is set in `package.json`.

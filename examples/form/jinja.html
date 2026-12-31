@@ -1,0 +1,12 @@
+<form class="space-y-6" method="post" action="{{ action }}">
+    <div>
+        <label for="name" class="text-sm font-medium">Name</label>
+        <input id="name" name="name" type="text" value="{{ name }}" class="input mt-1 w-full" aria-describedby="name-help">
+        <p id="name-help" class="mt-1 text-xs text-base-content/70">Shown at the top of each digest.</p>
+    </div>
+    <label class="flex items-center justify-between gap-3 rounded-box bg-base-200 p-3">
+        <span><span class="block font-medium">Daily digest</span><span class="block text-xs text-base-content/70">Sends one summary each morning.</span></span>
+        <input type="checkbox" name="digest" class="toggle toggle-primary" {{ 'checked' if digest }}>
+    </label>
+    <button type="submit" class="btn btn-primary">Save changes</button>
+</form>

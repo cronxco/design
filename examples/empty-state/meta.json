@@ -1,0 +1,7 @@
+{
+  "summary": "Says why a list is empty, with an action only when there is something to create.",
+  "rules": [
+    "12.8"
+  ],
+  "notes": "When a filter is hiding results, drop the button and write \"Try adjusting your filters\". Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+}

@@ -1,0 +1,8 @@
+{
+  "summary": "The surface for text a model wrote. One per card, with the glyph and the word Summary or Flint.",
+  "rules": [
+    "3.5",
+    "3.3"
+  ],
+  "notes": "Render the summary markdown to HTML and sanitise it before it reaches this template. A picked-out fact takes class=\"font-semibold text-highlight\". Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+}

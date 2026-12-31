@@ -1,0 +1,8 @@
+{
+  "summary": "A chip for a state the reader must act on. Healthy states are plain text.",
+  "rules": [
+    "12.9",
+    "12.7"
+  ],
+  "notes": "At most one chip per item. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+}

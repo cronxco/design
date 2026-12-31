@@ -1,0 +1,8 @@
+<div class="rounded-box bg-base-200 p-3">
+    <p class="text-xs font-semibold text-base-content/70">{{ label }}</p>
+    <p class="font-display text-2xl font-bold tabular-nums text-hero">{{ value }}<span class="text-sm text-base-content/70">{{ unit }}</span></p>
+    <p class="flex items-center gap-1 text-xs text-base-content/70">
+        <span class="{{ 'text-success' if is_good else 'text-error' }}">{{ icon('arrow-down' if delta < 0 else 'arrow-up', 'size-3') }}</span>
+        <span>{{ change }} {{ 'below' if delta < 0 else 'above' }} {{ window }} trend</span>
+    </p>
+</div>

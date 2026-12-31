@@ -1,0 +1,15 @@
+<form class="card bg-base-200" hx-get="{{ results_url }}" hx-target="#results" hx-trigger="input changed delay:300ms, change, submit">
+    <div class="card-body gap-3 p-4 sm:flex-row sm:items-end">
+        <label class="flex-1 text-sm">Search
+            <input type="search" name="q" value="{{ q }}" class="input mt-1 w-full">
+        </label>
+        <label class="text-sm">Status
+            <select name="status" class="select mt-1 w-full">
+                <option value="">All</option>
+                {% for s in statuses %}<option value="{{ s }}" {{ 'selected' if s == status }}>{{ s }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <a href="{{ clear_url }}" class="btn btn-outline">Clear filters</a>
+    </div>
+</form>

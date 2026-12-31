@@ -1,0 +1,10 @@
+{
+  "summary": "The shared card: eyebrow, optional title, hero value and one context line. The whole card is the link.",
+  "rules": [
+    "7.1",
+    "3.6",
+    "5.3",
+    "4"
+  ],
+  "notes": "domain is one of health, activity, money, media, knowledge, online, anomaly. Without a domain, leave the style attributes out. In Spark, use <x-block-card.shell>. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+}

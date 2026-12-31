@@ -1,0 +1,10 @@
+<li class="flex items-start gap-3 rounded-box bg-base-200 p-3">
+    <span class="mt-1 grid size-7.5 shrink-0 place-items-center rounded-field" style="color: var(--domain-{{ domain }}); background: color-mix(in oklab, currentColor 12%, transparent)">
+        {{ icon(glyph, 'size-4') }}
+    </span>
+    <div class="min-w-0 flex-1">
+        <p class="truncate font-medium">{{ title }}</p>
+        <p class="flex flex-wrap gap-x-3 text-sm text-base-content/70"><span>{{ meta }}</span><time datetime="{{ iso_time }}">{{ time }}</time></p>
+    </div>
+    <p class="shrink-0 font-semibold tabular-nums">{{ value }}</p>
+</li>

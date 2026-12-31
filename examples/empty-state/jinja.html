@@ -1,0 +1,6 @@
+<div class="space-y-3 py-12 text-center">
+    <div class="flex justify-center text-base-content/70">{{ icon(glyph, 'size-12') }}</div>
+    <h3 class="text-lg font-medium">{{ title }}</h3>
+    <p class="text-base-content/70">{{ message }}</p>
+    {% if action_url %}<a href="{{ action_url }}" class="btn btn-primary">{{ action_label }}</a>{% endif %}
+</div>
