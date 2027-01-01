@@ -420,7 +420,7 @@ Pick one pattern per card. Each has one implementation per platform, shared acro
 | **Ring** | A ratio with a known maximum: scores out of 100, energy out of 5 | A hero-sized ring view (`Gauge(value:in:)` with `.gaugeStyle(.accessoryCircularCapacity)` only in widgets and complications) | `<x-block-card.ring>` | The ring is the hero: centred, about 128pt on a card (64pt compact), with the number inside at hero size. Track at 15% fill. Every score out of 100 (sleep, readiness, activity) uses Ring at `compact` and `card` size, with a short tick at the provider's "excellent" threshold (85 for Oura). Never a ring without a maximum. In a `row`, the score is plain text (`66`), since a one-line row has no room for a ring. |
 | **Bar** | Progress or share: reading progress, contributors, popularity | `ProgressView` / `Gauge(value:in:)` with `.gaugeStyle(.linearCapacity)` | `<x-block-card.bar>` | Label and value as text too. **Against the mean** variant for values with no fixed maximum (sleep duration, steps, spend): a vertical marker labelled "Avg" sits at the 30-day mean, the track runs to about 1.5× the mean, and the difference is stated in text ("↑ 35m above 30d trend", in the 3.4 shape). |
 | **Stat grid** | 2–8 related fields of one record: set, reps, weight, RPE, rest | `StatGrid` (adaptive `Grid` or `ViewThatFits`) | `<x-block-card.stats>`: `grid grid-cols-[repeat(auto-fit,minmax(4rem,1fr))]` | Each cell centre-aligned, label above value, tabular figures, no dividers. One row when the fields fit; otherwise wrap to a second row (never more than two). Never shrink the type to fit. |
-| **Reading** | Separate facts to scan, each with its own source: front door, humidity, last brew. Use a stat grid instead when the fields belong to one record | `LabeledContent` rows, or a two-column `Grid` of tiles | `dl` with `divide-y`, or a `grid-cols-2` of tiles | Row: glyph, label, value trailing. Tile: glyph, with the label above the value. Glyph and value stay neutral until the reading needs attention. Dividers sit midway between rows: pad both sides equally, and use 15% of the text colour (`divide-current/15`), because `base-300` disappears in dark mode. See 12.11. |
+| **Reading** | Separate facts to scan, each with its own source: steps, next event, bank connection. Use a stat grid instead when the fields belong to one record | `LabeledContent` rows, or a two-column `Grid` of tiles | `dl` with `divide-y`, or a `grid-cols-2` of tiles | Row: glyph, label, value trailing. Tile: glyph, with the label above the value. Glyph and value stay neutral until the reading needs attention. Dividers sit midway between rows: pad both sides equally, and use 15% of the text colour (`divide-current/15`), because `base-300` disappears in dark mode. See 12.11. |
 | **Flow** | Money or values moving: transfers, FX, before → after, actor → target | `HStack` with `arrow.right` | `flex flex-col sm:flex-row` with `fas.arrow-down` / `fas.arrow-right` | Amounts in UI face, masked numbers as `••1234`. On a phone-width web layout the flow stacks and the arrow points down. |
 | **List** | Takeaways, receipt lines, checklists | `VStack` of rows | `ul` with `space-y-1` | Up to 5 in `card`, then "+N more". Real checkboxes only for tasks. |
 | **Image-led** | Album art (1:1), book cover (2:3), photo, bookmark hero (16:9) | `AsyncImage` in the body slot | `img` with `aspect-*` and `object-cover` | Aspect ratio comes from the kind. Placeholder is the kind's glyph on a 12% tint. Never tint artwork. |
@@ -693,7 +693,7 @@ A chip means "this state needs you". Everything else is text.
 
 ### 12.11 State screens
 
-A state screen answers "how is this now?" about one thing: a room, an appliance, the house, a balance, a day. It is for glancing first and adjusting second. Feeds, briefings and detail pages (12.2) keep their own patterns.
+A state screen answers "how is this now?" about one thing: a day, a balance, a trip, a goal. It is for glancing first and adjusting second. Feeds, briefings and detail pages (12.2) keep their own patterns.
 
 **Four zones, always in this order.** Leave out a zone that has nothing in it, but never reorder them, so the reader learns where to look.
 
@@ -704,13 +704,13 @@ A state screen answers "how is this now?" about one thing: a room, an appliance,
 | 3. Controls | Things the reader can change | Filled or outlined surfaces |
 | 4. Settings | Setup and rarely used options | One link, last |
 
-- **The headline is the finding, not the page's name.** "Nothing needs you", "Using 429 W", "3 to check". The navigation title already names the page. The line below adds the time or the detail: "Since 08:47", "Automations, Network and Presence". Write the headline so it still makes sense when the data is missing: "Not known", never a blank or a zero.
+- **The headline is the finding, not the page's name.** "Nothing needs you", "£240 left this week", "3 to check". The navigation title already names the page. The line below adds the time or the detail: "Since 08:47", "One overdue task and an expired bank connection". Write the headline so it still makes sense when the data is missing: "Not known", never a blank or a zero.
 - **Surface means you can operate it.** On a state screen, readings sit on the ground with hairline dividers and only controls have a surface. This is narrower than 5.3, which puts content on cards everywhere else. A reading row may still open its history when tapped.
 - **Neutral until it matters.** A reading takes a status colour only when it needs attention, on its glyph and its value together, and the value says why: "Offline", "2 can't run". When everything is normal, zone 2 has no colour.
-- **Show what applies now.** A row that has nothing to say is left out: no "Delay: none". Keep a row whose absence would raise a question, such as whether the front door is shut.
+- **Show what applies now.** A row that has nothing to say is left out: no "Delay: none". Keep a row whose absence would raise a question, such as whether the bank connection works.
 - **Mixed readings and controls** for one thing stay in their zones. Do not put a switch in a reading row.
 
-**The live slot.** Something in progress (a wash, a journey, a workout, a sync) takes one slot between zones 1 and 2: a glyph, what is happening, the time left and a progress bar. It appears when the thing starts and goes when it ends.
+**The live slot.** Something in progress (a journey, a workout, an import, a sync) takes one slot between zones 1 and 2: a glyph, what is happening, the time left and a progress bar. It appears when the thing starts and goes when it ends.
 
 - One item at a time, soonest to finish first. With more, add "+2 more", which opens the list. Never a carousel, because hidden panels go unseen.
 - Say the time left in words. Show the bar only when progress is known, never as a guess.
@@ -749,7 +749,7 @@ Decided by Will, 2027-01-01, for Spark and every other Cronx web app. iOS keeps 
 - One item is always marked, on detail pages as well: a receipt marks Money, and a past day marks Day. Match the section, not a single route name. Settings pages mark nothing in the menu, because they sit under the account menu.
 - Mark it with `aria-current="page"`, a `bg-current/12` fill and semibold text. (`base-300` is too close to the menu's own surface in dark mode.) In the bottom bar, use bold text and an amber bar. Never use colour alone.
 - On phones, a place inside More marks More.
-- A single long page, such as the design guide, lists its sections as the places. Mark the one being read with `aria-current="location"`, and close More when a link in it is used.
+- When the places are sections of one long page, as in the design guide, mark the one being read with `aria-current="location"`, and close More when a link in it is used.
 
 **Within a place**
 

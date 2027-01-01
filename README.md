@@ -2,7 +2,7 @@
 
 Spark's tokens, daisyUI themes, glyph names and design rules, plus a read-only MCP server that serves them to agents.
 
-**For people**: open [`docs/index.html`](docs/index.html) in a browser. It shows every component live in light and dark, with the colours, type, spacing and glyphs.
+**For people**: open [`docs/index.html`](docs/index.html) in a browser. It shows every component live in light and dark, with the colours, type, spacing and glyphs. [`docs/rules.html`](docs/rules.html) has every design rule in full.
 
 ## Use it
 
@@ -53,4 +53,4 @@ Change the version in a pull request with `npm version <major|minor|patch> --no-
 
 ## Licences
 
-The package is under the MIT licence. The bundled fonts (Comfortaa, Allo, PT Mono) are under the SIL Open Font License 1.1, with their texts in `fonts/`. `dist/THIRD_PARTY_LICENSES.txt` covers the packages bundled into the MCP server. The npm package includes Font Awesome icon names only. `docs/index.html` embeds icons from Font Awesome Free, under CC BY 4.0.
+The package is under the MIT licence. The bundled fonts (Comfortaa, Allo, PT Mono) are under the SIL Open Font License 1.1, with their texts in `fonts/`. `dist/THIRD_PARTY_LICENSES.txt` covers the packages bundled into the MCP server. The npm package includes Font Awesome icon names only. The guide in `docs/` embeds icons from Font Awesome Free, under CC BY 4.0.
