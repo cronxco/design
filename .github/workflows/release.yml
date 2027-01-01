@@ -1,0 +1,59 @@
+# Publishes to npm when the version in package.json on main is new, then tags it.
+# npm trusts this file by name (trusted publishing), so renaming it breaks releases.
+name: Release
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      new: ${{ steps.version.outputs.new }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: version
+        run: |
+          version=$(jq -er .version package.json)
+          status=$(curl -sS --retry 3 -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/@cronxco%2fdesign/$version")
+          case "$status" in
+            200) new=false ;;
+            404) new=true ;;
+            *) echo "::error::npm answered $status for version $version"; exit 1 ;;
+          esac
+          echo "Version $version, new: $new"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "new=$new" >> "$GITHUB_OUTPUT"
+  ci:
+    needs: check
+    if: needs.check.outputs.new == 'true'
+    uses: ./.github/workflows/ci.yml
+  publish:
+    needs: [check, ci]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      # Trusted publishing needs npm 11.5.1 or later, which comes with Node 24.
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, registry-url: 'https://registry.npmjs.org' }
+      - run: npm ci
+      - run: npm publish
+  # Swift packages are installed by tag. A separate job, so it can be re-run alone.
+  tag:
+    needs: [check, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - run: gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$VERSION" -f sha="$GITHUB_SHA"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.check.outputs.version }}

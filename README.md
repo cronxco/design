@@ -44,6 +44,10 @@ Commit the regenerated `Sources/` and `Package.swift`. `dist/` is built when the
 - Removing or renaming a token is a major version. Changing a value is a minor version.
 - Section numbers in `DESIGN_LANGUAGE.md` are part of the MCP interface. Do not reuse one.
 
+## Release it
+
+Change the version in a pull request with `npm version <major|minor|patch> --no-git-tag-version`. When it merges to `main`, `release.yml` runs the checks, publishes to npm and adds the matching Git tag. Merges that leave the version alone publish nothing.
+
 ## Licences
 
 The package is under the MIT licence. The bundled fonts (Comfortaa, Allo, PT Mono) are under the SIL Open Font License 1.1, with their texts in `fonts/`. `dist/THIRD_PARTY_LICENSES.txt` covers the packages bundled into the MCP server. Font Awesome files are not included, only icon names.
