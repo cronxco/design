@@ -1,5 +1,5 @@
 <div role="group" aria-label="{{ $label }}" class="join">
     @foreach ($views as $value => $name)
-        <button type="button" wire:click="$set('view', '{{ $value }}')" @class(['btn join-item h-11', 'font-medium' => $view !== $value, 'bg-current/12 font-bold' => $view === $value]) aria-pressed="{{ $view === $value ? 'true' : 'false' }}">{{ $name }}</button>
+        <button type="button" wire:click="$set('view', @js($value))" @class(['btn join-item h-11', 'font-medium' => $view !== $value, 'bg-current/12 font-bold' => $view === $value]) aria-pressed="{{ $view === $value ? 'true' : 'false' }}">{{ $name }}</button>
     @endforeach
 </div>

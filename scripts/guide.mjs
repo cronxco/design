@@ -34,6 +34,8 @@ const trusted = (d) => Object.fromEntries(Object.entries(d).map(([k, v]) => [k, 
 const render = (name) => {
   const { data, wrap = '', tag = 'div' } = samples[name]
   return `<${tag} class="${wrap}">${data.map((d) => env.renderString(examples.get(name).jinja, trusted(d))).join('\n')}</${tag}>`
+    // The guide has its own h1, so a page title in a preview sits below the component's heading.
+    .replace(/<h1\b/g, '<div role="heading" aria-level="4"').replaceAll('</h1>', '</div>')
 }
 // Each preview appears twice, so ids in the dark copy need their own names.
 const darkIds = (html) => html.replace(/\b(id|for|aria-describedby|popovertarget)="([^"]+)"/g, '$1="$2-dark"')
