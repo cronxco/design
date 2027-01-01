@@ -87,6 +87,19 @@ public enum CronxGlyph: String, CaseIterable, Sendable {
     case increase
     case decrease
     case steady
+    case menu
+    case bookmark
+    case map
+    case admin
+    case version
+    case colour
+    case typography
+    case glyph
+    case component
+    case principle
+    case spacing
+    case checklist
+    case install
     case home
     case day
     case explore
@@ -183,6 +196,19 @@ public enum CronxGlyph: String, CaseIterable, Sendable {
         case .increase: "arrow-up"
         case .decrease: "arrow-down"
         case .steady: "arrow-right"
+        case .menu: "bars"
+        case .bookmark: "bookmark"
+        case .map: "map"
+        case .admin: "shield-halved"
+        case .version: "code-branch"
+        case .colour: "palette"
+        case .typography: "font"
+        case .glyph: "icons"
+        case .component: "puzzle-piece"
+        case .principle: "lightbulb"
+        case .spacing: "ruler-combined"
+        case .checklist: "list-check"
+        case .install: "download"
         case .home: "house"
         case .day: "sun"
         case .explore: "compass"

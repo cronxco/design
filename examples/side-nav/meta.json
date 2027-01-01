@@ -1,0 +1,8 @@
+{
+  "summary": "The main menu from 768px up: a labelled icon rail on tablets, a full sidebar on desktops.",
+  "rules": [
+    "12.12",
+    "6"
+  ],
+  "notes": "Mark the item for the section the page belongs to, including on its detail pages. Without `data-expanded` the desktop sidebar is the same rail as on tablets. Save the reader's choice and render the attribute from it, so the page does not jump. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+}

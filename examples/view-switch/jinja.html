@@ -1,0 +1,4 @@
+<nav aria-label="{{ label }}" class="join">
+    {% for v in views %}<a href="{{ v.url }}" class="btn join-item h-11 {{ 'bg-current/12 font-bold' if v.current else 'font-medium' }}"{% if v.current %} aria-current="true"{% endif %}>{{ v.name }}</a>
+    {% endfor %}
+</nav>

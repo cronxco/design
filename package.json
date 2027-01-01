@@ -1,6 +1,6 @@
 {
   "name": "@cronxco/design",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Spark design tokens, daisyUI themes, design rules and a read-only MCP server.",
   "license": "MIT",
   "type": "module",

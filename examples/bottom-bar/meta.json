@@ -1,0 +1,8 @@
+{
+  "summary": "The primary places on phones, with More for the rest of the menu.",
+  "rules": [
+    "12.12",
+    "6"
+  ],
+  "notes": "Built on daisyUI's Dock. More is a native popover, so it needs no script and closes on Escape or a tap outside. Mark More with `aria-current=\"true\"` when the page is one of the places inside it. Leave `more` empty when the app has five or fewer places, and add the version number to the account menu. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+}

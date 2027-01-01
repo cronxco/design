@@ -1,0 +1,42 @@
+<header class="sticky top-0 z-30 flex h-16 items-center gap-1 border-b border-base-300 bg-base-200 px-4">
+    <a href="{{ $homeUrl }}" class="flex min-h-11 flex-1 items-center font-display text-2xl font-bold">{{ $appName }}</a>
+    @if ($hasSearch)
+    <button type="button" class="btn btn-ghost h-11 min-w-11 px-3" aria-label="Search" wire:click="$dispatch('spotlight.toggle')">
+        <x-icon name="fas.magnifying-glass" class="size-5" aria-hidden="true" />
+        <span class="hidden lg:inline">Search</span>
+    </button>
+    @endif
+    @isset($addUrl)
+    <a href="{{ $addUrl }}" class="btn btn-ghost btn-square size-11" aria-label="{{ $addLabel }}" wire:navigate>
+        <x-icon name="fas.plus" class="size-5" aria-hidden="true" />
+    </a>
+    @endisset
+    @isset($notificationsUrl)
+    <a href="{{ $notificationsUrl }}" class="btn btn-ghost btn-square size-11" aria-label="Notifications{{ $unread ? ', ' . $unread . ' unread' : '' }}" wire:navigate>
+        <span class="indicator">
+            @if ($unread)
+                <span class="indicator-item badge badge-info badge-xs">{{ $unread }}</span>
+            @endif
+            <x-icon name="fas.bell" class="size-5" aria-hidden="true" />
+        </span>
+    </a>
+    @endisset
+    @isset($accountLinks)
+    <details class="dropdown dropdown-end">
+        <summary class="btn btn-ghost btn-square size-11" aria-label="Account">
+            <span class="grid size-8 place-items-center rounded-full bg-accent text-xs text-accent-content">{{ $initials }}</span>
+        </summary>
+        <ul class="menu dropdown-content z-40 mt-2 w-56 rounded-box border border-base-300 bg-base-100">
+            @foreach ($accountLinks as $link)
+                <li><a href="{{ $link['url'] }}" class="min-h-11 items-center" wire:navigate>{{ $link['label'] }}</a></li>
+            @endforeach
+            <li>
+                <form method="POST" action="{{ $logoutUrl }}" class="p-0">
+                    @csrf
+                    <button type="submit" class="min-h-11 w-full px-3 text-start">Log out</button>
+                </form>
+            </li>
+        </ul>
+    </details>
+    @endisset
+</header>

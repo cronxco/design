@@ -1,0 +1,8 @@
+{
+  "summary": "A row of links under the page header, one for each page of a section.",
+  "rules": [
+    "12.12",
+    "12.6"
+  ],
+  "notes": "Each link is a real address. On phones the row scrolls and fades at the edge; scroll the current link into view when the page loads."
+}

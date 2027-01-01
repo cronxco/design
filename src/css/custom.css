@@ -46,3 +46,19 @@ html {
 .surface-domain-tint {
     background: color-mix(in oklab, var(--card-tint, transparent) 9%, var(--color-base-100));
 }
+
+/* The bottom bar (DESIGN_LANGUAGE.md §12.12): daisyUI's Dock on the control
+   surface, with the current place marked in amber. The bold label carries the
+   same meaning, because amber on a light ground is too faint alone. */
+.dock {
+    background-color: var(--color-base-200);
+}
+.dock > [aria-current]::after {
+    color: var(--color-primary);
+}
+.dock > [aria-current] .dock-label {
+    font-weight: 700;
+}
+.dock .dock-label {
+    font-size: 0.75rem;
+}
