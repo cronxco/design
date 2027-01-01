@@ -557,7 +557,7 @@ How whole screens are put together. The web examples use maryUI components; the 
 
 ### 12.1 Page headers
 
-Every web page starts with `<x-header title subtitle separator>`. The subtitle is one sentence. Actions sit in its `actions` slot: at most one `btn-primary`, the rest `btn-outline` or `btn-ghost`. Below `sm`, more than one action collapses into an `<x-dropdown>` behind a `btn-ghost btn-sm` with `fas.ellipsis-vertical`.
+Every web page starts with `<x-header title subtitle separator>`. The title is the page's only `h1` and also names the browser tab ("Money - Spark"). The subtitle is one sentence. Actions sit in its `actions` slot: at most one `btn-primary`, the rest `btn-outline` or `btn-ghost`. Below `sm`, more than one action collapses into an `<x-dropdown>` behind a `btn-ghost btn-sm` with `fas.ellipsis-vertical`.
 
 On iOS the header is `.navigationTitle` with a `.toolbar`: at most one prominent action, the rest in a `Menu` behind `fas.ellipsis-vertical`, the same More glyph as the web (Will, 2026-10-31).
 
@@ -576,7 +576,13 @@ A detail page (an event, object, block or integration) shows what the reader cam
 ```blade
 <div class="flex flex-col lg:flex-row gap-4 lg:gap-6">
     <div class="flex-1 space-y-4 lg:space-y-6">
-        <x-header :title="$event->display_name" separator>
+        {{-- The way back: one link to the fixed parent (12.12) --}}
+        <a href="{{ $parentUrl }}" wire:navigate class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-highlight hover:underline">
+            <x-icon name="fas.arrow-left" class="size-4" aria-hidden="true" />
+            {{ $parentName }}
+        </a>
+        <x-header separator>
+            <x-slot:title><h1>{{ $event->display_name }}</h1></x-slot:title>
             <x-slot:actions>
                 <x-button wire:click="toggleSidebar" class="btn-ghost btn-sm" aria-label="Show details">
                     <x-icon name="fas.sliders" class="size-4" />
@@ -591,7 +597,6 @@ A detail page (an event, object, block or integration) shows what the reader cam
                     <x-icon name="fas.heart" class="size-5 text-domain-health" aria-hidden="true" />
                 </div>
                 <div class="flex-1 min-w-0 text-center sm:text-left">
-                    <h2 class="text-xl sm:text-2xl lg:text-3xl font-bold">Resting heart rate</h2>
                     <div class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-hero tabular-nums">
                         52<span class="text-xl sm:text-2xl lg:text-3xl font-bold text-base-content/70">bpm</span>
                     </div>
@@ -615,7 +620,7 @@ A detail page (an event, object, block or integration) shows what the reader cam
 ```
 
 - The **detail hero centres on phones** and is leading-aligned from `sm` up (`text-center sm:text-left`, `items-center sm:items-start`, `justify-center sm:justify-start`). On iOS the detail hero centres in a compact horizontal size class and is leading-aligned in regular. Cards elsewhere stay leading-aligned (7.1).
-- The title sits above the value. The value uses the detail scale from 4 and the hero colour from 3.6.
+- The title is the page header on the web, so the hero does not repeat it. It sits above the value. The value uses the detail scale from 4 and the hero colour from 3.6.
 - The drawer is closed by default (`$showSidebar = false`). In it, the activity timeline is open and technical metadata is closed.
 - On iOS the same split is a scroll view of content surfaces, with an inspector sheet of `InspectorRow`s opened from `SparkIcon.technicalDetail` (`fas.sliders`) in the toolbar, the same glyph as the web's drawer button.
 - **Tags stay on the page (Will, 2026-10-31).** They are links the reader acts on (7.5), so they sit in the main view after related items, not in the drawer or inspector.
@@ -651,7 +656,9 @@ Descriptions under toggles and radios use `text-xs text-base-content/70`, not `/
 
 - **Tables** (web): `overflow-x-auto` around `table table-zebra`. The first column holds the main information in `font-medium` with metadata below in `text-sm text-base-content/70`. Actions are right-aligned `btn-ghost btn-sm` glyph buttons with an `aria-label`. No badges for categories; write them as text.
 - **Lists** (iOS): `List` with `row` cards, or a `LazyVStack` of rows on a content surface.
-- **View modes** (cards, table, list) of the same data use `<x-tabs>` with a label and glyph on each tab bound with `wire:model` to a property marked `#[Url]` (or `#[Session]`), so the choice survives a refresh. On iOS, a segmented `Picker`. Tabs never navigate between different pages.
+- **View modes** (cards, table, list) of the same data use a compact switch of two to four options, bound to a property marked `#[Url]`, so the choice survives a refresh and can be linked to. On iOS, a segmented `Picker`. (This replaces the earlier rule that used `<x-tabs>` for views: Will, 2027-01-01.)
+- **Separate subjects are separate pages**, linked from a section row under the header (12.12). Money's Budgets and Spending are pages; Cards and Table are views.
+- **Setup never sits beside content.** Cookies, API keys and similar tools go behind the page's Settings action.
 
 ### 12.7 Status lists
 
@@ -678,7 +685,7 @@ A chip means "this state needs you". Everything else is text.
 
 ### 12.10 Responsive web layout
 
-- Design for the phone first, then add `sm:` (640px) and `lg:` (1024px) enhancements.
+- Design for the phone first, then add `sm:` (640px) and `lg:` (1024px) enhancements. The app's menu also changes at `md:` (768px): see 12.12.
 - Stacks become rows at `sm`: `flex flex-col sm:flex-row`. Directional arrows follow: `fas.arrow-down` with `sm:hidden`, `fas.arrow-right` with `hidden sm:block`.
 - Inline metadata wraps on its own gap (9). There are no separators to hide.
 - Drawers are `w-11/12` on phones and `lg:w-1/3` wider.
@@ -710,6 +717,87 @@ A state screen answers "how is this now?" about one thing: a room, an appliance,
 - On iOS, the same item can also be a Live Activity. Use the same words in both places.
 
 **Headings inside a zone** are `base-content`, never a status or domain colour.
+
+### 12.12 Web navigation
+
+Decided by Will, 2027-01-01, for Spark and every other Cronx web app. iOS keeps its native tab bar.
+
+**One menu, three shapes.** An app defines its menu once and draws it to suit the width. The places, their order, names and glyphs never change between shapes.
+
+| Width | Menu | Top bar |
+|---|---|---|
+| Below 768px | Bottom bar: up to four primary places, then More | Search, add, notifications, account |
+| 768px to 1023px | Icon rail, with the name under each icon | The same |
+| 1024px and up | Full sidebar, which the reader may collapse to the rail | The same, with the word "Search" shown |
+
+**The menu**
+
+- **Primary places come first**, with no heading: the three or four the reader uses most. Everything else goes in one or two named groups. Spark's are Day, Flint, Money and Bookmarks, then Explore: Tasks & Projects, Metrics, Map, Media and Tags.
+- **One item per place.** Dates, views and filters of a place are controls on its page. Yesterday, Today and Tomorrow are a switch at the top of Day, beside the date picker, and Day always opens on today.
+- **The foot holds Admin**, for those who have it, **and the app's version number**, for everyone. The version links to what changed: in Spark, Updates. On phones both are at the end of More.
+- An app with five or fewer places puts them all in the bottom bar and has no More. Its version number then goes in the account menu.
+- Actions are not places. Log Activity is the top bar's add button, not a menu item.
+
+**The top bar**
+
+- It holds the app's name, search, add, notifications and the account menu, in that order, at every width.
+- **Settings has one home: the account menu.** In Spark that includes Integrations and Updates. Keyboard shortcuts help is there too.
+- Search finds every place in the menu, under the same name.
+
+**Where am I?**
+
+- One item is always marked, on detail pages as well: a receipt marks Money, and a past day marks Day. Match the section, not a single route name. Settings pages mark nothing in the menu, because they sit under the account menu.
+- Mark it with `aria-current="page"`, a `bg-current/12` fill and semibold text. (`base-300` is too close to the menu's own surface in dark mode.) In the bottom bar, use bold text and an amber bar. Never use colour alone.
+- On phones, a place inside More marks More.
+
+**Within a place**
+
+- **Section row**: links under the page header, one for each page of the place. Each has its own address. Aim for six or fewer. On phones the row scrolls, fades at the edge and brings the current link into view.
+- **View switch**: two to four ways to show the same data (12.6).
+- A reload, a shared link and the back button all return to the same page and view.
+
+**The way back**
+
+- A detail page has one link above its title, to a fixed parent. It does not depend on how the reader arrived, so it works from a shared link. There are no breadcrumbs.
+- The title is the record's own name, never "Event Details".
+
+| Record | Parent |
+|---|---|
+| Event | Its day |
+| Block | Its event |
+| Account, receipt | Money |
+| Metric | Metrics |
+| Place | Map |
+| Media item | Media |
+| Tag | Tags |
+| Integration | Integrations |
+
+Objects and people have no list page yet, so they have no parent link and mark nothing in the menu.
+
+**The shell**
+
+```blade
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+...
+<body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-base-100 focus:p-3">Skip to content</a>
+    {{-- top-bar example --}}
+    <div class="flex">
+        {{-- side-nav example: hidden below md --}}
+        <main id="main" tabindex="-1" class="min-w-0 flex-1 p-4 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-4 lg:p-6">
+            {{ $slot }}
+        </main>
+    </div>
+    {{-- bottom-bar example: hidden from md up --}}
+</body>
+```
+
+- `viewport-fit=cover` makes room for the iPhone home bar. Never turn off zoom.
+- The bottom padding keeps content clear of the bottom bar. Floating buttons sit above the bar too.
+- Every target in the top bar, menu and bottom bar is at least 44 × 44px.
+- Every icon has a visible name or an `aria-label`. All of it works from the keyboard.
+
+Markup: the `top-bar`, `side-nav`, `bottom-bar`, `section-nav`, `view-switch` and `detail-header` examples.
 
 ## 13. What to remove
 
@@ -758,11 +846,14 @@ Things in the current code that break these rules, for the convergence threads t
 6. **Raw durations**: the compact API sends `formatted_value` unchanged for `sleep_stage` and `duration`, so iOS can show seconds. Format on the client (9).
 7. **Web custom layouts draw the whole card** on `dev`. spark#1284 moves all 64 onto `<x-block-card.shell>` (7.4); until it merges, the old chrome is still live. That PR also sets `online` to neutral, which changes to ocean (3.2).
 8. **iOS references and tags have no peek card.** `EntityRefChip` and `TagChip` either navigate on tap or show only a context menu, and `EntityRefChip` sits on glass. Add the tap-to-peek popover and use the reference shape from 7.5.
+9. **Spark web navigation predates 12.12.** The menu is one flat list of 16 items in a drawer on phones. Money, Bookmarks and most detail pages mark nothing, and past dates mark Yesterday. Most tab choices are lost on reload, and detail pages are titled "Event Details". Zoom is turned off. maryUI's `<x-header>` draws its title in a `div`, so pages have no `h1` unless the title slot holds one.
 
 ## 15. Checklist for a new screen
 
 - [ ] One subject, one hero, one primary action.
 - [ ] Web: `<x-header>` with a one-sentence subtitle. iOS: navigation title and toolbar.
+- [ ] Web: the menu marks where the reader is, the browser tab names the page, and detail pages link to their parent (12.12).
+- [ ] Web: the page and view are in the address, so a reload returns to them (12.6).
 - [ ] Detail pages keep technical detail in a drawer or inspector (12.2), and the hero centres on phones.
 - [ ] Hero value uses the detail or card scale (4) and `text-hero` / `sparkHero` (3.6). Units at about 55%.
 - [ ] Cards are flat content surfaces: no shadows, no lift, no borders except one featured section, and never a coloured edge on one side (5.3).
@@ -774,7 +865,7 @@ Things in the current code that break these rules, for the convergence threads t
 - [ ] No text fainter than `base-content/70` / `.secondary`.
 - [ ] Chips only for states that need action (12.9).
 - [ ] No `·` or `§` dividers (9).
-- [ ] Spacing from the 5.1 table, headings in order (h2 → h3).
+- [ ] Spacing from the 5.1 table, headings in order (h1 → h2 → h3).
 - [ ] Filters collapse on phones and stay open on desktop (12.4). Form controls have visible labels (12.5).
 - [ ] Empty, loading, missing and very large values all designed (9, 10, 12.8).
 - [ ] The accessibility checks in 11 pass in both themes.

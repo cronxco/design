@@ -36,7 +36,7 @@ const render = (name) => {
   return `<${tag} class="${wrap}">${data.map((d) => env.renderString(examples.get(name).jinja, trusted(d))).join('\n')}</${tag}>`
 }
 // Each preview appears twice, so ids in the dark copy need their own names.
-const darkIds = (html) => html.replace(/\b(id|for|aria-describedby)="([^"]+)"/g, '$1="$2-dark"')
+const darkIds = (html) => html.replace(/\b(id|for|aria-describedby|popovertarget)="([^"]+)"/g, '$1="$2-dark"')
 const component = (name) => {
   const e = examples.get(name), html = render(name)
   return { ...e, title: name.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()), light: safe(html), dark: safe(darkIds(html)), links: e.rules.map(ruleLink), note: safe(marked.parseInline(e.notes.replace(/ ?Jinja: `icon\(.*$/, '').replace(/<[^>]+>/g, '`$&`'))) }

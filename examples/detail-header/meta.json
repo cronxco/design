@@ -1,0 +1,8 @@
+{
+  "summary": "One link to the record's parent, then the record's own name as the page title.",
+  "rules": [
+    "12.12",
+    "12.2"
+  ],
+  "notes": "The parent is fixed for each type of record and does not depend on how the reader arrived. Leave the link out when a type has no parent. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+}

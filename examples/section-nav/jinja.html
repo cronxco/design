@@ -1,0 +1,4 @@
+<nav aria-label="{{ section_name }}" class="tabs tabs-border flex-nowrap overflow-x-auto pe-10 mask-r-from-90% md:mask-none">
+    {% for page in pages %}<a href="{{ page.url }}" class="tab h-11 shrink-0 text-base-content/70 aria-[current=page]:font-semibold aria-[current=page]:text-base-content{% if page.current %} tab-active{% endif %}"{% if page.current %} aria-current="page"{% endif %}>{{ page.label }}</a>
+    {% endfor %}
+</nav>
