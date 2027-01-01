@@ -92,6 +92,14 @@ public enum CronxGlyph: String, CaseIterable, Sendable {
     case map
     case admin
     case version
+    case colour
+    case typography
+    case glyph
+    case component
+    case principle
+    case spacing
+    case checklist
+    case install
     case home
     case day
     case explore
@@ -193,6 +201,14 @@ public enum CronxGlyph: String, CaseIterable, Sendable {
         case .map: "map"
         case .admin: "shield-halved"
         case .version: "code-branch"
+        case .colour: "palette"
+        case .typography: "font"
+        case .glyph: "icons"
+        case .component: "puzzle-piece"
+        case .principle: "lightbulb"
+        case .spacing: "ruler-combined"
+        case .checklist: "list-check"
+        case .install: "download"
         case .home: "house"
         case .day: "sun"
         case .explore: "compass"

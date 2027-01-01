@@ -749,6 +749,7 @@ Decided by Will, 2027-01-01, for Spark and every other Cronx web app. iOS keeps 
 - One item is always marked, on detail pages as well: a receipt marks Money, and a past day marks Day. Match the section, not a single route name. Settings pages mark nothing in the menu, because they sit under the account menu.
 - Mark it with `aria-current="page"`, a `bg-current/12` fill and semibold text. (`base-300` is too close to the menu's own surface in dark mode.) In the bottom bar, use bold text and an amber bar. Never use colour alone.
 - On phones, a place inside More marks More.
+- A single long page, such as the design guide, lists its sections as the places. Mark the one being read with `aria-current="location"`, and close More when a link in it is used.
 
 **Within a place**
 

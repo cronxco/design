@@ -19,7 +19,7 @@
             <h2 class="px-3 pt-2 pb-1 text-sm font-semibold text-base-content/70">{{ $group['label'] }}</h2>
         @endif
         @foreach ($group['items'] as $item)
-            <a href="{{ $item['url'] }}" class="flex min-h-11 items-center gap-3 rounded-field px-3 hover:bg-current/6 aria-[current=page]:bg-current/12 aria-[current=page]:font-semibold" @if ($item['current']) aria-current="page" @endif wire:navigate>
+            <a href="{{ $item['url'] }}" class="flex min-h-11 items-center gap-3 rounded-field px-3 hover:bg-current/6 aria-[current]:bg-current/12 aria-[current]:font-semibold" @if ($item['current']) aria-current="page" @endif wire:navigate>
                 <x-icon :name="$item['icon']" class="size-5" aria-hidden="true" />
                 {{ $item['label'] }}
             </a>

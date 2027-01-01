@@ -37,11 +37,11 @@ const render = (name) => {
     // The guide has its own h1, so a page title in a preview sits below the component's heading.
     .replace(/<h1\b/g, '<div role="heading" aria-level="4"').replaceAll('</h1>', '</div>')
 }
-// Each preview appears twice, so ids in the dark copy need their own names.
-const darkIds = (html) => html.replace(/\b(id|for|aria-describedby|popovertarget)="([^"]+)"/g, '$1="$2-dark"')
+// Each preview appears twice, and the page's own menus use the same components, so ids in previews need their own names.
+const ids = (html, theme) => html.replace(/\b(id|for|aria-describedby|popovertarget)="([^"]+)"/g, `$1="$2-${theme}"`)
 const component = (name) => {
   const e = examples.get(name), html = render(name)
-  return { ...e, title: name.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()), light: safe(html), dark: safe(darkIds(html)), links: e.rules.map(ruleLink), note: safe(marked.parseInline(e.notes.replace(/ ?Jinja: `icon\(.*$/, '').replace(/<[^>]+>/g, '`$&`'))) }
+  return { ...e, title: name.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()), light: safe(ids(html, 'light')), dark: safe(ids(html, 'dark')), links: e.rules.map(ruleLink), note: safe(marked.parseInline(e.notes.replace(/ ?Jinja: `icon\(.*$/, '').replace(/<[^>]+>/g, '`$&`'))) }
 }
 
 const hex = (v) => (v.startsWith('#') ? v : `#${parse(v).rgb.map((x) => Math.round(Math.min(1, Math.max(0, x)) * 255).toString(16).padStart(2, '0')).join('')}`)
@@ -68,8 +68,20 @@ if (principles.length < 5 || !checklist.length || scale.length !== Object.keys(t
 const use = marked.parse(read('README.md').match(/## Use it\n([^]*?)\n## /)[1]).replace(/<pre>/g, '<pre class="overflow-x-auto rounded-box bg-base-200 p-4 text-sm">').replace(/<table>/g, '<table class="table">')
 const fonts = source.type.fonts.map((f) => `@font-face{font-family:"${f.family}";src:url(data:font/woff2;base64,${readFileSync(root + f.file).toString('base64')}) format("woff2");font-weight:${f.weight};font-style:${f.style};font-display:swap}`).join('\n')
 
+// The guide's own shell is the package's navigation (12.12). Its places are the sections of this one page, in page order.
+const place = ([id, label, concept]) => ({ url: `#${id}`, label, glyph: glyphs.icons[concept], current: false })
+const primary = [['colour', 'Colour', 'colour'], ['type', 'Type', 'typography'], ['glyphs', 'Glyphs', 'glyph'], ['components', 'Components', 'component']].map(place)
+const guidance = { label: 'Guidance', entries: [['principles', 'Principles', 'principle'], ['space', 'Space', 'spacing'], ['checklist', 'Checklist', 'checklist'], ['use', 'Use it', 'install']].map(place) }
+const version = { version: JSON.parse(read('package.json')).version, version_url: 'https://github.com/cronxco/design/commits/main' }
+const shell = (name, data) => safe(env.renderString(examples.get(name).jinja, data))
+
 const page = env.render('page.njk', {
   groups: groups.map((g) => ({ ...g, items: g.items.map(component) })),
+  shell: {
+    top: shell('top-bar', { home_url: '#top', app_name: 'Cronx design' }),
+    side: shell('side-nav', { expanded: true, groups: [{ entries: primary }, guidance], foot_items: [], ...version }),
+    bottom: shell('bottom-bar', { primary, more: [guidance], ...version }),
+  },
   hero: { live: safe(render('live-slot')), tiles: safe(render('reading-tile')), rows: safe(render('reading-row')) },
   roles, domain, ramp, principles, checklist, scale, rulesUrl,
   spacing: source.spacing.tokens, radius: source.radius.tokens,
