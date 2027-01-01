@@ -81,9 +81,11 @@ Use semantic tokens, never raw ramp steps or system colours (`Color.red`, `text-
 |---|---|---|
 | `primary` (spark-5 amber) | The one action on a screen, the active tab, progress, hero values in dark mode | A **fill** in light mode. Never text on a light ground (1.6:1). Text on it is `primary-content` / `sparkOnAccent`. In dark mode it is also the hero value colour (3.6). |
 | `accent` (ocean-5 light, sky-3 dark) | Links outside running prose, disclosure controls ("See the week", "Editorial note"), quiet emphasis | Reads as text in both themes (8:1+). On iOS, `Color.sparkLink` (Will, 2026-11-05). A link inside a sentence takes `highlight` instead (3.3). |
-| `success`, `warning`, `error`, `info` | Status that needs a reaction | Fills in light mode, text only in dark. Pair with a glyph and words. |
+| `success`, `warning`, `error`, `info` | Status that needs a reaction | Fills in light mode, text only in dark. Pair with a glyph and words. For status text in light mode, `warning` and `error` have an ink: `text-warning-ink`, `text-error-ink`. |
 | Domain tints | Which part of life a thing belongs to | One per domain; see 3.2. |
 | `mood-2` … `mood-10` | Check-in scores | Fills only. Position and label carry the value. |
+
+**Warning is mauve in every Cronx app (Will, 2027-01-01)**, Home Assistant included: `#b16c89` as a fill, `#854060` as text in light mode and `#d2abbb` in dark. Orange (ember) means activity, so it is never a warning. The hue is quiet, so a warning always says what is wrong in words.
 
 **Secondary text** is `text-base-content/70` on the web and `.secondary` on iOS. That is the faintest any text may be: `/70` passes 4.5:1 in both themes, `/50` does not. `/50` and `/40` (and `.tertiary` on iOS) are allowed only for decorative glyphs that have a text label beside them.
 
@@ -101,7 +103,7 @@ The platforms disagree today. iOS uses palette steps (money is amber, media is c
 | media | `fas.circle-play` | flame-5 `#EE6352` | flame-7 `#B02411` (6.6:1) | flame-5 (5.7:1) |
 | knowledge | `fas.book` | sky-5 `#3f88c5` | sky-6 `#316ea1` (5.3:1) | sky-3 `#8db9dd` (8.8:1) |
 | online | `fas.globe` | ocean-5 `#244f83` in light, sky-3 `#8db9dd` in dark (the `accent` token) | ocean-5 (8.1:1) | sky-3 (8.8:1) |
-| anomaly | `fas.triangle-exclamation` | warning `#b16c89` | `base-content` (no step clears 4.5:1) | warning-dark `#d2abbb` |
+| anomaly | `fas.triangle-exclamation` | warning `#b16c89` | `base-content` (the glyph carries the hue) | warning-dark `#d2abbb` |
 
 Contrast figures are against `ash-1` in light and `slate-5` in dark. Online shares the `accent` hue with links, so an online glyph or chip is always paired with its `globe` glyph and a label, never shown as a bare blue word.
 
@@ -388,7 +390,7 @@ The current web `x-*-ref` and `<x-tag-ref>` components are the primary design fo
 - **Tags** colour by tag type, as in `<x-tag-ref>`: money tags (`transaction_category`, `transaction_type`, `transaction_status`, `transaction_scheme`, `transaction_currency`, `balance_type`, `card_pan`) `warning`; `decline_reason` `error`; `merchant_country` and `merchant_category` `info`; music artist and person `secondary`; music album `accent`; Spotify context `success`; emoji `warning`; Spark `primary`; anything else `info`.
 - **Integration references** use the plugin's accent colour (`getAccentColor()`). **Object references** colour by concept (person and user `secondary`, account and money `warning`, media `info`, bookmark and document `primary`, day `accent`, otherwise `secondary`). **Block and event references** use their integration's domain mapped to the same daisyUI colours.
 - iOS uses the same role names from SparkUI (`success`, `warning`, `error`, `info`, `primary`, `secondary`, `accent`), so a tag is the same colour on both platforms.
-- **Text in light mode uses the ink step of the same hue (Will, 2026-10-30).** The fill, border and peek-card button keep the daisyUI colour; the pill's text and glyph (and an outline tag's text) take an ink that clears 4.5:1 on its tint, including the hover tint: `primary` spark-8 `#664D00`, `secondary` ember-8 `#713B04`, `accent` ocean-5 `#244F83`, `info` sky-7 `#255379`, `success` `success-content`, `warning` `warning-content` (no mauve step clears 4.5:1), `error` flame-7 `#B02411`. In dark mode the text stays the role colour, which already clears 5:1. On the web this is a `text-{colour}-ink` utility per role in `app.css`; on iOS, `Color.sparkRoleInk(_:)`.
+- **Text in light mode uses the ink step of the same hue (Will, 2026-10-30).** The fill, border and peek-card button keep the daisyUI colour; the pill's text and glyph (and an outline tag's text) take an ink that clears 4.5:1 on its tint, including the hover tint: `primary` spark-8 `#664D00`, `secondary` ember-8 `#713B04`, `accent` ocean-5 `#244F83`, `info` sky-7 `#255379`, `success` `success-content`, `warning` mauve `#854060`, `error` flame-7 `#B02411`. In dark mode the text stays the role colour, which already clears 5:1. On the web this is a `text-{colour}-ink` utility per role in `app.css`; on iOS, `Color.sparkRoleInk(_:)`.
 - These colours sit only on the pill and its peek card. Glyph chips, cards and heroes still use domain tints.
 
 Tags and references are links, so they are exempt from the "chips mean action" rule in 12.9.
@@ -418,11 +420,12 @@ Pick one pattern per card. Each has one implementation per platform, shared acro
 | **Ring** | A ratio with a known maximum: scores out of 100, energy out of 5 | A hero-sized ring view (`Gauge(value:in:)` with `.gaugeStyle(.accessoryCircularCapacity)` only in widgets and complications) | `<x-block-card.ring>` | The ring is the hero: centred, about 128pt on a card (64pt compact), with the number inside at hero size. Track at 15% fill. Every score out of 100 (sleep, readiness, activity) uses Ring at `compact` and `card` size, with a short tick at the provider's "excellent" threshold (85 for Oura). Never a ring without a maximum. In a `row`, the score is plain text (`66`), since a one-line row has no room for a ring. |
 | **Bar** | Progress or share: reading progress, contributors, popularity | `ProgressView` / `Gauge(value:in:)` with `.gaugeStyle(.linearCapacity)` | `<x-block-card.bar>` | Label and value as text too. **Against the mean** variant for values with no fixed maximum (sleep duration, steps, spend): a vertical marker labelled "Avg" sits at the 30-day mean, the track runs to about 1.5× the mean, and the difference is stated in text ("↑ 35m above 30d trend", in the 3.4 shape). |
 | **Stat grid** | 2–8 related fields of one record: set, reps, weight, RPE, rest | `StatGrid` (adaptive `Grid` or `ViewThatFits`) | `<x-block-card.stats>`: `grid grid-cols-[repeat(auto-fit,minmax(4rem,1fr))]` | Each cell centre-aligned, label above value, tabular figures, no dividers. One row when the fields fit; otherwise wrap to a second row (never more than two). Never shrink the type to fit. |
+| **Reading** | Separate facts to scan, each with its own source: front door, humidity, last brew. Use a stat grid instead when the fields belong to one record | `LabeledContent` rows, or a two-column `Grid` of tiles | `dl` with `divide-y`, or a `grid-cols-2` of tiles | Row: glyph, label, value trailing. Tile: glyph, with the label above the value. Glyph and value stay neutral until the reading needs attention. Dividers sit midway between rows: pad both sides equally, and use 15% of the text colour (`divide-current/15`), because `base-300` disappears in dark mode. See 12.11. |
 | **Flow** | Money or values moving: transfers, FX, before → after, actor → target | `HStack` with `arrow.right` | `flex flex-col sm:flex-row` with `fas.arrow-down` / `fas.arrow-right` | Amounts in UI face, masked numbers as `••1234`. On a phone-width web layout the flow stacks and the arrow points down. |
 | **List** | Takeaways, receipt lines, checklists | `VStack` of rows | `ul` with `space-y-1` | Up to 5 in `card`, then "+N more". Real checkboxes only for tasks. |
 | **Image-led** | Album art (1:1), book cover (2:3), photo, bookmark hero (16:9) | `AsyncImage` in the body slot | `img` with `aspect-*` and `object-cover` | Aspect ratio comes from the kind. Placeholder is the kind's glyph on a 12% tint. Never tint artwork. |
 | **Text** | Summaries, notes, quotes | `body` or `longFormBodySmall`, 3–5 lines | `text-sm line-clamp-5` | Generated text sits on the generated surface in [3.5](#35-generated-text). |
-| **Trend** | A value over time, on `full` cards, and on `card` size on an Explore dashboard (Will, 2026-11-01) | Swift Charts | Chart.js | Show the usual range as a band: the mean ± one standard deviation of the baseline window, floored at zero. Label the latest point. No gridlines beyond a baseline. A line for scores and continuous readings; **bars** for daily totals (sleep duration, steps, spend): one bar per day from zero, the usual range as a band drawn over them, earlier bars at 50% fill, the latest at full fill and labelled. |
+| **Trend** | A value over time, on `full` cards, and on `card` size on an Explore dashboard (Will, 2026-11-01) | Swift Charts | Chart.js | Show the usual range as a band: the mean ± one standard deviation of the baseline window, floored at zero. Label the latest point. A continuous reading (temperature, heart rate) also states its low and high with their times as text: "Min 15.7 °C, 05:31". No gridlines beyond a baseline. A line for scores and continuous readings; **bars** for daily totals (sleep duration, steps, spend): one bar per day from zero, the usual range as a band drawn over them, earlier bars at 50% fill, the latest at full fill and labelled. |
 
 ## 9. Writing data
 
@@ -681,6 +684,33 @@ A chip means "this state needs you". Everything else is text.
 - Drawers are `w-11/12` on phones and `lg:w-1/3` wider.
 - Card grids: `grid-cols-1 md:grid-cols-2 lg:grid-cols-3`.
 
+### 12.11 State screens
+
+A state screen answers "how is this now?" about one thing: a room, an appliance, the house, a balance, a day. It is for glancing first and adjusting second. Feeds, briefings and detail pages (12.2) keep their own patterns.
+
+**Four zones, always in this order.** Leave out a zone that has nothing in it, but never reorder them, so the reader learns where to look.
+
+| Zone | Holds | Form |
+|---|---|---|
+| 1. State | The finding, and since when | Status glyph, headline in the display face, one `secondary` line |
+| 2. Readings | Facts the reader can only read | Reading rows or tiles (8), straight on the page |
+| 3. Controls | Things the reader can change | Filled or outlined surfaces |
+| 4. Settings | Setup and rarely used options | One link, last |
+
+- **The headline is the finding, not the page's name.** "Nothing needs you", "Using 429 W", "3 to check". The navigation title already names the page. The line below adds the time or the detail: "Since 08:47", "Automations, Network and Presence". Write the headline so it still makes sense when the data is missing: "Not known", never a blank or a zero.
+- **Surface means you can operate it.** On a state screen, readings sit on the ground with hairline dividers and only controls have a surface. This is narrower than 5.3, which puts content on cards everywhere else. A reading row may still open its history when tapped.
+- **Neutral until it matters.** A reading takes a status colour only when it needs attention, on its glyph and its value together, and the value says why: "Offline", "2 can't run". When everything is normal, zone 2 has no colour.
+- **Show what applies now.** A row that has nothing to say is left out: no "Delay: none". Keep a row whose absence would raise a question, such as whether the front door is shut.
+- **Mixed readings and controls** for one thing stay in their zones. Do not put a switch in a reading row.
+
+**The live slot.** Something in progress (a wash, a journey, a workout, a sync) takes one slot between zones 1 and 2: a glyph, what is happening, the time left and a progress bar. It appears when the thing starts and goes when it ends.
+
+- One item at a time, soonest to finish first. With more, add "+2 more", which opens the list. Never a carousel, because hidden panels go unseen.
+- Say the time left in words. Show the bar only when progress is known, never as a guess.
+- On iOS, the same item can also be a Live Activity. Use the same words in both places.
+
+**Headings inside a zone** are `base-content`, never a status or domain colour.
+
 ## 13. What to remove
 
 From the web block and event layouts (`resources/views/blocks/types/*.blade.php`, 64 files, `components/block-card.blade.php`) and pages:
@@ -738,6 +768,7 @@ Things in the current code that break these rules, for the convergence threads t
 - [ ] Cards are flat content surfaces: no shadows, no lift, no borders except one featured section, and never a coloured edge on one side (5.3).
 - [ ] References show the title only; the service label is added only where the context needs it (7.5).
 - [ ] Every card comes from the registry and a shared card component (7.4). No per-card footers or type badges.
+- [ ] State screens follow the four zones in order, and only controls have a surface (12.11).
 - [ ] Glyphs come from the map (6), in rounded-square chips, in their domain tint or neutral.
 - [ ] Colour means a domain or a status, never decoration. No raw palette or system colours.
 - [ ] No text fainter than `base-content/70` / `.secondary`.

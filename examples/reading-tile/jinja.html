@@ -1,0 +1,11 @@
+<dl class="grid grid-cols-2 gap-x-3 gap-y-6">
+    {% for r in readings %}
+        <div class="relative pl-8">
+            <dt class="truncate text-sm text-base-content/70">
+                {{ icon(r.glyph, 'absolute left-0 top-1/2 size-5 -translate-y-1/2 ' ~ ('text-warning-ink' if r.attention | default(false) else 'text-base-content/70')) }}
+                {{ r.label }}
+            </dt>
+            <dd class="font-semibold tabular-nums {{ 'text-warning-ink' if r.attention | default(false) else '' }}">{{ r.value }}</dd>
+        </div>
+    {% endfor %}
+</dl>

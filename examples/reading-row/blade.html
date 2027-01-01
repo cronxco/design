@@ -1,0 +1,11 @@
+<dl class="divide-y divide-current/15">
+    @foreach ($readings as $r)
+        <div class="flex min-h-12 items-center gap-3 py-3">
+            <dt class="flex min-w-0 flex-1 items-center gap-3">
+                <x-icon :name="$r['icon']" class="size-5 shrink-0 {{ ($r['attention'] ?? false) ? 'text-warning-ink' : 'text-base-content/70' }}" aria-hidden="true" />
+                <span class="truncate">{{ $r['label'] }}</span>
+            </dt>
+            <dd class="shrink-0 font-medium tabular-nums {{ ($r['attention'] ?? false) ? 'text-warning-ink' : '' }}">{{ $r['value'] }}</dd>
+        </div>
+    @endforeach
+</dl>

@@ -23,6 +23,7 @@ test('text pairings reach 4.5:1', () => {
     ...['primary', 'secondary', 'accent', 'neutral', 'info', 'success', 'warning', 'error'].map((r) => [`${r}-content`, r]),
     ...domains.map((d) => [`domain-${d}-ink`, 'base-100']),
     ...domains.map((d) => [`domain-${d}-ink`, 'base-200']),
+    ...['warning-ink', 'error-ink'].flatMap((t) => ['base-100', 'base-200', 'base-300'].map((g) => [t, g])),
     ['highlight', 'base-100'], ['hero', 'base-200'],
   ]
   const low = pairs.flatMap(([f, b]) => modes.map((m) => [f, b, m, contrast(resolve(f, m), resolve(b, m))])).filter((x) => x[3] < 4.5)
@@ -57,10 +58,10 @@ test('examples follow the rules and cite real sections', () => {
 test('theme.css compiles through one import and yields the utilities', () => {
   const dir = mkdtempSync(`${root}node_modules/.t-`)
   writeFileSync(`${dir}/in.css`, `@import "tailwindcss" source(none);\n@import "${root}dist/theme.css";\n@source "./x.html";`)
-  writeFileSync(`${dir}/x.html`, '<i class="text-domain-money-ink bg-domain-media/12 text-hero btn-primary font-display text-highlight">')
+  writeFileSync(`${dir}/x.html`, '<i class="text-domain-money-ink bg-domain-media/12 text-warning-ink text-hero btn-primary font-display text-highlight">')
   execFileSync('npx', ['tailwindcss', '-i', `${dir}/in.css`, '-o', `${dir}/out.css`], { cwd: root, stdio: 'pipe' })
   const css = readFileSync(`${dir}/out.css`, 'utf8')
-  for (const c of ['.text-domain-money-ink', '.bg-domain-media\\/12', '.text-hero', '.btn-primary', '.font-display', '.text-highlight', '.surface-generated', 'spark-dark']) assert.ok(css.includes(c), c)
+  for (const c of ['.text-domain-money-ink', '.bg-domain-media\\/12', '.text-warning-ink', '.text-hero', '.btn-primary', '.font-display', '.text-highlight', '.surface-generated', 'spark-dark']) assert.ok(css.includes(c), c)
 })
 
 test('the MCP server answers, stays read-only and refuses unknown names', async () => {
