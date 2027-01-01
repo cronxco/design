@@ -2,7 +2,7 @@
   "name": "@cronxco/design",
   "version": "0.1.0",
   "description": "Spark design tokens, daisyUI themes, design rules and a read-only MCP server.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "repository": {
     "type": "git",
@@ -27,10 +27,9 @@
     "access": "public"
   },
   "scripts": {
-    "build": "node scripts/build.mjs && esbuild mcp/server.mjs --bundle --platform=node --format=esm --target=node20 --outfile=dist/mcp.mjs --log-level=warning --banner:js=\"import{createRequire}from'node:module';const require=createRequire(import.meta.url);\"",
+    "build": "node scripts/build.mjs && node scripts/bundle.mjs",
     "test": "node --test test/*.test.mjs",
-    "prepack": "npm run build && npm test",
-    "prepublishOnly": "node -e \"if(require('./package.json').license==='UNLICENSED')throw Error('Choose a licence before publishing')\""
+    "prepack": "npm run build && npm test"
   },
   "peerDependencies": {
     "daisyui": "^5",

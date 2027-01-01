@@ -34,6 +34,13 @@ test('fonts and committed Swift exist', () => {
   assert.match(read('Sources/CronxDesign/Colors.swift'), /static let spark5/)
 })
 
+test('no reference to a font that is not bundled', () => {
+  const bundled = source.type.fonts.map((f) => f.family)
+  for (const k of ['display', 'sans', 'mono']) assert.ok(bundled.includes(source.type.families[k].match(/"(.+?)"/)[1]), k)
+  for (const f of ['theme', 'cdn', 'fonts']) assert.doesNotMatch(read(`dist/${f}.css`), /Nunito/)
+  for (const f of ['theme', 'cdn']) assert.match(read(`dist/${f}.css`), /tabular-nums/)
+})
+
 test('cdn.css is plain CSS', () => {
   assert.doesNotMatch(read('dist/cdn.css').replace(/\/\*[^]*?\*\//g, ''), /@(apply|theme|utility|plugin|import)/)
 })

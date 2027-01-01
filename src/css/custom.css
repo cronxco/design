@@ -1,3 +1,8 @@
+/* Allo's default digits differ in width; numbers must not jitter on refresh. */
+html {
+    font-variant-numeric: tabular-nums;
+}
+
 /* Anything a model wrote sits on the generated surface (DESIGN_LANGUAGE.md
    §3.5): a diagonal spark-to-ember wash over the card ground with an ember
    hairline. Text on it stays base-content. One per card; rows inside stay

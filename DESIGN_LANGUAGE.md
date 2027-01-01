@@ -52,7 +52,7 @@ Written 28 October 2026 from a read of iOS `main` @ `539f651` and web `dev` @ `f
 | Hero value colour | `Color.sparkHero(domain:)` (new, see 3.6) | `text-hero` (new theme var, see 3.6) |
 | Domain tint | `Color.domainTint(_:)` via `EntityPresentation` | `text-domain-*`, `bg-domain-*` (new theme vars, see 3.2) |
 | Display face | `SparkTypography.hero*` (Comfortaa) | `font-display` (Comfortaa) |
-| UI face | SF Pro via `Font.system` | `font-sans` (Nunito) |
+| UI face | SF Pro via `Font.system` | `font-sans` (Allo) |
 | Mono | `SparkTypography.mono*` (PT Mono) | `font-mono` (PT Mono) |
 | Reading face | `SparkTypography.longForm*` (New York) | `font-serif` = `ui-serif, Georgia, serif` |
 | Spacing | `SparkSpacing.*` (4pt grid) | Tailwind spacing (4px grid) |
@@ -150,11 +150,11 @@ The hero value (the big number on a card or detail page) is the one place amber 
 | Voice | Face | Use | Do not use for |
 |---|---|---|---|
 | Display | Comfortaa | One hero per screen, section headings on Day, hero numerals | Body text, buttons, data tables |
-| UI | SF Pro (iOS), Nunito (web) | Everything else: rows, labels, controls, most numbers | |
+| UI | SF Pro (iOS), Allo (web) | Everything else: rows, labels, controls, most numbers | |
 | Reading | New York / `ui-serif` | Articles, digests, Flint prose | Chrome, labels |
 | Mono | PT Mono | IDs, hex, code, raw technical values | Ordinary timestamps (use UI face, `secondary`) |
 
-- **Numbers in rows and grids use tabular figures** (`.monospacedDigit()`, `tabular-nums`) so columns line up and values don't jitter on refresh.
+- **Numbers in rows and grids use tabular figures** (`.monospacedDigit()`, `tabular-nums`) so columns line up and values don't jitter on refresh. On the web the theme sets tabular figures at the root, because Allo's default digits differ in width. Use `proportional-nums` only for a number set inside long-form prose.
 - **Units scale with the value**: the unit is about 55% of the value's size, in the same face, `secondary`, baseline-aligned. At the card hero (44pt) that is 24pt; at compact (24pt), 13pt. `7h 55m` is the exception; it is one string at one size.
 - **Sentence case everywhere.** No all-caps eyebrows. The one exception is Flint's own section headings in a briefing (7.3). Section labels use `captionStrong` (iOS) or `text-xs font-semibold` (web).
 - **Headings never skip a level**: h2 for the page hero, h3 for sections, h4 inside a section.

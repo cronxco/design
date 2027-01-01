@@ -8,10 +8,11 @@ Spark's tokens, daisyUI themes, glyph names and design rules, plus a read-only M
 
 ```css
 @import "tailwindcss";
+@import "@cronxco/design/fonts.css";
 @import "@cronxco/design/theme.css";
 ```
 
-`theme.css` also loads the daisyUI plugin, so remove the app's own `@plugin "daisyui"` block. Fonts are optional: import `@cronxco/design/fonts.css` to self-host them.
+`theme.css` also loads the daisyUI plugin, so remove the app's own `@plugin "daisyui"` block. Also import `@cronxco/design/fonts.css`, which self-hosts Comfortaa, Allo and PT Mono, and remove any Google Fonts link for them.
 
 **Apps that load daisyUI from a CDN**: load `dist/cdn.css` after daisyUI, at a pinned version. It is plain CSS and defines its own classes for the domain colours.
 
@@ -45,4 +46,4 @@ Commit the regenerated `Sources/` and `Package.swift`. `dist/` is built when the
 
 ## Licences
 
-The bundled fonts are under the SIL Open Font License 1.1; the texts are in `fonts/`. Font Awesome files are not included, only icon names. The package itself has no licence yet, and `npm publish` stops until `license` is set in `package.json`.
+The package is under the MIT licence. The bundled fonts (Comfortaa, Allo, PT Mono) are under the SIL Open Font License 1.1, with their texts in `fonts/`. `dist/THIRD_PARTY_LICENSES.txt` covers the packages bundled into the MCP server. Font Awesome files are not included, only icon names.
