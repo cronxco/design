@@ -64,6 +64,13 @@ test('theme.css compiles through one import and yields the utilities', () => {
   for (const c of ['.text-domain-money-ink', '.bg-domain-media\\/12', '.text-warning-ink', '.text-hero', '.btn-primary', '.font-display', '.text-highlight', '.surface-generated', 'spark-dark']) assert.ok(css.includes(c), c)
 })
 
+test('the guide shows every example, fully rendered', () => {
+  const html = read('docs/index.html')
+  for (const e of examples) assert.ok(html.includes(`<article id="${e.name}"`), e.name)
+  const previews = html.split('class="preview').slice(1).map((x) => x.split('<details')[0]).join('')
+  for (const b of [/@@/, /\{\{|\{%/, /\bundefined\b/, /&lt;(?!x-)/]) assert.doesNotMatch(previews, b)
+})
+
 test('the MCP server answers, stays read-only and refuses unknown names', async () => {
   const client = new Client({ name: 'test', version: '1' })
   await client.connect(new StdioClientTransport({ command: process.execPath, args: [`${root}dist/mcp.mjs`], cwd: tmpdir() }))

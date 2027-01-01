@@ -1,0 +1,32 @@
+{
+  "groups": [
+    { "id": "state", "title": "State screens", "intro": "For \"how is this now?\" about one thing: a room, an appliance, a balance. Zones always run in the same order, and only things the reader can operate have a surface.", "items": ["live-slot", "reading-tile", "reading-row"] },
+    { "id": "cards", "title": "Cards and values", "intro": "For feeds, briefings and dashboards. Lead with the number, then one line that says what it means.", "items": ["block-card", "metric", "list-row", "generated-surface"] },
+    { "id": "status", "title": "Status and empty states", "intro": "A chip means the reader has something to do. Everything else is plain text.", "items": ["status-chip", "empty-state"] },
+    { "id": "pages", "title": "Page parts and input", "intro": "One primary action on a page, and a visible label on every control.", "items": ["page-header", "filter-bar", "form"] }
+  ],
+  "samples": {
+    "live-slot": { "data": [{ "live": { "url": "#", "glyph": "droplet", "title": "Dishwasher washing", "time_left": "1 hour 34 minutes left", "progress": 55 }, "more": 1, "more_url": "#" }] },
+    "reading-tile": { "data": [{ "readings": [
+      { "glyph": "sun", "label": "Temperature", "value": "19.0 °C" }, { "glyph": "droplet", "label": "Humidity", "value": "45%" },
+      { "glyph": "bolt", "label": "Energy", "value": "Moderate" }, { "glyph": "triangle-exclamation", "label": "Router", "value": "Offline", "attention": true }] }] },
+    "reading-row": { "data": [{ "readings": [
+      { "glyph": "clock", "label": "Last brew", "value": "750 ml, 08:52" }, { "glyph": "droplet", "label": "Water", "value": "Not empty" },
+      { "glyph": "triangle-exclamation", "label": "Accent lamp", "value": "Offline", "attention": true }] }] },
+    "block-card": { "wrap": "grid gap-3 sm:grid-cols-2", "data": [
+      { "domain": "health", "glyph": "moon", "label": "Sleep", "url": "#", "iso_time": "2027-01-01T07:40", "time": "2h ago", "value": "84", "unit": "", "context": "↑ 6 above 30d trend" },
+      { "domain": "money", "glyph": "receipt", "label": "Payment", "url": "#", "iso_time": "2027-01-01T08:12", "time": "1h ago", "value": "£24.80", "unit": "", "context": "Groceries" }] },
+    "metric": { "wrap": "grid grid-cols-2 gap-3", "data": [
+      { "label": "Resting heart rate", "value": "52", "unit": "bpm", "delta": -4, "change": "4bpm", "window": "30d", "is_good": true },
+      { "label": "Spent this week", "value": "£142", "unit": "", "delta": 9, "change": "£9", "window": "7d", "is_good": false }] },
+    "list-row": { "wrap": "space-y-3", "tag": "ul", "data": [
+      { "domain": "activity", "glyph": "person-running", "title": "Morning run", "meta": "5.1km", "iso_time": "2027-01-01T07:10", "time": "3h ago", "value": "27m" },
+      { "domain": "media", "glyph": "music", "title": "Evening playlist", "meta": "42 tracks", "iso_time": "2026-12-31T20:05", "time": "Yesterday", "value": "2h 31m" }] },
+    "generated-surface": { "data": [{ "summary_html": "<p>You slept longer than usual and <span class=\"font-semibold text-highlight\">spent £42 less</span> than in a typical week.</p>" }] },
+    "status-chip": { "wrap": "flex flex-wrap items-center gap-6", "data": [{ "failed": 3 }, { "pending": 2 }, {}] },
+    "empty-state": { "data": [{ "glyph": "bookmark", "title": "No bookmarks yet", "message": "Articles you save appear here.", "action_url": "#", "action_label": "Add a bookmark" }] },
+    "page-header": { "data": [{ "title": "Integrations", "subtitle": "Everything that sends data to Spark.", "action_url": "#", "action_label": "Add integration" }] },
+    "filter-bar": { "data": [{ "results_url": "#", "q": "", "statuses": ["Healthy", "Needs update", "Paused"], "status": "", "clear_url": "#" }] },
+    "form": { "data": [{ "action": "#", "name": "Morning briefing", "digest": true }] }
+  }
+}

@@ -1,0 +1,9 @@
+html { scroll-padding-top: 4.5rem; overflow-x: clip; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.use :is(p, ul, table) { margin-block: 0.75rem; }
+.use :not(pre) > code, .prose-code code { font-family: var(--font-mono); font-size: 0.9em; overflow-wrap: anywhere; }
+.use pre code { font-family: var(--font-mono); }
+.prose-code a, .use a { text-decoration: underline; text-underline-offset: 2px; }
+.split { display: grid; }
+@media (width < 48rem) { .split > :last-child { display: none; } }
+@media (width >= 48rem) { .split { grid-template-columns: 1fr 1fr; } }
