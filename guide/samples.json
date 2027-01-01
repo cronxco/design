@@ -6,7 +6,7 @@
     { "id": "pages", "title": "Page parts and input", "intro": "One primary action on a page, and a visible label on every control.", "items": ["page-header", "filter-bar", "form"] }
   ],
   "samples": {
-    "live-slot": { "data": [{ "live": { "url": "#", "glyph": "droplet", "title": "Dishwasher washing", "time_left": "1 hour 34 minutes left", "progress": 55 }, "more": 1 }] },
+    "live-slot": { "data": [{ "live": { "url": "#", "glyph": "droplet", "title": "Dishwasher washing", "time_left": "1 hour 34 minutes left", "progress": 55 }, "more": 1, "more_url": "#" }] },
     "reading-tile": { "data": [{ "readings": [
       { "glyph": "sun", "label": "Temperature", "value": "19.0 °C" }, { "glyph": "droplet", "label": "Humidity", "value": "45%" },
       { "glyph": "bolt", "label": "Energy", "value": "Moderate" }, { "glyph": "triangle-exclamation", "label": "Router", "value": "Offline", "attention": true }] }] },
