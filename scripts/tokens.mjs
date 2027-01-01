@@ -21,6 +21,8 @@ export const domains = source.color.tokens.map((t) => t.name.match(/^domain-(\w+
 export const roles = ['base-100', 'base-200', 'base-300', 'base-content',
   ...['primary', 'secondary', 'accent', 'neutral', 'info', 'success', 'warning', 'error'].flatMap((r) => [r, `${r}-content`])]
 export const roleToken = (r) => (r === 'base-content' ? 'slate' : r)
+/** Status text: fills in light mode are too pale to read as text. */
+export const statusInks = ['warning-ink', 'error-ink']
 const isRamp = (n) => /^(flame|ember|spark|sky|ocean|flint|slate|ash)-\d$/.test(n)
 export const ramps = source.color.tokens.filter((t) => isRamp(t.name))
 
@@ -32,6 +34,7 @@ export function webUse(n) {
   if (n === 'hero') return 'text-hero'
   if (n === 'highlight') return 'text-highlight font-semibold'
   if (n.startsWith('generated-')) return 'surface-generated'
+  if (statusInks.includes(n)) return `text-${n}`
   if (/^domain-\w+-ink$/.test(n)) return `text-${n}`
   if (n.startsWith('domain-')) return `text-${n} on a glyph; bg-${n}/12 as a tint`
   if (roles.includes(n)) return n.endsWith('-content') ? `text-${n}` : `bg-${n}`

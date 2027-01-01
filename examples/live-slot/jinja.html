@@ -1,0 +1,15 @@
+{% if live %}
+    <a href="{{ live.url }}" class="flex items-center gap-3 rounded-box bg-base-200 p-4">
+        {{ icon(live.glyph, 'size-5 shrink-0 text-base-content/70') }}
+        <div class="min-w-0 flex-1">
+            <p class="truncate font-semibold">{{ live.title }}</p>
+            <p class="text-sm text-base-content/70">{{ live.time_left }}</p>
+            {% if live.progress is not none %}
+                <progress class="progress progress-primary mt-2 w-full" value="{{ live.progress }}" max="100" aria-label="{{ live.title }}, {{ live.progress }}% done"></progress>
+            {% endif %}
+        </div>
+        {% if more > 0 %}
+            <p class="shrink-0 text-sm text-base-content/70">+{{ more }} more</p>
+        {% endif %}
+    </a>
+{% endif %}

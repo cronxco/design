@@ -1,5 +1,5 @@
 import { mkdirSync, readFileSync, writeFileSync, readdirSync, rmSync } from 'node:fs'
-import { pkg, source, glyphs, web, modes, resolve, domains, roles, roleToken, ramps, webUse } from './tokens.mjs'
+import { pkg, source, glyphs, web, modes, resolve, domains, roles, roleToken, ramps, statusInks, webUse } from './tokens.mjs'
 import { parse } from './color.mjs'
 
 const root = new URL('../', import.meta.url)
@@ -16,6 +16,7 @@ function vars(mode, indent = '    ') {
     ...roles.map((r) => [`--color-${r}`, resolve(roleToken(r), mode)]),
     ['--highlight', resolve('highlight', mode)],
     ...domains.flatMap((d) => [[`--domain-${d}`, resolve(`domain-${d}`, mode)], [`--domain-${d}-ink`, resolve(`domain-${d}-ink`, mode)]]),
+    ...statusInks.map((t) => [`--${t}`, resolve(t, mode)]),
     ['--color-spark', resolve('spark-5', mode)],
     ['--color-ember', resolve('ember-5', mode)],
     ...['from', 'to'].map((k) => [`--generated-${k === 'from' ? 'spark' : 'ember'}`, `${Math.round(parse(resolve(`generated-${k}`, mode)).a * 100)}%`]),
@@ -26,7 +27,7 @@ function vars(mode, indent = '    ') {
 }
 const fam = source.type.families
 const fonts = `    --font-display: ${fam.display};\n    --font-sans: ${fam.sans};\n    --font-mono: ${fam.mono};\n    --font-serif: ${fam.serif};`
-const tints = ['highlight', ...domains.flatMap((d) => [`domain-${d}`, `domain-${d}-ink`])]
+const tints = ['highlight', ...statusInks, ...domains.flatMap((d) => [`domain-${d}`, `domain-${d}-ink`])]
 
 out('dist/theme.css', `${note}@plugin "daisyui" {
     themes:

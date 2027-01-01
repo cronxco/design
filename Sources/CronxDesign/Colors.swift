@@ -249,7 +249,7 @@ public enum CronxColor {
         light: Color(.sRGB, red: 0.1412, green: 0.3098, blue: 0.5137, opacity: 1),
         dark: Color(.sRGB, red: 0.5529, green: 0.7255, blue: 0.8667, opacity: 1)
     )
-    /// Anomaly text. No warning step clears 4.5:1 on a light ground, so light mode uses slate and the glyph carries the hue.
+    /// Anomaly text. Light mode uses slate and the glyph carries the hue; for warning text use `warning-ink`.
     public static let domainAnomalyInk = adaptive(
         light: Color(.sRGB, red: 0.0039, green: 0.0863, blue: 0.1529, opacity: 1),
         dark: Color(.sRGB, red: 0.8235, green: 0.6706, blue: 0.7333, opacity: 1)
@@ -279,9 +279,9 @@ public enum CronxColor {
         light: Color(.sRGB, red: 0.0000, green: 0.1717, blue: 0.1309, opacity: 1),
         dark: Color(.sRGB, red: 0.7020, green: 0.8471, blue: 0.7882, opacity: 1)
     )
-    /// Text and glyph on a warning tag or reference pill (section 7.5). Light mode uses an ink step of the same hue, at least 15.0:1 on the pill's 20% hover tint; dark mode keeps warning itself, 7.6:1 on its 10% tint.
+    /// Warning text, and text and glyph on a warning tag or reference pill (section 7.5). Mauve, 7.1:1 on the page, 6.1:1 on base-300 and 4.9:1 on the pill's 20% hover tint in light mode; dark mode keeps warning itself, 7.6:1 on its 10% tint.
     public static let warningInk = adaptive(
-        light: Color(.sRGB, red: 0.0471, green: 0.0157, blue: 0.0275, opacity: 1),
+        light: Color(.sRGB, red: 0.5216, green: 0.2510, blue: 0.3765, opacity: 1),
         dark: Color(.sRGB, red: 0.8235, green: 0.6706, blue: 0.7333, opacity: 1)
     )
     /// Text and glyph on a error tag or reference pill (section 7.5). Light mode uses an ink step of the same hue, at least 5.0:1 on the pill's 20% hover tint; dark mode keeps error itself, 5.1:1 on its 10% tint.

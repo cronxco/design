@@ -1,0 +1,8 @@
+{
+  "summary": "One thing in progress, with its time left and a progress bar. Shown only while it runs.",
+  "rules": [
+    "12.11",
+    "3.1"
+  ],
+  "notes": "Render nothing when nothing is running. Leave out `progress` when it is not known."
+}
