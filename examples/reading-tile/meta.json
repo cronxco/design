@@ -5,5 +5,5 @@
     "12.11",
     "3.1"
   ],
-  "notes": "Use 2 to 6 tiles. For more, use reading rows."
+  "notes": "Use 2 to 6 tiles. For more, use reading rows. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
 }

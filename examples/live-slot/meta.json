@@ -4,5 +4,5 @@
     "12.11",
     "3.1"
   ],
-  "notes": "Render nothing when nothing is running. Leave out `progress` when it is not known."
+  "notes": "Render nothing when nothing is running. Leave out `progress` when it is not known. \"+N more\" is a separate link: give it the URL of the list (`$moreUrl`, `more_url`). Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
 }

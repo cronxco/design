@@ -2,10 +2,10 @@
     {% for r in readings %}
         <div class="flex min-h-12 items-center gap-3 py-3">
             <dt class="flex min-w-0 flex-1 items-center gap-3">
-                {{ icon(r.glyph, 'size-5 shrink-0 ' ~ ('text-warning-ink' if r.attention else 'text-base-content/70')) }}
+                {{ icon(r.glyph, 'size-5 shrink-0 ' ~ ('text-warning-ink' if r.attention | default(false) else 'text-base-content/70')) }}
                 <span class="truncate">{{ r.label }}</span>
             </dt>
-            <dd class="shrink-0 font-medium tabular-nums {{ 'text-warning-ink' if r.attention }}">{{ r.value }}</dd>
+            <dd class="shrink-0 font-medium tabular-nums {{ 'text-warning-ink' if r.attention | default(false) else '' }}">{{ r.value }}</dd>
         </div>
     {% endfor %}
 </dl>

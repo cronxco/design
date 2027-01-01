@@ -1,11 +1,11 @@
 <dl class="grid grid-cols-2 gap-x-3 gap-y-6">
     @foreach ($readings as $r)
-        <div class="flex items-center gap-3">
-            <x-icon :name="$r['icon']" class="size-5 shrink-0 {{ $r['attention'] ? 'text-warning-ink' : 'text-base-content/70' }}" aria-hidden="true" />
-            <div class="min-w-0">
-                <dt class="truncate text-sm text-base-content/70">{{ $r['label'] }}</dt>
-                <dd class="font-semibold tabular-nums {{ $r['attention'] ? 'text-warning-ink' : '' }}">{{ $r['value'] }}</dd>
-            </div>
+        <div class="relative pl-8">
+            <dt class="truncate text-sm text-base-content/70">
+                <x-icon :name="$r['icon']" class="absolute left-0 top-1/2 size-5 -translate-y-1/2 {{ ($r['attention'] ?? false) ? 'text-warning-ink' : 'text-base-content/70' }}" aria-hidden="true" />
+                {{ $r['label'] }}
+            </dt>
+            <dd class="font-semibold tabular-nums {{ ($r['attention'] ?? false) ? 'text-warning-ink' : '' }}">{{ $r['value'] }}</dd>
         </div>
     @endforeach
 </dl>
