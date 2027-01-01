@@ -2,6 +2,8 @@
 
 Spark's tokens, daisyUI themes, glyph names and design rules, plus a read-only MCP server that serves them to agents.
 
+**For people**: open [`docs/index.html`](docs/index.html) in a browser. It shows every component live in light and dark, with the colours, type, spacing and glyphs.
+
 ## Use it
 
 **Apps that build Tailwind** (`npm i -D @cronxco/design`):
@@ -39,8 +41,9 @@ npm run build
 npm test
 ```
 
-Commit the regenerated `Sources/` and `Package.swift`. `dist/` is built when the package is packed.
+Commit the regenerated `Sources/`, `Package.swift` and `docs/`. `dist/` is built when the package is packed.
 
+- A new example also needs sample data and a place in `guide/samples.json`. The build stops if it is missing.
 - Removing or renaming a token is a major version. Changing a value is a minor version.
 - Section numbers in `DESIGN_LANGUAGE.md` are part of the MCP interface. Do not reuse one.
 
@@ -50,4 +53,4 @@ Change the version in a pull request with `npm version <major|minor|patch> --no-
 
 ## Licences
 
-The package is under the MIT licence. The bundled fonts (Comfortaa, Allo, PT Mono) are under the SIL Open Font License 1.1, with their texts in `fonts/`. `dist/THIRD_PARTY_LICENSES.txt` covers the packages bundled into the MCP server. Font Awesome files are not included, only icon names.
+The package is under the MIT licence. The bundled fonts (Comfortaa, Allo, PT Mono) are under the SIL Open Font License 1.1, with their texts in `fonts/`. `dist/THIRD_PARTY_LICENSES.txt` covers the packages bundled into the MCP server. The npm package includes Font Awesome icon names only. `docs/index.html` embeds icons from Font Awesome Free, under CC BY 4.0.

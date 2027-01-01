@@ -1,0 +1,90 @@
+// Builds docs/index.html: a self-contained guide that renders the real examples with the real theme.
+// Run after build.mjs, which writes dist/.
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import nunjucks from 'nunjucks'
+import { marked } from 'marked'
+import { source, glyphs, resolve, domains, ramps } from './tokens.mjs'
+import { contrast, parse } from './color.mjs'
+
+const root = new URL('../', import.meta.url).pathname
+const read = (p) => readFileSync(root + p, 'utf8')
+const safe = (s) => new nunjucks.runtime.SafeString(s)
+const fa = 'node_modules/@fortawesome/fontawesome-free/svgs/solid/'
+const icon = (name, cls) => {
+  const svg = read(`${fa}${name}.svg`)
+  return safe(`<svg class="${cls}" viewBox="${svg.match(/viewBox="([^"]+)"/)[1]}" fill="currentColor" aria-hidden="true">${svg.match(/<path[^]*?\/>/g).join('')}</svg>`)
+}
+const env = new nunjucks.Environment(new nunjucks.FileSystemLoader(`${root}guide`), { autoescape: true, throwOnUndefined: false })
+env.addGlobal('icon', icon)
+
+const examples = new Map(JSON.parse(read('dist/examples.json')).map((e) => [e.name, e]))
+const rules = new Map(JSON.parse(read('dist/rules.json')).map((r) => [r.id, r]))
+const { groups, samples } = JSON.parse(read('guide/samples.json'))
+const shown = groups.flatMap((g) => g.items)
+const gap = [...examples.keys()].filter((n) => !shown.includes(n) || !samples[n])
+if (gap.length) throw new Error(`Add these examples to guide/samples.json: ${gap.join(', ')}`)
+
+const rulesUrl = 'https://github.com/cronxco/design/blob/main/DESIGN_LANGUAGE.md'
+const slug = (r) => r.body.split('\n')[0].replace(/^#+ /, '').toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/ /g, '-')
+const ruleLink = (id) => ({ id, title: rules.get(id).title, url: `${rulesUrl}#${slug(rules.get(id))}` })
+
+// Fields named *_html hold markup the app has already sanitised.
+const trusted = (d) => Object.fromEntries(Object.entries(d).map(([k, v]) => [k, k.endsWith('_html') ? safe(v) : v]))
+const render = (name) => {
+  const { data, wrap = '', tag = 'div' } = samples[name]
+  return `<${tag} class="${wrap}">${data.map((d) => env.renderString(examples.get(name).jinja, trusted(d))).join('\n')}</${tag}>`
+}
+// Each preview appears twice, so ids in the dark copy need their own names.
+const darkIds = (html) => html.replace(/\b(id|for|aria-describedby)="([^"]+)"/g, '$1="$2-dark"')
+const component = (name) => {
+  const e = examples.get(name), html = render(name)
+  return { ...e, title: name.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()), light: safe(html), dark: safe(darkIds(html)), links: e.rules.map(ruleLink), note: safe(marked.parseInline(e.notes.replace(/ ?Jinja: `icon\(.*$/, '').replace(/<[^>]+>/g, '`$&`'))) }
+}
+
+const hex = (v) => (v.startsWith('#') ? v : `#${parse(v).rgb.map((x) => Math.round(Math.min(1, Math.max(0, x)) * 255).toString(16).padStart(2, '0')).join('')}`)
+const both = (n) => ({ light: hex(resolve(n, 'light')), dark: hex(resolve(n, 'dark')) })
+const ratio = (f, b) => ['light', 'dark'].map((m) => contrast(resolve(f, m), resolve(b, m)).toFixed(1))
+const roleUse = {
+  primary: 'The one action on a screen, the active tab, progress', accent: 'Links on their own, and disclosure controls',
+  success: 'Healthy, complete, running', warning: 'Needs a look soon', error: 'Failed, or needs action now', info: 'Worth knowing',
+}
+const roles = Object.entries(roleUse).map(([name, use]) => ({ name, use, ...both(name), on: both(`${name}-content`), ratio: ratio(`${name}-content`, name) }))
+const domain = domains.map((name) => ({ name, glyph: glyphs.icons[name], ...both(`domain-${name}`), ink: both(`domain-${name}-ink`), ratio: ratio(`domain-${name}-ink`, 'base-100') }))
+const ramp = Object.entries(Object.groupBy(ramps, (t) => t.name.split('-')[0])).map(([name, steps]) => ({
+  name, steps: steps.map((t) => ({ n: t.name.split('-')[1], hex: t.value, ink: contrast('#ffffff', t.value) >= 4.5 ? '#ffffff' : '#011627' })),
+}))
+
+const list = (id, re) => [...rules.get(id).body.matchAll(re)]
+const md = (s) => safe(marked.parseInline(s).replace(/href="#([^"]*)"/g, `href="${rulesUrl}#$1"`))
+const principles = list('1', /^\d+\. \*\*(.+?)\*\* (.+)$/gm).map(([, title, text]) => ({ title: title.replace(/\.$/, ''), text: md(text) }))
+const checklist = list('15', /^- \[ \] (.+)$/gm).map(([, t]) => md(t))
+const typeSample = { 'Detail page hero value': '7h 55m', 'Detail page title': 'Resting heart rate', 'Card hero value': '8,412', 'Compact card hero value': '£24.80', 'Section title': 'Linked blocks (5)', 'Card title, list item title': 'Morning run', Body: 'You slept longer than usual.', 'Meta, eyebrow': 'Sleep, 2 hours ago' }
+const scale = list('4', /^\| ([^|]+) \| `([^`]+)`.*\|$/gm).filter(([, n]) => typeSample[n]).map(([, name, classes]) => ({ name, classes, sample: typeSample[name] }))
+if (principles.length < 5 || !checklist.length || scale.length !== Object.keys(typeSample).length) throw new Error('DESIGN_LANGUAGE.md sections 1, 4 or 15 changed shape; update scripts/guide.mjs')
+
+const use = marked.parse(read('README.md').match(/## Use it\n([^]*?)\n## /)[1]).replace(/<pre>/g, '<pre class="overflow-x-auto rounded-box bg-base-200 p-4 text-sm">').replace(/<table>/g, '<table class="table">')
+const fonts = source.type.fonts.map((f) => `@font-face{font-family:"${f.family}";src:url(data:font/woff2;base64,${readFileSync(root + f.file).toString('base64')}) format("woff2");font-weight:${f.weight};font-style:${f.style};font-display:swap}`).join('\n')
+
+const page = env.render('page.njk', {
+  groups: groups.map((g) => ({ ...g, items: g.items.map(component) })),
+  hero: { live: safe(render('live-slot')), tiles: safe(render('reading-tile')), rows: safe(render('reading-row')) },
+  roles, domain, ramp, principles, checklist, scale, rulesUrl,
+  spacing: source.spacing.tokens, radius: source.radius.tokens,
+  grounds: ['base-100', 'base-200', 'base-300'].map((n) => ({ name: n, ...both(n) })),
+  glyphs: Object.entries(glyphs.icons).map(([name, fa]) => ({ name, fa })), faVersion: glyphs.fontawesome,
+  use: safe(use), fonts: '@@FONTS@@', css: '@@CSS@@',
+})
+
+// Compile the page's CSS with the package's own theme, as an app would.
+const tmp = `${root}node_modules/.guide`
+mkdirSync(tmp, { recursive: true })
+writeFileSync(`${tmp}/page.html`, page)
+writeFileSync(`${tmp}/in.css`, `@import "tailwindcss" source(none);\n@import "${root}dist/theme.css";\n@source "./page.html";\n${read('guide/guide.css')}`)
+execFileSync('npx', ['tailwindcss', '-i', `${tmp}/in.css`, '-o', `${tmp}/out.css`, '--minify'], { cwd: root, stdio: 'pipe' })
+// Hosts that only know "light" and "dark" get the matching Spark theme.
+const css = readFileSync(`${tmp}/out.css`, 'utf8').replace(/\[data-theme="?(spark-dark|spark)"?\]/g, (m, t) => `:is(${m},[data-theme=${t === 'spark' ? 'light' : 'dark'}])`)
+rmSync(tmp, { recursive: true })
+mkdirSync(`${root}docs`, { recursive: true })
+writeFileSync(`${root}docs/index.html`, page.replace('@@FONTS@@', () => fonts).replace('@@CSS@@', () => css).replace(/[ \t]+$/gm, ''))
+console.log(`guide: ${shown.length} components, ${Object.keys(glyphs.icons).length} glyphs`)

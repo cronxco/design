@@ -27,7 +27,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "node scripts/build.mjs && node scripts/bundle.mjs",
+    "build": "node scripts/build.mjs && node scripts/bundle.mjs && node scripts/guide.mjs",
     "test": "node --test test/*.test.mjs",
     "prepack": "npm run build && npm test"
   },
@@ -47,10 +47,13 @@
     "node": ">=20"
   },
   "devDependencies": {
+    "@fortawesome/fontawesome-free": "6.7.2",
     "@modelcontextprotocol/sdk": "^1.32.3",
     "@tailwindcss/cli": "^4.3.3",
     "daisyui": "^5.8.3",
     "esbuild": "^0.28.2",
+    "marked": "^18.4.5",
+    "nunjucks": "^3.2.4",
     "tailwindcss": "^4.3.3",
     "zod": "^4.6.7"
   }
