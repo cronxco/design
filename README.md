@@ -49,7 +49,7 @@ Commit the regenerated `Sources/`, `Package.swift` and `docs/`. `dist/` is built
 
 ## Release it
 
-Change the version in a pull request with `npm version <major|minor|patch> --no-git-tag-version`. When it merges to `main`, `release.yml` runs the checks, publishes to npm and adds the matching Git tag. Merges that leave the version alone publish nothing.
+Change the version in a pull request with `npm version <major|minor|patch> --no-git-tag-version`, then run `npm run build`, because the guide shows the version. When it merges to `main`, `release.yml` runs the checks, publishes to npm and adds the matching Git tag. Merges that leave the version alone publish nothing.
 
 ## Licences
 
