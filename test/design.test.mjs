@@ -71,6 +71,13 @@ test('the guide shows every example, fully rendered', () => {
   for (const b of [/@@/, /\{\{|\{%/, /\bundefined\b/, /&lt;(?!x-)/]) assert.doesNotMatch(previews, b)
 })
 
+test('the guide holds every rule, and its links lead somewhere', () => {
+  const pages = Object.fromEntries(['index.html', 'rules.html'].map((p) => [p, read(`docs/${p}`)]))
+  const ids = Object.fromEntries(Object.entries(pages).map(([p, html]) => [p, new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]))]))
+  for (const r of rules) assert.ok(new RegExp(`<h[23] id="[^"]+">${r.id.replace('.', '\\.')}[. ]`).test(pages['rules.html']), r.id)
+  for (const [page, html] of Object.entries(pages)) for (const [, file, id] of html.matchAll(/href="((?:index|rules)\.html)?#([^"]+)"/g)) assert.ok(ids[file ?? page].has(id), `${page} links to ${file ?? ''}#${id}`)
+})
+
 test('the MCP server answers, stays read-only and refuses unknown names', async () => {
   const client = new Client({ name: 'test', version: '1' })
   await client.connect(new StdioClientTransport({ command: process.execPath, args: [`${root}dist/mcp.mjs`], cwd: tmpdir() }))

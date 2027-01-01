@@ -1,4 +1,4 @@
-// Builds docs/index.html: a self-contained guide that renders the real examples with the real theme.
+// Builds docs/: two self-contained pages. index.html renders the real examples with the real theme; rules.html is DESIGN_LANGUAGE.md.
 // Run after build.mjs, which writes dist/.
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
@@ -27,7 +27,7 @@ if (gap.length) throw new Error(`Add these examples to guide/samples.json: ${gap
 
 const rulesUrl = 'https://github.com/cronxco/design/blob/main/DESIGN_LANGUAGE.md'
 const slug = (r) => r.body.split('\n')[0].replace(/^#+ /, '').toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/ /g, '-')
-const ruleLink = (id) => ({ id, title: rules.get(id).title, url: `${rulesUrl}#${slug(rules.get(id))}` })
+const ruleLink = (id) => ({ id, title: rules.get(id).title, url: `rules.html#${slug(rules.get(id))}` })
 
 // Fields named *_html hold markup the app has already sanitised.
 const trusted = (d) => Object.fromEntries(Object.entries(d).map(([k, v]) => [k, k.endsWith('_html') ? safe(v) : v]))
@@ -58,7 +58,7 @@ const ramp = Object.entries(Object.groupBy(ramps, (t) => t.name.split('-')[0])).
 }))
 
 const list = (id, re) => [...rules.get(id).body.matchAll(re)]
-const md = (s) => safe(marked.parseInline(s).replace(/href="#([^"]*)"/g, `href="${rulesUrl}#$1"`))
+const md = (s) => safe(marked.parseInline(s).replace(/href="#([^"]*)"/g, 'href="rules.html#$1"'))
 const principles = list('1', /^\d+\. \*\*(.+?)\*\* (.+)$/gm).map(([, title, text]) => ({ title: title.replace(/\.$/, ''), text: md(text) }))
 const checklist = list('15', /^- \[ \] (.+)$/gm).map(([, t]) => md(t))
 const typeSample = { 'Detail page hero value': '7h 55m', 'Detail page title': 'Resting heart rate', 'Card hero value': '8,412', 'Compact card hero value': '£24.80', 'Section title': 'Linked blocks (5)', 'Card title, list item title': 'Morning run', Body: 'You slept longer than usual.', 'Meta, eyebrow': 'Sleep, 2 hours ago' }
@@ -68,37 +68,57 @@ if (principles.length < 5 || !checklist.length || scale.length !== Object.keys(t
 const use = marked.parse(read('README.md').match(/## Use it\n([^]*?)\n## /)[1]).replace(/<pre>/g, '<pre class="overflow-x-auto rounded-box bg-base-200 p-4 text-sm">').replace(/<table>/g, '<table class="table">')
 const fonts = source.type.fonts.map((f) => `@font-face{font-family:"${f.family}";src:url(data:font/woff2;base64,${readFileSync(root + f.file).toString('base64')}) format("woff2");font-weight:${f.weight};font-style:${f.style};font-display:swap}`).join('\n')
 
-// The guide's own shell is the package's navigation (12.12). Its places are the sections of this one page, in page order.
-const place = ([id, label, concept]) => ({ url: `#${id}`, label, glyph: glyphs.icons[concept], current: false })
+// The guide's own shell is the package's navigation (12.12). Its places are the rules page and the sections of the index, in page order.
+const place = ([id, label, concept]) => ({ url: id.includes('.') ? id : `#${id}`, label, glyph: glyphs.icons[concept], current: false })
 const primary = [['colour', 'Colour', 'colour'], ['type', 'Type', 'typography'], ['glyphs', 'Glyphs', 'glyph'], ['components', 'Components', 'component']].map(place)
-const guidance = { label: 'Guidance', entries: [['principles', 'Principles', 'principle'], ['space', 'Space', 'spacing'], ['checklist', 'Checklist', 'checklist'], ['use', 'Use it', 'install']].map(place) }
+const guidance = { label: 'Guidance', entries: [['principles', 'Principles', 'principle'], ['space', 'Space', 'spacing'], ['checklist', 'Checklist', 'checklist'], ['use', 'Use it', 'install'], ['rules.html', 'All rules', 'knowledge']].map(place) }
 const version = { version: JSON.parse(read('package.json')).version, version_url: 'https://github.com/cronxco/design/commits/main' }
 const shell = (name, data) => safe(env.renderString(examples.get(name).jinja, data))
 
-const page = env.render('page.njk', {
+// On the rules page, the other places are links back to the index.
+const shellFor = (rulesPage) => {
+  const at = (p) => (rulesPage ? { ...p, url: p.url.startsWith('#') ? `index.html${p.url}` : p.url, current: p.url === 'rules.html' } : p)
+  const main = primary.map(at), more = [{ ...guidance, entries: guidance.entries.map(at) }]
+  return {
+    top: shell('top-bar', { home_url: rulesPage ? 'index.html' : '#top', app_name: 'Cronx design' }),
+    side: shell('side-nav', { expanded: true, groups: [{ entries: main }, ...more], foot_items: [], ...version }),
+    bottom: shell('bottom-bar', { primary: main, more, more_is_current: rulesPage, ...version }),
+  }
+}
+const common = { rulesUrl, faVersion: glyphs.fontawesome, fonts: '@@FONTS@@', css: '@@CSS@@' }
+
+const index = env.render('index.njk', {
+  ...common, title: 'Cronx design guide', shell: shellFor(false),
   groups: groups.map((g) => ({ ...g, items: g.items.map(component) })),
-  shell: {
-    top: shell('top-bar', { home_url: '#top', app_name: 'Cronx design' }),
-    side: shell('side-nav', { expanded: true, groups: [{ entries: primary }, guidance], foot_items: [], ...version }),
-    bottom: shell('bottom-bar', { primary, more: [guidance], ...version }),
-  },
   hero: { live: safe(render('live-slot')), tiles: safe(render('reading-tile')), rows: safe(render('reading-row')) },
-  roles, domain, ramp, principles, checklist, scale, rulesUrl,
+  roles, domain, ramp, principles, checklist, scale,
   spacing: source.spacing.tokens, radius: source.radius.tokens,
   grounds: ['base-100', 'base-200', 'base-300'].map((n) => ({ name: n, ...both(n) })),
-  glyphs: Object.entries(glyphs.icons).map(([name, fa]) => ({ name, fa })), faVersion: glyphs.fontawesome,
-  use: safe(use), fonts: '@@FONTS@@', css: '@@CSS@@',
+  glyphs: Object.entries(glyphs.icons).map(([name, fa]) => ({ name, fa })),
+  use: safe(use),
 })
 
-// Compile the page's CSS with the package's own theme, as an app would.
+// The rules in full. Headings keep GitHub's anchors, so links inside the text work in both places.
+const rulesHtml = [...rules.values()].map((r) => marked.parse(r.body)
+  .replace(/<(h[23])>/, `<$1 id="${slug(r)}">`)
+  .replace(/<pre>/g, '<pre class="overflow-x-auto rounded-box bg-base-200 p-4 text-sm" tabindex="0">')
+  .replace(/<table>/g, '<div class="scroll overflow-x-auto" tabindex="0"><table class="table">').replace(/<\/table>/g, '</table></div>')
+  .replace(/<a /g, '<a class="text-accent" ').replace(/<hr>/g, '')).join('\n')
+const entry = (r) => ({ id: r.id, title: r.title, slug: slug(r) })
+const all = [...rules.values()]
+const sections = all.filter((r) => !r.id.includes('.')).map((r) => ({ ...entry(r), parts: all.filter((p) => p.id.startsWith(`${r.id}.`)).map(entry) }))
+const rulesPage = env.render('rules.njk', { ...common, title: 'Design rules - Cronx design guide', shell: shellFor(true), sections, rules: safe(rulesHtml) })
+const pages = { 'index.html': index, 'rules.html': rulesPage }
+
+// Compile the pages' CSS with the package's own theme, as an app would.
 const tmp = `${root}node_modules/.guide`
 mkdirSync(tmp, { recursive: true })
-writeFileSync(`${tmp}/page.html`, page)
-writeFileSync(`${tmp}/in.css`, `@import "tailwindcss" source(none);\n@import "${root}dist/theme.css";\n@source "./page.html";\n${read('guide/guide.css')}`)
+for (const [name, html] of Object.entries(pages)) writeFileSync(`${tmp}/${name}`, html)
+writeFileSync(`${tmp}/in.css`, `@import "tailwindcss" source(none);\n@import "${root}dist/theme.css";\n@source "./*.html";\n${read('guide/guide.css')}`)
 execFileSync('npx', ['tailwindcss', '-i', `${tmp}/in.css`, '-o', `${tmp}/out.css`, '--minify'], { cwd: root, stdio: 'pipe' })
 // Hosts that only know "light" and "dark" get the matching Spark theme.
 const css = readFileSync(`${tmp}/out.css`, 'utf8').replace(/\[data-theme="?(spark-dark|spark)"?\]/g, (m, t) => `:is(${m},[data-theme=${t === 'spark' ? 'light' : 'dark'}])`)
 rmSync(tmp, { recursive: true })
 mkdirSync(`${root}docs`, { recursive: true })
-writeFileSync(`${root}docs/index.html`, page.replace('@@FONTS@@', () => fonts).replace('@@CSS@@', () => css).replace(/[ \t]+$/gm, ''))
-console.log(`guide: ${shown.length} components, ${Object.keys(glyphs.icons).length} glyphs`)
+for (const [name, html] of Object.entries(pages)) writeFileSync(`${root}docs/${name}`, html.replace('@@FONTS@@', () => fonts).replace('@@CSS@@', () => css).replace(/[ \t]+$/gm, ''))
+console.log(`guide: ${shown.length} components, ${Object.keys(glyphs.icons).length} glyphs, ${rules.size} rule sections`)

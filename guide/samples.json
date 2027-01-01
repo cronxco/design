@@ -1,19 +1,19 @@
 {
   "groups": [
-    { "id": "state", "title": "State screens", "intro": "For \"how is this now?\" about one thing: a room, an appliance, a balance. Zones always run in the same order, and only things the reader can operate have a surface.", "items": ["live-slot", "reading-tile", "reading-row"] },
+    { "id": "state", "title": "State screens", "intro": "For \"how is this now?\" about one thing: a day, a balance, a goal. Zones always run in the same order, and only things the reader can operate have a surface.", "items": ["live-slot", "reading-tile", "reading-row"] },
     { "id": "cards", "title": "Cards and values", "intro": "For feeds, briefings and dashboards. Lead with the number, then one line that says what it means.", "items": ["block-card", "metric", "list-row", "generated-surface"] },
     { "id": "status", "title": "Status and empty states", "intro": "A chip means the reader has something to do. Everything else is plain text.", "items": ["status-chip", "empty-state"] },
     { "id": "pages", "title": "Page parts and input", "intro": "One primary action on a page, and a visible label on every control.", "items": ["page-header", "filter-bar", "form"] },
     { "id": "navigation", "title": "Navigation", "intro": "One menu for each app, drawn as a sidebar, a rail or a bottom bar to suit the width. The reader can always see where they are and how to go back.", "items": ["top-bar", "side-nav", "bottom-bar", "section-nav", "view-switch", "detail-header"] }
   ],
   "samples": {
-    "live-slot": { "data": [{ "live": { "url": "#", "glyph": "droplet", "title": "Dishwasher washing", "time_left": "1 hour 34 minutes left", "progress": 55 }, "more": 1, "more_url": "#" }] },
+    "live-slot": { "data": [{ "live": { "url": "#", "glyph": "person-running", "title": "Importing workouts", "time_left": "2 minutes left", "progress": 55 }, "more": 1, "more_url": "#" }] },
     "reading-tile": { "data": [{ "readings": [
-      { "glyph": "sun", "label": "Temperature", "value": "19.0 °C" }, { "glyph": "droplet", "label": "Humidity", "value": "45%" },
-      { "glyph": "bolt", "label": "Energy", "value": "Moderate" }, { "glyph": "triangle-exclamation", "label": "Router", "value": "Offline", "attention": true }] }] },
+      { "glyph": "moon", "label": "Sleep", "value": "7h 55m" }, { "glyph": "person-walking", "label": "Steps", "value": "8,412" },
+      { "glyph": "sterling-sign", "label": "Spent today", "value": "£24.80" }, { "glyph": "triangle-exclamation", "label": "Tasks", "value": "1 overdue", "attention": true }] }] },
     "reading-row": { "data": [{ "readings": [
-      { "glyph": "clock", "label": "Last brew", "value": "750 ml, 08:52" }, { "glyph": "droplet", "label": "Water", "value": "Not empty" },
-      { "glyph": "triangle-exclamation", "label": "Accent lamp", "value": "Offline", "attention": true }] }] },
+      { "glyph": "calendar", "label": "Team lunch", "value": "12:30" }, { "glyph": "bookmark", "label": "Saved to read", "value": "6 articles" },
+      { "glyph": "triangle-exclamation", "label": "Bank connection", "value": "Expired", "attention": true }] }] },
     "block-card": { "wrap": "grid gap-3 sm:grid-cols-2", "data": [
       { "domain": "health", "glyph": "moon", "label": "Sleep", "url": "#", "iso_time": "2027-01-01T07:40", "time": "2h ago", "value": "84", "unit": "", "context": "↑ 6 above 30d trend" },
       { "domain": "money", "glyph": "receipt", "label": "Payment", "url": "#", "iso_time": "2027-01-01T08:12", "time": "1h ago", "value": "£24.80", "unit": "", "context": "Groceries" }] },
