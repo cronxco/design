@@ -4,5 +4,5 @@
     "12.2",
     "3.5"
   ],
-  "notes": "Icons are neutral, and hexagon-nodes marks what Flint did. Not for a day's events: those are rows or cards. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+  "notes": "Icons are neutral, and hexagon-nodes marks what AI did. Not for a day's events: those are rows or cards. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
 }

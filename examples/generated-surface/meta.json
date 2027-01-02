@@ -1,8 +1,8 @@
 {
-  "summary": "The surface for AI-generated content, with the AI icon and the word Summary or Flint.",
+  "summary": "The surface for AI-generated content, with the AI icon and the name the app gives it.",
   "rules": [
     "3.5",
     "3.3"
   ],
-  "notes": "One per card. Render the summary markdown to HTML and sanitise it before it reaches this template. A link or key fact takes class=\"font-semibold text-highlight\", and a link is underlined too. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+  "notes": "\"Summary\" is an example: use the name your app has chosen, and keep it the same throughout. One per card. Render the summary markdown to HTML and sanitise it before it reaches this template. A link or key fact takes class=\"font-semibold text-highlight\", and a link is underlined too. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
 }

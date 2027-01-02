@@ -42,6 +42,8 @@ public enum CronxGlyph: String, CaseIterable, Sendable {
     case link
     case flint
     case photo
+    case wine
+    case wineBottle
     case bedtime
     case morning
     case afternoon
@@ -64,6 +66,8 @@ public enum CronxGlyph: String, CaseIterable, Sendable {
     case add
     case edit
     case delete
+    case close
+    case takePhoto
     case search
     case filter
     case settings
@@ -153,6 +157,8 @@ public enum CronxGlyph: String, CaseIterable, Sendable {
         case .link: "link"
         case .flint: "hexagon-nodes"
         case .photo: "image"
+        case .wine: "wine-glass"
+        case .wineBottle: "wine-bottle"
         case .bedtime: "bed"
         case .morning: "sun"
         case .afternoon: "cloud-sun"
@@ -175,6 +181,8 @@ public enum CronxGlyph: String, CaseIterable, Sendable {
         case .add: "plus"
         case .edit: "pen"
         case .delete: "trash"
+        case .close: "xmark"
+        case .takePhoto: "camera"
         case .search: "magnifying-glass"
         case .filter: "filter"
         case .settings: "gear"

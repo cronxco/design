@@ -436,7 +436,7 @@
 </tr>
 </tbody></table></div>
 <ul>
-<li>The icon is always <code>fas.hexagon-nodes</code>, with the word &quot;Summary&quot; or &quot;Flint&quot;, never the icon alone. Flint and all generated content share it. Never put it beside text a person wrote.</li>
+<li>The icon is always <code>fas.hexagon-nodes</code>, with a short name beside it, never the icon alone. Each app chooses its own name, such as &quot;Summary&quot;, &quot;Flint&quot; or &quot;Sommelier Intelligence&quot;, and uses it throughout. All generated content shares the icon. Never put it beside text a person wrote.</li>
 <li><strong>Only AI-generated content has a gradient.</strong> Domain washes are flat, so the two can&#39;t be confused.</li>
 <li>Text on the surface stays <code>base-content</code>, apart from highlights (3.3).</li>
 <li>One generated surface for each card, and never one inside another. Inside a list of generated items, the card carries the surface and the rows stay plain. Keep section spacing between two bands.</li>
@@ -838,6 +838,14 @@
 <td>Photo</td>
 <td><code>fas.image</code></td>
 </tr>
+<tr>
+<td>Wine</td>
+<td><code>fas.wine-glass</code></td>
+</tr>
+<tr>
+<td>Wine bottle, cellar</td>
+<td><code>fas.wine-bottle</code></td>
+</tr>
 </tbody></table></div>
 <p>Interface icons:</p>
 <div class="scroll overflow-x-auto" tabindex="0"><table class="table">
@@ -858,6 +866,14 @@
 <tr>
 <td>Delete</td>
 <td><code>fas.trash</code></td>
+</tr>
+<tr>
+<td>Close, dismiss</td>
+<td><code>fas.xmark</code></td>
+</tr>
+<tr>
+<td>Take a photo</td>
+<td><code>fas.camera</code></td>
 </tr>
 <tr>
 <td>Search</td>
@@ -1360,7 +1376,7 @@
 <li>The drawer is closed by default (<code>$showSidebar = false</code>). In it, the timeline is open and technical metadata is closed.</li>
 <li>On iOS the same split is a scroll view of content surfaces, with the drawer as an inspector sheet opened from <code>fas.sliders</code> in the toolbar, the same icon as the web.</li>
 <li><strong>Tags stay on the page.</strong> They are links the reader acts on (7.5), so they sit in the main view after related items, not in the drawer.</li>
-<li><strong>The timeline</strong> is daisyUI&#39;s Timeline: what happened to this one record, newest first. Its icons are neutral, and hexagon-nodes marks what Flint did. A day&#39;s events are rows or cards instead.</li>
+<li><strong>The timeline</strong> is daisyUI&#39;s Timeline: what happened to this one record, newest first. Its icons are neutral, and hexagon-nodes marks what AI did. A day&#39;s events are rows or cards instead.</li>
 <li>Times follow <a class="text-accent" href="#9-writing-data">section 9</a>.</li>
 </ul>
 
@@ -1638,7 +1654,7 @@
 <h3 id="1214-guided-steps-and-conversations">12.14 Guided steps and conversations</h3>
 <ul>
 <li><strong>Steps</strong> show where you are in three to five steps that always run in the same order, such as connecting a bank. Steps that are done have a check icon, the current one is bold, and the rest are neutral. For one amount of progress, use Progress.</li>
-<li><strong>A chat bubble</strong> holds only what a person wrote. It sits on the trailing side, at <code>accent</code> 18%. Flint&#39;s answer is written straight on the page under the Flint byline, as a wholly AI environment (3.5), with no bubble.</li>
+<li><strong>A chat bubble</strong> holds only what a person wrote. It sits on the trailing side, at <code>accent</code> 18%. The AI&#39;s answer is written straight on the page, under the icon and the app&#39;s name for it, as a wholly AI environment (3.5) with no bubble.</li>
 </ul>
 
 <h2 id="15-checklist-for-a-new-screen">15. Checklist for a new screen</h2>

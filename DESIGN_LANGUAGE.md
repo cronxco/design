@@ -161,7 +161,7 @@ AI-generated content is always distinguishable from content by people or trusted
 | **Generated band** | Content in a reading flow, such as an article's summary and takeaways | The same gradient across the full width, with fine lines above and below |
 | **Wholly AI environment** | A place where everything is AI-written, such as a chat or a guided briefing | The AI icon at the top, in a contrasting colour, says who is writing. It doesn't use the generated surface |
 
-- The icon is always `fas.hexagon-nodes`, with the word "Summary" or "Flint", never the icon alone. Flint and all generated content share it. Never put it beside text a person wrote.
+- The icon is always `fas.hexagon-nodes`, with a short name beside it, never the icon alone. Each app chooses its own name, such as "Summary", "Flint" or "Sommelier Intelligence", and uses it throughout. All generated content shares the icon. Never put it beside text a person wrote.
 - **Only AI-generated content has a gradient.** Domain washes are flat, so the two can't be confused.
 - Text on the surface stays `base-content`, apart from highlights (3.3).
 - One generated surface for each card, and never one inside another. Inside a list of generated items, the card carries the surface and the rows stay plain. Keep section spacing between two bands.
@@ -310,6 +310,8 @@ Block and event kinds (domains are in [3.2](#32-domain-colours)):
 | Link | `fas.link` |
 | Flint, AI-generated content | `fas.hexagon-nodes` |
 | Photo | `fas.image` |
+| Wine | `fas.wine-glass` |
+| Wine bottle, cellar | `fas.wine-bottle` |
 
 Interface icons:
 
@@ -318,6 +320,8 @@ Interface icons:
 | Add, create | `fas.plus` |
 | Edit | `fas.pen` |
 | Delete | `fas.trash` |
+| Close, dismiss | `fas.xmark` |
+| Take a photo | `fas.camera` |
 | Search | `fas.magnifying-glass` |
 | Filter | `fas.filter` |
 | Settings | `fas.gear` |
@@ -585,7 +589,7 @@ A detail page (an event, object, block or integration) shows what the reader cam
 - The drawer is closed by default (`$showSidebar = false`). In it, the timeline is open and technical metadata is closed.
 - On iOS the same split is a scroll view of content surfaces, with the drawer as an inspector sheet opened from `fas.sliders` in the toolbar, the same icon as the web.
 - **Tags stay on the page.** They are links the reader acts on (7.5), so they sit in the main view after related items, not in the drawer.
-- **The timeline** is daisyUI's Timeline: what happened to this one record, newest first. Its icons are neutral, and hexagon-nodes marks what Flint did. A day's events are rows or cards instead.
+- **The timeline** is daisyUI's Timeline: what happened to this one record, newest first. Its icons are neutral, and hexagon-nodes marks what AI did. A day's events are rows or cards instead.
 - Times follow [section 9](#9-writing-data).
 
 ### 12.3 Sections inside a page
@@ -777,7 +781,7 @@ Markup: the `navbar`, `menu`, `dock`, `tabs`, `join` and `detail-header` example
 ### 12.14 Guided steps and conversations
 
 - **Steps** show where you are in three to five steps that always run in the same order, such as connecting a bank. Steps that are done have a check icon, the current one is bold, and the rest are neutral. For one amount of progress, use Progress.
-- **A chat bubble** holds only what a person wrote. It sits on the trailing side, at `accent` 18%. Flint's answer is written straight on the page under the Flint byline, as a wholly AI environment (3.5), with no bubble.
+- **A chat bubble** holds only what a person wrote. It sits on the trailing side, at `accent` 18%. The AI's answer is written straight on the page, under the icon and the app's name for it, as a wholly AI environment (3.5) with no bubble.
 
 ## 15. Checklist for a new screen
 
