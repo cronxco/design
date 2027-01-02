@@ -4,5 +4,5 @@
     "3.5",
     "10.2"
   ],
-  "notes": "At most one on a screen. Set `aria-busy=\"true\"` while the insight is being written: the glow moves, then stays still when it finishes. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+  "notes": "\"Flint\" is an example: use the name your app has chosen. At most one on a screen. Set `aria-busy=\"true\"` while the insight is being written: the glow moves, then stays still when it finishes. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
 }
