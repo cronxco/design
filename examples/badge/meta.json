@@ -1,0 +1,9 @@
+{
+  "summary": "daisyUI's Badge: filled or soft for a status that informs a decision, outlined or dashed for a tag, category or type.",
+  "rules": [
+    "12.9",
+    "7.5",
+    "3.1"
+  ],
+  "notes": "At most one status badge for each item. A tag takes its domain's ink, or the text colour if it has no domain. A dashed outline suits something provisional, such as a suggested tag. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+}

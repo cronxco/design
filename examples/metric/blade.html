@@ -1,8 +1,0 @@
-<div class="rounded-box bg-base-200 p-3">
-    <p class="text-xs font-semibold text-base-content/70">{{ $label }}</p>
-    <p class="font-display text-2xl font-bold tabular-nums text-hero">{{ $value }}<span class="text-sm text-base-content/70">{{ $unit }}</span></p>
-    <p class="flex items-center gap-1 text-xs text-base-content/70">
-        <x-icon :name="$delta < 0 ? 'fas.arrow-down' : 'fas.arrow-up'" @class(['size-3', 'text-success' => $isGood, 'text-error' => ! $isGood]) aria-hidden="true" />
-        <span>{{ $change }} {{ $delta < 0 ? 'below' : 'above' }} {{ $window }} trend</span>
-    </p>
-</div>

@@ -1,6 +1,6 @@
 <header>
     @if ($parentUrl)
-        <a href="{{ $parentUrl }}" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-highlight hover:underline" wire:navigate>
+        <a href="{{ $parentUrl }}" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent hover:underline" wire:navigate>
             <x-icon name="fas.arrow-left" class="size-4" aria-hidden="true" />
             {{ $parentName }}
         </a>

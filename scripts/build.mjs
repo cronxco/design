@@ -1,5 +1,5 @@
 import { mkdirSync, readFileSync, writeFileSync, readdirSync, rmSync } from 'node:fs'
-import { pkg, source, glyphs, web, modes, resolve, domains, roles, roleToken, ramps, statusInks, webUse } from './tokens.mjs'
+import { pkg, source, glyphs, web, modes, resolve, domains, roles, roleToken, ramps, inks, webUse } from './tokens.mjs'
 import { parse } from './color.mjs'
 
 const root = new URL('../', import.meta.url)
@@ -15,19 +15,21 @@ function vars(mode, indent = '    ') {
   const v = [
     ...roles.map((r) => [`--color-${r}`, resolve(roleToken(r), mode)]),
     ['--highlight', resolve('highlight', mode)],
-    ...domains.flatMap((d) => [[`--domain-${d}`, resolve(`domain-${d}`, mode)], [`--domain-${d}-ink`, resolve(`domain-${d}-ink`, mode)]]),
-    ...statusInks.map((t) => [`--${t}`, resolve(t, mode)]),
-    ['--color-spark', resolve('spark-5', mode)],
-    ['--color-ember', resolve('ember-5', mode)],
+    ...domains.flatMap((d) => [[`--domain-${d}`, resolve(`domain-${d}`, mode)], [`--domain-${d}-ink`, resolve(`domain-${d}-ink`, mode)], [`--domain-${d}-wash`, resolve(`domain-${d}-wash`, mode)]]),
+    ['--base-raised', resolve('base-raised', mode)],
+    ...source.shadow.tokens.map((t) => [`--depth-${t.name}`, t.value[mode]]),
+    ...inks.map((t) => [`--${t}`, resolve(t, mode)]),
     ...['from', 'to'].map((k) => [`--generated-${k === 'from' ? 'spark' : 'ember'}`, `${Math.round(parse(resolve(`generated-${k}`, mode)).a * 100)}%`]),
-    ...(mode === 'dark' ? [['--color-hero', 'var(--color-primary)']] : []),
     ...Object.entries(web).map(([k, x]) => [`--${k}`, x]),
   ]
   return v.map(([k, x]) => `${indent}${k}: ${x};`).join('\n')
 }
 const fam = source.type.families
 const fonts = `    --font-display: ${fam.display};\n    --font-sans: ${fam.sans};\n    --font-mono: ${fam.mono};\n    --font-serif: ${fam.serif};`
-const tints = ['highlight', ...statusInks, ...domains.flatMap((d) => [`domain-${d}`, `domain-${d}-ink`])]
+const tints = ['highlight', ...inks, ...domains.flatMap((d) => [`domain-${d}`, `domain-${d}-ink`])]
+
+const palette = `:root {\n${ramps.map((t) => `    --${t.name}: ${t.value};`).join('\n')}\n}\n`
+const shadows = source.shadow.tokens.map((t) => t.name)
 
 out('dist/theme.css', `${note}@plugin "daisyui" {
     themes:
@@ -48,8 +50,11 @@ ${fonts}
 
 @theme inline {
 ${tints.map((t) => `    --color-${t}: var(--${t});`).join('\n')}
+    --color-base-raised: var(--base-raised);
+${shadows.map((n) => `    --shadow-${n}: var(--depth-${n});`).join('\n')}
 }
 
+${palette}
 ${custom}`)
 
 // No @apply, @theme or @utility here: a CDN copy of Tailwind does not know daisyUI's
@@ -62,7 +67,7 @@ const tint = (t) => [
     `.bg-${t}\\/12 { background-color: color-mix(in oklab, var(--${t}) 12%, transparent); }`,
   ]),
 ].join('\n')
-out('dist/cdn.css', `${note}:root, [data-theme="spark"] {
+out('dist/cdn.css', `${note}${palette}:root, [data-theme="spark"] {
     color-scheme: light;
 ${vars('light')}
 ${fonts}
@@ -83,6 +88,8 @@ body { font-family: var(--font-sans); }
 .font-serif { font-family: var(--font-serif); }
 .text-muted { color: color-mix(in oklab, var(--color-base-content) 70%, transparent); }
 ${tints.map(tint).join('\n')}
+.bg-base-raised { background-color: var(--base-raised); }
+${shadows.map((n) => `.shadow-${n} { box-shadow: var(--depth-${n}); }`).join('\n')}
 ${plainCustom}`)
 
 out('dist/fonts.css', note + source.type.fonts.map((f) => `@font-face {
@@ -93,6 +100,8 @@ out('dist/fonts.css', note + source.type.fonts.map((f) => `@font-face {
     font-display: swap;
 }`).join('\n') + '\n')
 
+out('dist/motion.js', readFileSync(new URL('src/motion.js', root), 'utf8'))
+
 // ---- JSON ----
 const colors = source.color.tokens.map((t) => ({
   group: 'color', name: t.name, light: resolve(t.name, 'light'), dark: resolve(t.name, 'dark'), web: webUse(t.name), usage: t.usage,
@@ -100,7 +109,8 @@ const colors = source.color.tokens.map((t) => ({
 const other = [
   ...source.type.groups.flatMap((g) => g.styles.map((s) => ({ group: 'type', name: s.name, value: `${s.fontWeight} ${s.fontSize} ${s.family ?? g.family}`, web: null, usage: s.usage }))),
   ...source.spacing.tokens.map((t) => ({ group: 'spacing', ...t, web: `${parseInt(t.value) / 4} on the Tailwind scale, as in p-${parseInt(t.value) / 4}` })),
-  ...source.radius.tokens.map((t) => ({ group: 'radius', ...t, web: { 'radius-xs': 'rounded-field', 'radius-sm': 'rounded-box', 'radius-pill': 'rounded-full' }[t.name] ?? null })),
+  ...source.radius.tokens.map((t) => ({ group: 'radius', ...t, web: { 'radius-xs': 'rounded-field', 'radius-sm': 'rounded-lg', 'radius-box': 'rounded-box', 'radius-full': 'rounded-full' }[t.name] ?? null })),
+  ...source.shadow.tokens.map((t) => ({ group: 'shadow', name: t.name, ...t.value, web: `shadow-${t.name}`, usage: t.usage })),
   ...Object.entries(glyphs.icons).map(([k, v]) => ({ group: 'glyph', name: k, value: v, web: `fas.${v}`, usage: `Font Awesome Solid ${glyphs.fontawesome}` })),
 ]
 out('dist/tokens.json', JSON.stringify({ version: pkg.version, tokens: [...colors, ...other] }, null, 1))
@@ -121,7 +131,7 @@ import UIKit
 #endif
 
 public enum CronxPalette {
-${ramps.map((t) => `    public static let ${camel(t.name)} = ${swift(t.value)} // ${t.value}`).join('\n')}
+${ramps.map((t) => `    public static let ${camel(t.name.replace('cronx-', ''))} = ${swift(t.value)} // ${t.value}`).join('\n')}
 }
 
 public enum CronxColor {
@@ -142,7 +152,7 @@ ${roleTokens.map((t) => {
 }
 `)
 const px = (t) => parseInt(t.value)
-out('Sources/CronxDesign/Metrics.swift', `${head}import CoreGraphics
+out('Sources/CronxDesign/Metrics.swift', `${head}import SwiftUI
 
 public enum CronxSpacing {
 ${source.spacing.tokens.map((t) => `    /// ${t.usage}\n    public static let ${t.name.replace('space-', '')}: CGFloat = ${px(t)}`).join('\n')}
@@ -150,6 +160,26 @@ ${source.spacing.tokens.map((t) => `    /// ${t.usage}\n    public static let ${
 
 public enum CronxRadius {
 ${source.radius.tokens.map((t) => `    /// ${t.usage}\n    public static let ${t.name.replace('radius-', '')}: CGFloat = ${px(t)}`).join('\n')}
+}
+
+/// Three heights. SwiftUI draws one shadow, so these follow the larger of each web pair.
+public enum CronxDepth {
+${source.shadow.tokens.map((t) => `    /// ${t.usage}\n    case ${t.name}`).join('\n')}
+
+    var shadow: (color: Color, radius: CGFloat, y: CGFloat) {
+        switch self {
+${source.shadow.tokens.map((t) => {
+  const [l, d] = modes.map((m) => t.value[m].split(', ').at(-1).split(' '))
+  return `        case .${t.name}: (CronxColor.adaptive(light: ${swift(l[3])}, dark: ${swift(d[3])}), ${parseInt(l[2]) / 2}, ${parseInt(l[1])})`
+}).join('\n')}
+        }
+    }
+}
+
+extension View {
+    public func cronxShadow(_ depth: CronxDepth) -> some View {
+        shadow(color: depth.shadow.color, radius: depth.shadow.radius, y: depth.shadow.y)
+    }
 }
 `)
 out('Sources/CronxDesign/Glyphs.swift', `${head}/// One concept, one Font Awesome Free ${glyphs.fontawesome} Solid icon.

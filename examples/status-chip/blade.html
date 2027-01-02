@@ -1,7 +1,0 @@
-@if ($failed > 0)
-    <span class="badge badge-error">{{ $failed }} need update</span>
-@elseif ($pending > 0)
-    <span class="badge badge-warning">{{ $pending }} pending</span>
-@else
-    <span class="flex items-center gap-2 text-sm text-base-content/70"><x-icon name="fas.circle-check" class="size-4 text-success" aria-hidden="true" />Up to date</span>
-@endif

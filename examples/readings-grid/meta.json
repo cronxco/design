@@ -1,0 +1,9 @@
+{
+  "summary": "The same facts as the readings list, two to a row, for unrelated values at a glance.",
+  "rules": [
+    "8",
+    "12.11",
+    "3.1"
+  ],
+  "notes": "Use 2 to 6 tiles. For more, use a list. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+}

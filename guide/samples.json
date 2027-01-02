@@ -1,39 +1,716 @@
 {
   "groups": [
-    { "id": "state", "title": "State screens", "intro": "For \"how is this now?\" about one thing: a day, a balance, a goal. Zones always run in the same order, and only things the reader can operate have a surface.", "items": ["live-slot", "reading-tile", "reading-row"] },
-    { "id": "cards", "title": "Cards and values", "intro": "For feeds, briefings and dashboards. Lead with the number, then one line that says what it means.", "items": ["block-card", "metric", "list-row", "generated-surface"] },
-    { "id": "status", "title": "Status and empty states", "intro": "A chip means the reader has something to do. Everything else is plain text.", "items": ["status-chip", "empty-state"] },
-    { "id": "pages", "title": "Page parts and input", "intro": "One primary action on a page, and a visible label on every control.", "items": ["page-header", "filter-bar", "form"] },
-    { "id": "navigation", "title": "Navigation", "intro": "One menu for each app, drawn as a sidebar, a rail or a bottom bar to suit the width. The reader can always see where they are and how to go back.", "items": ["top-bar", "side-nav", "bottom-bar", "section-nav", "view-switch", "detail-header"] }
+    {
+      "id": "state",
+      "title": "State screens",
+      "intro": "For \"how is this now?\" about one thing: a day, a balance, a goal. Zones always run in the same order, and only things the reader can operate have a surface.",
+      "items": [
+        "live-slot",
+        "readings-grid",
+        "readings-list"
+      ]
+    },
+    {
+      "id": "cards",
+      "title": "Cards and values",
+      "intro": "For feeds, briefings and dashboards. Lead with the number, then one line that says what it means.",
+      "items": [
+        "card",
+        "stat",
+        "radial-progress",
+        "list",
+        "reference-card"
+      ]
+    },
+    {
+      "id": "generated",
+      "title": "AI-generated content",
+      "intro": "Always marked with hexagon-nodes, so nobody mistakes it for something a person wrote.",
+      "items": [
+        "hero-generated",
+        "generated-surface",
+        "generated-band"
+      ]
+    },
+    {
+      "id": "status",
+      "title": "Status and feedback",
+      "intro": "A status shows how things are. A filled badge means the reader has something to do. A toast confirms that something finished.",
+      "items": [
+        "status",
+        "badge",
+        "toast",
+        "empty-state"
+      ]
+    },
+    {
+      "id": "pages",
+      "title": "Page parts and input",
+      "intro": "One primary action on a page, and a visible label on every control.",
+      "items": [
+        "page-header",
+        "filter-bar",
+        "form"
+      ]
+    },
+    {
+      "id": "navigation",
+      "title": "Navigation",
+      "intro": "One menu for each app, drawn to suit the width. The reader can always see where they are and how to go back.",
+      "items": [
+        "navbar",
+        "menu",
+        "dock",
+        "tabs",
+        "join",
+        "detail-header"
+      ]
+    }
   ],
   "samples": {
-    "live-slot": { "data": [{ "live": { "url": "#", "glyph": "person-running", "title": "Importing workouts", "time_left": "2 minutes left", "progress": 55 }, "more": 1, "more_url": "#" }] },
-    "reading-tile": { "data": [{ "readings": [
-      { "glyph": "moon", "label": "Sleep", "value": "7h 55m" }, { "glyph": "person-walking", "label": "Steps", "value": "8,412" },
-      { "glyph": "sterling-sign", "label": "Spent today", "value": "£24.80" }, { "glyph": "triangle-exclamation", "label": "Tasks", "value": "1 overdue", "attention": true }] }] },
-    "reading-row": { "data": [{ "readings": [
-      { "glyph": "calendar", "label": "Team lunch", "value": "12:30" }, { "glyph": "bookmark", "label": "Saved to read", "value": "6 articles" },
-      { "glyph": "triangle-exclamation", "label": "Bank connection", "value": "Expired", "attention": true }] }] },
-    "block-card": { "wrap": "grid gap-3 sm:grid-cols-2", "data": [
-      { "domain": "health", "glyph": "moon", "label": "Sleep", "url": "#", "iso_time": "2027-01-01T07:40", "time": "2h ago", "value": "84", "unit": "", "context": "↑ 6 above 30d trend" },
-      { "domain": "money", "glyph": "receipt", "label": "Payment", "url": "#", "iso_time": "2027-01-01T08:12", "time": "1h ago", "value": "£24.80", "unit": "", "context": "Groceries" }] },
-    "metric": { "wrap": "grid grid-cols-2 gap-3", "data": [
-      { "label": "Resting heart rate", "value": "52", "unit": "bpm", "delta": -4, "change": "4bpm", "window": "30d", "is_good": true },
-      { "label": "Spent this week", "value": "£142", "unit": "", "delta": 9, "change": "£9", "window": "7d", "is_good": false }] },
-    "list-row": { "wrap": "space-y-3", "tag": "ul", "data": [
-      { "domain": "activity", "glyph": "person-running", "title": "Morning run", "meta": "5.1km", "iso_time": "2027-01-01T07:10", "time": "3h ago", "value": "27m" },
-      { "domain": "media", "glyph": "music", "title": "Evening playlist", "meta": "42 tracks", "iso_time": "2026-12-31T20:05", "time": "Yesterday", "value": "2h 31m" }] },
-    "generated-surface": { "data": [{ "summary_html": "<p>You slept longer than usual and <span class=\"font-semibold text-highlight\">spent £42 less</span> than in a typical week.</p>" }] },
-    "status-chip": { "wrap": "flex flex-wrap items-center gap-6", "data": [{ "failed": 3 }, { "pending": 2 }, {}] },
-    "empty-state": { "data": [{ "glyph": "bookmark", "title": "No bookmarks yet", "message": "Articles you save appear here.", "action_url": "#", "action_label": "Add a bookmark" }] },
-    "page-header": { "data": [{ "title": "Integrations", "subtitle": "Everything that sends data to Spark.", "action_url": "#", "action_label": "Add integration" }] },
-    "filter-bar": { "data": [{ "results_url": "#", "q": "", "statuses": ["Healthy", "Needs update", "Paused"], "status": "", "clear_url": "#" }] },
-    "form": { "data": [{ "action": "#", "name": "Morning briefing", "digest": true }] },
-    "top-bar": {"wrap": "[&>header]:static pb-4", "data": [{"home_url": "#", "app_name": "spark", "search_url": "#", "add_url": "#", "add_label": "Log activity", "notifications_url": "#", "unread": 2, "initials": "DU", "account_links": [{"url": "#", "label": "Settings"}, {"url": "#", "label": "Keyboard shortcuts"}], "logout_url": "#", "csrf_token": "sample"}]},
-    "side-nav": {"wrap": "flex gap-6 [&>nav]:static [&>nav]:flex [&>nav]:h-auto", "data": [{"expanded": true, "groups": [{"label": "", "entries": [{"url": "#", "glyph": "sun", "label": "Day", "current": true}, {"url": "#", "glyph": "hexagon-nodes", "label": "Flint", "current": false}, {"url": "#", "glyph": "sterling-sign", "label": "Money", "current": false}, {"url": "#", "glyph": "bookmark", "label": "Bookmarks", "current": false}]}, {"label": "Explore", "entries": [{"url": "#", "glyph": "circle-check", "label": "Tasks & Projects", "current": false}, {"url": "#", "glyph": "chart-simple", "label": "Metrics", "current": false}, {"url": "#", "glyph": "map", "label": "Map", "current": false}, {"url": "#", "glyph": "circle-play", "label": "Media", "current": false}, {"url": "#", "glyph": "tag", "label": "Tags", "current": false}]}], "foot_items": [{"url": "#", "glyph": "shield-halved", "label": "Admin", "current": false}], "version_url": "#", "version": "1.4.2"}]},
-    "bottom-bar": {"wrap": "[&>.dock]:static [&>.dock]:flex [&>[popover]:popover-open]:block", "data": [{"primary": [{"url": "#", "glyph": "sun", "label": "Day", "current": true}, {"url": "#", "glyph": "hexagon-nodes", "label": "Flint", "current": false}, {"url": "#", "glyph": "sterling-sign", "label": "Money", "current": false}, {"url": "#", "glyph": "bookmark", "label": "Bookmarks", "current": false}], "more_is_current": false, "more": [{"label": "Explore", "entries": [{"url": "#", "glyph": "circle-check", "label": "Tasks & Projects", "current": false}, {"url": "#", "glyph": "chart-simple", "label": "Metrics", "current": false}, {"url": "#", "glyph": "map", "label": "Map", "current": false}, {"url": "#", "glyph": "circle-play", "label": "Media", "current": false}, {"url": "#", "glyph": "tag", "label": "Tags", "current": false}]}, {"label": "", "entries": [{"url": "#", "glyph": "shield-halved", "label": "Admin", "current": false}]}], "version_url": "#", "version": "1.4.2"}]},
-    "section-nav": {"data": [{"section_name": "Money", "pages": [{"url": "#", "label": "Now", "current": true}, {"url": "#", "label": "Accounts", "current": false}, {"url": "#", "label": "Spending", "current": false}, {"url": "#", "label": "Budgets", "current": false}, {"url": "#", "label": "Pots", "current": false}, {"url": "#", "label": "Worth", "current": false}]}]},
-    "view-switch": {"data": [{"label": "View", "views": [{"url": "#", "name": "Cards", "current": true}, {"url": "#", "name": "Table", "current": false}]}]},
-    "detail-header": {"data": [{"parent_url": "#", "parent_name": "Money", "title": "Current account"}]}
+    "live-slot": {
+      "data": [
+        {
+          "live": [
+            {
+              "url": "#",
+              "glyph": "person-running",
+              "title": "Morning run",
+              "time_left": "About 10 minutes left",
+              "progress": 62
+            },
+            {
+              "url": "#",
+              "glyph": "money-bill-transfer",
+              "title": "Importing payments",
+              "time_left": "2 minutes left",
+              "progress": 35
+            }
+          ]
+        }
+      ]
+    },
+    "generated-surface": {
+      "data": [
+        {
+          "summary_html": "<p>You slept longer than usual and <span class=\"font-semibold text-highlight\">spent £42 less</span> than in a typical week, mostly at <a href=\"#\" class=\"font-semibold text-highlight underline\">the supermarket</a>.</p>"
+        }
+      ]
+    },
+    "empty-state": {
+      "data": [
+        {
+          "glyph": "bookmark",
+          "title": "No bookmarks yet",
+          "message": "Articles you save appear here.",
+          "action_url": "#",
+          "action_label": "Add a bookmark"
+        }
+      ]
+    },
+    "page-header": {
+      "data": [
+        {
+          "title": "Integrations",
+          "subtitle": "Everything that sends data to Spark.",
+          "action_url": "#",
+          "action_label": "Add integration"
+        }
+      ]
+    },
+    "filter-bar": {
+      "data": [
+        {
+          "results_url": "#",
+          "q": "",
+          "statuses": [
+            "Healthy",
+            "Needs update",
+            "Paused"
+          ],
+          "status": "",
+          "clear_url": "#"
+        }
+      ]
+    },
+    "form": {
+      "data": [
+        {
+          "action": "#",
+          "name": "Morning briefing",
+          "digest": true
+        }
+      ]
+    },
+    "detail-header": {
+      "data": [
+        {
+          "parent_url": "#",
+          "parent_name": "Money",
+          "title": "Current account"
+        }
+      ]
+    },
+    "readings-grid": {
+      "data": [
+        {
+          "readings": [
+            {
+              "glyph": "moon",
+              "label": "Sleep",
+              "value": "7h 55m"
+            },
+            {
+              "glyph": "person-walking",
+              "label": "Steps",
+              "value": "8,412"
+            },
+            {
+              "glyph": "sterling-sign",
+              "label": "Spent today",
+              "value": "£24.80"
+            },
+            {
+              "glyph": "triangle-exclamation",
+              "label": "Tasks",
+              "value": "1 overdue",
+              "attention": true
+            }
+          ]
+        }
+      ]
+    },
+    "readings-list": {
+      "data": [
+        {
+          "readings": [
+            {
+              "glyph": "calendar",
+              "label": "Team lunch",
+              "value": "12:30"
+            },
+            {
+              "glyph": "bookmark",
+              "label": "Saved to read",
+              "value": "6 articles"
+            },
+            {
+              "glyph": "triangle-exclamation",
+              "label": "Bank connection",
+              "value": "Expired",
+              "attention": true
+            }
+          ]
+        }
+      ]
+    },
+    "card": {
+      "wrap": "grid gap-3 sm:grid-cols-2",
+      "data": [
+        {
+          "domain": "health",
+          "glyph": "heart",
+          "label": "Resting heart rate",
+          "url": "#",
+          "iso_time": "2027-01-01T07:40",
+          "time": "2h ago",
+          "value": "52",
+          "unit": "bpm",
+          "context": "Lower than your usual 56bpm"
+        },
+        {
+          "domain": "money",
+          "glyph": "receipt",
+          "label": "Payment",
+          "url": "#",
+          "iso_time": "2027-01-01T08:12",
+          "time": "1h ago",
+          "value": "£24.80",
+          "unit": "",
+          "context": "Groceries",
+          "wash": true
+        },
+        {
+          "domain": "activity",
+          "glyph": "person-walking",
+          "label": "Steps",
+          "url": "#",
+          "iso_time": "2027-01-01T18:00",
+          "time": "Just now",
+          "value": "8,412",
+          "unit": "",
+          "context": "So far today"
+        },
+        {
+          "domain": "media",
+          "wash": true,
+          "glyph": "music",
+          "label": "Listening",
+          "url": "#",
+          "iso_time": "2026-12-31T20:05",
+          "time": "Yesterday",
+          "value": "2h 31m",
+          "unit": "",
+          "context": "42 tracks"
+        }
+      ]
+    },
+    "stat": {
+      "wrap": "grid grid-cols-1 gap-3 sm:grid-cols-2",
+      "data": [
+        {
+          "label": "Resting heart rate",
+          "value": "52",
+          "unit": "bpm",
+          "delta": -4,
+          "change": "4bpm",
+          "window": "30d",
+          "is_good": true,
+          "domain": "health"
+        },
+        {
+          "label": "Spent this week",
+          "value": "£142",
+          "unit": "",
+          "delta": 9,
+          "change": "£9",
+          "window": "7d",
+          "is_good": false,
+          "domain": "money"
+        }
+      ]
+    },
+    "navbar": {
+      "wrap": "[&>header]:static pb-4",
+      "data": [
+        {
+          "home_url": "#",
+          "app_name": "spark",
+          "search_url": "#",
+          "add_url": "#",
+          "add_label": "Log activity",
+          "notifications_url": "#",
+          "unread": 2,
+          "initials": "DU",
+          "account_links": [
+            {
+              "url": "#",
+              "label": "Settings"
+            },
+            {
+              "url": "#",
+              "label": "Keyboard shortcuts"
+            }
+          ],
+          "logout_url": "#",
+          "csrf_token": "sample",
+          "version": "1.4.2",
+          "version_url": "#"
+        }
+      ]
+    },
+    "menu": {
+      "wrap": "flex gap-6 [&>nav]:static [&>nav]:flex [&>nav]:h-auto",
+      "data": [
+        {
+          "expanded": true,
+          "groups": [
+            {
+              "label": "",
+              "entries": [
+                {
+                  "url": "#",
+                  "glyph": "sun",
+                  "label": "Day",
+                  "current": true
+                },
+                {
+                  "url": "#",
+                  "glyph": "hexagon-nodes",
+                  "label": "Flint",
+                  "current": false
+                },
+                {
+                  "url": "#",
+                  "glyph": "sterling-sign",
+                  "label": "Money",
+                  "current": false
+                },
+                {
+                  "url": "#",
+                  "glyph": "bookmark",
+                  "label": "Bookmarks",
+                  "current": false
+                }
+              ]
+            },
+            {
+              "label": "Explore",
+              "entries": [
+                {
+                  "url": "#",
+                  "glyph": "circle-check",
+                  "label": "Tasks & Projects",
+                  "current": false
+                },
+                {
+                  "url": "#",
+                  "glyph": "chart-simple",
+                  "label": "Metrics",
+                  "current": false
+                },
+                {
+                  "url": "#",
+                  "glyph": "map",
+                  "label": "Map",
+                  "current": false
+                },
+                {
+                  "url": "#",
+                  "glyph": "circle-play",
+                  "label": "Media",
+                  "current": false
+                },
+                {
+                  "url": "#",
+                  "glyph": "tag",
+                  "label": "Tags",
+                  "current": false
+                }
+              ]
+            }
+          ],
+          "foot_items": [
+            {
+              "url": "#",
+              "glyph": "shield-halved",
+              "label": "Admin",
+              "current": false,
+              "version": "1.4.2"
+            }
+          ]
+        }
+      ]
+    },
+    "dock": {
+      "wrap": "[&>.dock]:static [&>.dock]:flex [&>[popover]:popover-open]:block",
+      "data": [
+        {
+          "primary": [
+            {
+              "url": "#",
+              "glyph": "sun",
+              "label": "Day",
+              "current": true
+            },
+            {
+              "url": "#",
+              "glyph": "hexagon-nodes",
+              "label": "Flint",
+              "current": false
+            },
+            {
+              "url": "#",
+              "glyph": "sterling-sign",
+              "label": "Money",
+              "current": false
+            },
+            {
+              "url": "#",
+              "glyph": "bookmark",
+              "label": "Bookmarks",
+              "current": false
+            }
+          ],
+          "more_is_current": false,
+          "more": [
+            {
+              "label": "Explore",
+              "entries": [
+                {
+                  "url": "#",
+                  "glyph": "circle-check",
+                  "label": "Tasks & Projects",
+                  "current": false
+                },
+                {
+                  "url": "#",
+                  "glyph": "chart-simple",
+                  "label": "Metrics",
+                  "current": false
+                },
+                {
+                  "url": "#",
+                  "glyph": "map",
+                  "label": "Map",
+                  "current": false
+                },
+                {
+                  "url": "#",
+                  "glyph": "circle-play",
+                  "label": "Media",
+                  "current": false
+                },
+                {
+                  "url": "#",
+                  "glyph": "tag",
+                  "label": "Tags",
+                  "current": false
+                }
+              ]
+            },
+            {
+              "label": "",
+              "entries": [
+                {
+                  "url": "#",
+                  "glyph": "shield-halved",
+                  "label": "Admin",
+                  "current": false,
+                  "version": "1.4.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "tabs": {
+      "data": [
+        {
+          "section_name": "Money",
+          "pages": [
+            {
+              "url": "#",
+              "label": "Now",
+              "current": true
+            },
+            {
+              "url": "#",
+              "label": "Accounts",
+              "current": false
+            },
+            {
+              "url": "#",
+              "label": "Spending",
+              "current": false
+            },
+            {
+              "url": "#",
+              "label": "Budgets",
+              "current": false
+            },
+            {
+              "url": "#",
+              "label": "Pots",
+              "current": false
+            },
+            {
+              "url": "#",
+              "label": "Worth",
+              "current": false
+            }
+          ]
+        }
+      ]
+    },
+    "join": {
+      "data": [
+        {
+          "label": "View",
+          "views": [
+            {
+              "url": "#",
+              "name": "Cards",
+              "current": true
+            },
+            {
+              "url": "#",
+              "name": "Table",
+              "current": false
+            }
+          ]
+        }
+      ]
+    },
+    "radial-progress": {
+      "wrap": "flex flex-wrap gap-6",
+      "data": [
+        {
+          "label": "Sleep score",
+          "value": 84,
+          "domain": "health"
+        }
+      ]
+    },
+    "list": {
+      "data": [
+        {
+          "rows": [
+            {
+              "domain": "activity",
+              "glyph": "person-running",
+              "title": "Morning run",
+              "meta": "5.1km",
+              "iso_time": "2027-01-01T07:10",
+              "time": "3h ago",
+              "value": "27m"
+            },
+            {
+              "domain": "media",
+              "glyph": "music",
+              "title": "Evening playlist",
+              "meta": "42 tracks",
+              "iso_time": "2026-12-31T20:05",
+              "time": "Yesterday",
+              "value": "2h 31m"
+            },
+            {
+              "domain": "money",
+              "glyph": "credit-card",
+              "title": "Credit card",
+              "meta": "Balance",
+              "iso_time": "2027-01-01T08:00",
+              "time": "2h ago",
+              "value": "-£310.40",
+              "is_bad": true
+            }
+          ]
+        }
+      ]
+    },
+    "status": {
+      "data": [
+        {
+          "monitored": [
+            {
+              "state": "error",
+              "name": "Current account",
+              "detail": "Connection expired",
+              "action": "Reconnect",
+              "url": "#"
+            },
+            {
+              "state": "info",
+              "busy": true,
+              "name": "Calendar",
+              "detail": "Syncing now"
+            },
+            {
+              "state": "success",
+              "name": "Sleep and heart rate",
+              "detail": "Updated 12 minutes ago"
+            },
+            {
+              "state": "success",
+              "name": "Bookmarks",
+              "detail": "Updated 1 hour ago"
+            }
+          ]
+        }
+      ]
+    },
+    "badge": {
+      "wrap": "space-y-4",
+      "data": [
+        {
+          "failed": 3,
+          "tags": [
+            {
+              "name": "Groceries",
+              "url": "#",
+              "domain": "money"
+            },
+            {
+              "name": "Running",
+              "url": "#",
+              "domain": "activity"
+            }
+          ]
+        },
+        {
+          "pending": 2,
+          "tags": [
+            {
+              "name": "Jazz",
+              "url": "#",
+              "domain": "media"
+            },
+            {
+              "name": "Weekend",
+              "url": "#",
+              "suggested": true
+            }
+          ]
+        }
+      ]
+    },
+    "reference-card": {
+      "wrap": "flex flex-wrap items-center gap-3 pb-52",
+      "data": [
+        {
+          "domain": "money",
+          "glyph": "building-columns",
+          "url": "#",
+          "title": "Current account",
+          "type": "Account",
+          "facts": [
+            {
+              "label": "Balance",
+              "value": "£1,240"
+            },
+            {
+              "label": "Updated",
+              "value": "2h ago"
+            }
+          ],
+          "action_label": "View account"
+        },
+        {
+          "domain": "knowledge",
+          "glyph": "file-lines",
+          "url": "#",
+          "title": "How to sleep better",
+          "type": "Article",
+          "facts": [
+            {
+              "label": "Length",
+              "value": "6 min"
+            },
+            {
+              "label": "Saved",
+              "value": "Yesterday"
+            }
+          ],
+          "action_label": "View article"
+        }
+      ]
+    },
+    "generated-band": {
+      "wrap": "-mx-4 sm:-mx-6",
+      "data": [
+        {
+          "summary_html": "<p>You slept longer than usual and <span class=\"font-semibold text-highlight\">spent £42 less</span> than in a typical week, mostly at <a href=\"#\" class=\"font-semibold text-highlight underline\">the supermarket</a>.</p>"
+        }
+      ]
+    },
+    "hero-generated": {
+      "wrap": "p-3",
+      "data": [
+        {
+          "headline": "A steady week, and groceries did the work",
+          "insight_html": "<p>You spent <span class=\"font-semibold text-highlight\">£42 less</span> than usual, and slept a little longer.</p>"
+        }
+      ]
+    },
+    "toast": {
+      "wrap": "[&>.toast]:static [&>.toast]:w-auto",
+      "data": [
+        {
+          "message": "Bookmark deleted",
+          "undo_url": "#"
+        }
+      ]
+    }
   }
 }

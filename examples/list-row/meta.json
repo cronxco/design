@@ -1,9 +1,0 @@
-{
-  "summary": "A row with a glyph chip, title, metadata and a trailing value.",
-  "rules": [
-    "6",
-    "5.3",
-    "9"
-  ],
-  "notes": "Metadata items are spaced by a gap, never by a divider character. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
-}

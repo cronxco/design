@@ -1,0 +1,14 @@
+<ul class="list surface-card">
+    {% for row in rows %}
+        <li class="list-row items-start gap-3">
+            <span class="mt-1 grid size-7.5 place-items-center rounded-field" style="color: var(--domain-{{ row.domain }}); background: color-mix(in oklab, currentColor 12%, transparent)">
+                {{ icon(row.glyph, 'size-4') }}
+            </span>
+            <div class="min-w-0">
+                <p class="truncate text-base font-medium">{{ row.title }}</p>
+                <p class="flex flex-wrap gap-x-3 text-base-content/70"><span>{{ row.meta }}</span><time datetime="{{ row.iso_time }}">{{ row.time }}</time></p>
+            </div>
+            <p class="text-base font-semibold tabular-nums{% if row.is_bad %} text-error-ink{% endif %}">{{ row.value }}</p>
+        </li>
+    {% endfor %}
+</ul>

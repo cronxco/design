@@ -1,0 +1,6 @@
+<div class="flex flex-wrap items-center gap-2">
+    {% if failed %}<span class="badge badge-error">{{ failed }} need an update</span>
+    {% elif pending %}<span class="badge badge-soft badge-warning">{{ icon('triangle-exclamation', 'size-3') }}{{ pending }} waiting for you</span>{% endif %}
+    {% for tag in tags %}<a href="{{ tag.url }}" class="badge min-h-6 {{ 'badge-dash' if tag.suggested else 'badge-outline' }}"{% if tag.domain %} style="color: var(--domain-{{ tag.domain }}-ink)"{% endif %}>{{ tag.name }}</a>
+    {% endfor %}
+</div>

@@ -1,5 +1,5 @@
 {% extends "layout.njk" %}
-{% block meta %}<meta name="claude:search" content="The full design rules for the Cronx apps, on one page: colour, type, spacing, glyphs, cards, writing, motion, accessibility, page patterns and web navigation. A design language reference with a contents list.">
+{% block meta %}<meta name="claude:search" content="The full design rules for the Cronx apps, on one page: colour, type, spacing, icons, cards, writing, motion, accessibility, page patterns and web navigation. A design language reference with a contents list.">
 {% endblock %}
 {% block content %}
 {% macro contents() %}<ul class="text-sm">{% for s in sections %}<li><a href="#{{ s.slug }}" class="flex min-h-11 items-center rounded-field px-3 py-1 hover:bg-current/6 aria-[current]:bg-current/12 aria-[current]:font-semibold xl:min-h-8">{{ s.title }}</a>
@@ -8,9 +8,9 @@
     <div class="min-w-0 flex-1 space-y-8">
         <header id="top" class="space-y-4">
             <h1 class="font-display text-4xl font-bold sm:text-5xl">Design rules</h1>
-            <p class="max-w-2xl text-lg text-base-content/70">Every rule in full, generated from <a class="underline underline-offset-2" href="{{ rulesUrl }}">DESIGN_LANGUAGE.md</a>. For colours, glyphs and live components, see the <a class="underline underline-offset-2" href="index.html">guide</a>.</p>
+            <p class="max-w-2xl text-lg text-base-content/70">Every rule in full, generated from <a class="underline underline-offset-2" href="{{ rulesUrl }}">DESIGN_LANGUAGE.md</a>. For colours, icons and live components, see the <a class="underline underline-offset-2" href="index.html">guide</a>.</p>
         </header>
-        <details class="rounded-box bg-base-200 xl:hidden" id="contents-small"><summary class="flex min-h-11 cursor-pointer items-center px-4 font-semibold">Contents</summary><nav aria-label="Contents" class="px-1 pb-2">{{ contents() }}</nav></details>
+        <details class="surface-card xl:hidden" id="contents-small"><summary class="flex min-h-11 cursor-pointer items-center px-4 font-semibold">Contents</summary><nav aria-label="Contents" class="px-1 pb-2">{{ contents() }}</nav></details>
         <div class="prose-code rules">{{ rules }}</div>
     </div>
     <nav id="contents" aria-label="Contents" class="sticky top-16 hidden h-[calc(100dvh-4rem)] w-64 shrink-0 overflow-y-auto py-4 xl:block">{{ contents() }}</nav>

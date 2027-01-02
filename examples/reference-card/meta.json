@@ -1,0 +1,8 @@
+{
+  "summary": "A reference card anchor for an item, place, person or service, with the peek it opens.",
+  "rules": [
+    "7.5",
+    "3.2"
+  ],
+  "notes": "Built on daisyUI's Dropdown. With a mouse, pointing opens the peek and a click goes straight to the item. On a touch screen, a tap opens the peek and its button goes on. Add the service's name to the anchor only where the reader couldn't otherwise tell. Without a domain, use `text-base-content` and `bg-base-200`. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+}

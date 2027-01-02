@@ -1,0 +1,10 @@
+{
+  "summary": "A card label, the main value and one line of context. The whole card is the link.",
+  "rules": [
+    "7.1",
+    "3.6",
+    "5.3",
+    "4"
+  ],
+  "notes": "`domain` is one of health, activity, money, media, knowledge, online or anomaly. Use either the coloured value, as the first card does, or the wash, as the second does, and never both. Without a domain, leave the style attributes out. For a value that is itself good or bad, set `--value-ink` to `var(--success-ink)` or `var(--error-ink)`. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+}

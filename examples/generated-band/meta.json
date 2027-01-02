@@ -1,0 +1,7 @@
+{
+  "summary": "AI-generated content across the full width of a reading page.",
+  "rules": [
+    "3.5"
+  ],
+  "notes": "Use it where the text is part of the reading flow, and the generated surface where it sits among cards. Never put one inside the other. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+}

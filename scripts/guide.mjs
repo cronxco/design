@@ -48,31 +48,30 @@ const hex = (v) => (v.startsWith('#') ? v : `#${parse(v).rgb.map((x) => Math.rou
 const both = (n) => ({ light: hex(resolve(n, 'light')), dark: hex(resolve(n, 'dark')) })
 const ratio = (f, b) => ['light', 'dark'].map((m) => contrast(resolve(f, m), resolve(b, m)).toFixed(1))
 const roleUse = {
-  primary: 'The one action on a screen, the active tab, progress', accent: 'Links on their own, and disclosure controls',
-  success: 'Healthy, complete, running', warning: 'Needs a look soon', error: 'Failed, or needs action now', info: 'Worth knowing',
+  primary: 'The main button, the active tab, progress', accent: 'Links on their own, and disclosure controls',
+  success: 'Good, healthy, done', warning: 'Needs attention', error: 'Failed, overdue or owed', info: 'In progress, or worth knowing',
 }
 const roles = Object.entries(roleUse).map(([name, use]) => ({ name, use, ...both(name), on: both(`${name}-content`), ratio: ratio(`${name}-content`, name) }))
 const domain = domains.map((name) => ({ name, glyph: glyphs.icons[name], ...both(`domain-${name}`), ink: both(`domain-${name}-ink`), ratio: ratio(`domain-${name}-ink`, 'base-100') }))
-const ramp = Object.entries(Object.groupBy(ramps, (t) => t.name.split('-')[0])).map(([name, steps]) => ({
-  name, steps: steps.map((t) => ({ n: t.name.split('-')[1], hex: t.value, ink: contrast('#ffffff', t.value) >= 4.5 ? '#ffffff' : '#011627' })),
+const ramp = Object.entries(Object.groupBy(ramps, (t) => t.name.split('-')[1])).map(([name, steps]) => ({
+  name: `cronx-${name}`, steps: steps.map((t) => ({ n: t.name.split('-')[2], hex: t.value, ink: contrast('#ffffff', t.value) >= 4.5 ? '#ffffff' : '#011627' })),
 }))
 
 const list = (id, re) => [...rules.get(id).body.matchAll(re)]
 const md = (s) => safe(marked.parseInline(s).replace(/href="#([^"]*)"/g, 'href="rules.html#$1"'))
 const principles = list('1', /^\d+\. \*\*(.+?)\*\* (.+)$/gm).map(([, title, text]) => ({ title: title.replace(/\.$/, ''), text: md(text) }))
 const checklist = list('15', /^- \[ \] (.+)$/gm).map(([, t]) => md(t))
-const typeSample = { 'Detail page hero value': '7h 55m', 'Detail page title': 'Resting heart rate', 'Card hero value': '8,412', 'Compact card hero value': '£24.80', 'Section title': 'Linked blocks (5)', 'Card title, list item title': 'Morning run', Body: 'You slept longer than usual.', 'Meta, eyebrow': 'Sleep, 2 hours ago' }
+const typeSample = { 'Detail page main value': '7h 55m', 'Detail page title': 'Resting heart rate', 'Card main value': '8,412', 'Compact card main value': '£24.80', 'Section title': 'Linked blocks (5)', 'Reading text': 'You slept longer than usual this week.', 'Card title, list item title': 'Morning run', Body: 'You slept longer than usual.', 'Details, card label': 'Sleep, 2 hours ago' }
 const scale = list('4', /^\| ([^|]+) \| `([^`]+)`.*\|$/gm).filter(([, n]) => typeSample[n]).map(([, name, classes]) => ({ name, classes, sample: typeSample[name] }))
 if (principles.length < 5 || !checklist.length || scale.length !== Object.keys(typeSample).length) throw new Error('DESIGN_LANGUAGE.md sections 1, 4 or 15 changed shape; update scripts/guide.mjs')
 
 const use = marked.parse(read('README.md').match(/## Use it\n([^]*?)\n## /)[1]).replace(/<pre>/g, '<pre class="overflow-x-auto rounded-box bg-base-200 p-4 text-sm">').replace(/<table>/g, '<table class="table">')
-const fonts = source.type.fonts.map((f) => `@font-face{font-family:"${f.family}";src:url(data:font/woff2;base64,${readFileSync(root + f.file).toString('base64')}) format("woff2");font-weight:${f.weight};font-style:${f.style};font-display:swap}`).join('\n')
+const fontsFor = (html) => source.type.fonts.filter((f) => f.family !== 'Newsreader' || html.includes('font-serif')).map((f) => `@font-face{font-family:"${f.family}";src:url(data:font/woff2;base64,${readFileSync(root + f.file).toString('base64')}) format("woff2");font-weight:${f.weight};font-style:${f.style};font-display:swap}`).join('\n')
 
 // The guide's own shell is the package's navigation (12.12). Its places are the rules page and the sections of the index, in page order.
 const place = ([id, label, concept]) => ({ url: id.includes('.') ? id : `#${id}`, label, glyph: glyphs.icons[concept], current: false })
-const primary = [['colour', 'Colour', 'colour'], ['type', 'Type', 'typography'], ['glyphs', 'Glyphs', 'glyph'], ['components', 'Components', 'component']].map(place)
+const primary = [['colour', 'Colour', 'colour'], ['type', 'Type', 'typography'], ['icons', 'Icons', 'glyph'], ['components', 'Components', 'component']].map(place)
 const guidance = { label: 'Guidance', entries: [['principles', 'Principles', 'principle'], ['space', 'Space', 'spacing'], ['checklist', 'Checklist', 'checklist'], ['use', 'Use it', 'install'], ['rules.html', 'All rules', 'knowledge']].map(place) }
-const version = { version: JSON.parse(read('package.json')).version, version_url: 'https://github.com/cronxco/design/commits/main' }
 const shell = (name, data) => safe(env.renderString(examples.get(name).jinja, data))
 
 // On the rules page, the other places are links back to the index.
@@ -80,17 +79,17 @@ const shellFor = (rulesPage) => {
   const at = (p) => (rulesPage ? { ...p, url: p.url.startsWith('#') ? `index.html${p.url}` : p.url, current: p.url === 'rules.html' } : p)
   const main = primary.map(at), more = [{ ...guidance, entries: guidance.entries.map(at) }]
   return {
-    top: shell('top-bar', { home_url: rulesPage ? 'index.html' : '#top', app_name: 'Cronx design' }),
-    side: shell('side-nav', { expanded: true, groups: [{ entries: main }, ...more], foot_items: [], ...version }),
-    bottom: shell('bottom-bar', { primary: main, more, more_is_current: rulesPage, ...version }),
+    top: shell('navbar', { home_url: rulesPage ? 'index.html' : '#top', app_name: 'Cronx design' }),
+    side: shell('menu', { expanded: true, groups: [{ entries: main }, ...more], foot_items: [] }),
+    bottom: shell('dock', { primary: main, more, more_is_current: rulesPage }),
   }
 }
-const common = { rulesUrl, faVersion: glyphs.fontawesome, fonts: '@@FONTS@@', css: '@@CSS@@' }
+const common = { rulesUrl, faVersion: glyphs.fontawesome, version: JSON.parse(read('package.json')).version, fonts: '@@FONTS@@', css: '@@CSS@@' }
 
 const index = env.render('index.njk', {
   ...common, title: 'Cronx design guide', shell: shellFor(false),
   groups: groups.map((g) => ({ ...g, items: g.items.map(component) })),
-  hero: { live: safe(render('live-slot')), tiles: safe(render('reading-tile')), rows: safe(render('reading-row')) },
+  hero: { live: safe(render('live-slot')), tiles: safe(render('readings-grid')), rows: safe(render('readings-list')) },
   roles, domain, ramp, principles, checklist, scale,
   spacing: source.spacing.tokens, radius: source.radius.tokens,
   grounds: ['base-100', 'base-200', 'base-300'].map((n) => ({ name: n, ...both(n) })),
@@ -120,5 +119,5 @@ execFileSync('npx', ['tailwindcss', '-i', `${tmp}/in.css`, '-o', `${tmp}/out.css
 const css = readFileSync(`${tmp}/out.css`, 'utf8').replace(/\[data-theme="?(spark-dark|spark)"?\]/g, (m, t) => `:is(${m},[data-theme=${t === 'spark' ? 'light' : 'dark'}])`)
 rmSync(tmp, { recursive: true })
 mkdirSync(`${root}docs`, { recursive: true })
-for (const [name, html] of Object.entries(pages)) writeFileSync(`${root}docs/${name}`, html.replace('@@FONTS@@', () => fonts).replace('@@CSS@@', () => css).replace(/[ \t]+$/gm, ''))
+for (const [name, html] of Object.entries(pages)) writeFileSync(`${root}docs/${name}`, html.replace('@@FONTS@@', () => fontsFor(html)).replace('@@CSS@@', () => css).replace(/[ \t]+$/gm, ''))
 console.log(`guide: ${shown.length} components, ${Object.keys(glyphs.icons).length} glyphs, ${rules.size} rule sections`)

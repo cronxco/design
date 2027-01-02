@@ -1,8 +1,8 @@
 # @cronxco/design
 
-Spark's tokens, daisyUI themes, glyph names and design rules, plus a read-only MCP server that serves them to agents.
+The Cronx Design Framework: tokens, daisyUI themes, icon names, component examples and design rules for every Cronx app, plus a read-only MCP server that serves them to agents.
 
-**For people**: open [`docs/index.html`](docs/index.html) in a browser. It shows every component live in light and dark, with the colours, type, spacing and glyphs. [`docs/rules.html`](docs/rules.html) has every design rule in full.
+**For people**: open [`docs/index.html`](docs/index.html) in a browser. It shows every component live in light and dark, with the colours, type, spacing, shadows and icons. [`docs/rules.html`](docs/rules.html) has every design rule in full.
 
 ## Use it
 
@@ -14,11 +14,13 @@ Spark's tokens, daisyUI themes, glyph names and design rules, plus a read-only M
 @import "@cronxco/design/theme.css";
 ```
 
-`theme.css` also loads the daisyUI plugin, so remove the app's own `@plugin "daisyui"` block. Also import `@cronxco/design/fonts.css`, which self-hosts Comfortaa, Allo and PT Mono, and remove any Google Fonts link for them.
+`theme.css` also loads the daisyUI plugin, so remove the app's own `@plugin "daisyui"` block. Also import `@cronxco/design/fonts.css`, which self-hosts Comfortaa, Allo, Newsreader and Geist Mono, and remove any Google Fonts link for them.
 
-**Apps that load daisyUI from a CDN**: load `dist/cdn.css` after daisyUI, at a pinned version. It is plain CSS and defines its own classes for the domain colours.
+**Apps that load daisyUI from a CDN**: load `dist/cdn.css` after daisyUI, at a pinned version. It is plain CSS and defines its own classes for the domain colours, card surface and shadows.
 
-**Spark iOS**: add this repository as a Swift package and `import CronxDesign`. Names are prefixed (`CronxColor`, `CronxPalette`, `CronxSpacing`, `CronxRadius`, `CronxGlyph`), so they can sit beside SparkUI's during the move.
+**Motion**: `@cronxco/design/motion.js` is a small script with no dependencies. `enter()` lets cards rise and charts draw the first time a screen opens, `roll(element, text)` rolls a number to its new value, and `celebrate(element)` marks a rare achievement. All three stay still under Reduce Motion.
+
+**iOS**: add this repository as a Swift package and `import CronxDesign`. Names are prefixed (`CronxColor`, `CronxPalette`, `CronxSpacing`, `CronxRadius`, `CronxDepth`, `CronxGlyph`), so they can sit beside SparkUI's during the move.
 
 **Claude Code**, in `.mcp.json`:
 
@@ -44,7 +46,7 @@ npm test
 Commit the regenerated `Sources/`, `Package.swift` and `docs/`. `dist/` is built when the package is packed.
 
 - A new example also needs sample data and a place in `guide/samples.json`. The build stops if it is missing.
-- Removing or renaming a token is a major version. Changing a value is a minor version.
+- Removing or renaming a token or an example is a major version. Before 1.0 it is a minor version, as are new tokens and changed values.
 - Section numbers in `DESIGN_LANGUAGE.md` are part of the MCP interface. Do not reuse one.
 
 ## Release it
@@ -53,4 +55,4 @@ Change the version in a pull request with `npm version <major|minor|patch> --no-
 
 ## Licences
 
-The package is under the MIT licence. The bundled fonts (Comfortaa, Allo, PT Mono) are under the SIL Open Font License 1.1, with their texts in `fonts/`. `dist/THIRD_PARTY_LICENSES.txt` covers the packages bundled into the MCP server. The npm package includes Font Awesome icon names only. The guide in `docs/` embeds icons from Font Awesome Free, under CC BY 4.0.
+The package is under the MIT licence. The bundled fonts (Comfortaa, Allo, Newsreader, Geist Mono) are under the SIL Open Font License 1.1, with their texts in `fonts/`. `dist/THIRD_PARTY_LICENSES.txt` covers the packages bundled into the MCP server. The npm package includes Font Awesome icon names only. The guide in `docs/` embeds icons from Font Awesome Free, under CC BY 4.0.

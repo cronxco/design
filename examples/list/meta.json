@@ -1,0 +1,10 @@
+{
+  "summary": "daisyUI's List on a card: a domain icon, title, details and a trailing value in each row.",
+  "rules": [
+    "6",
+    "5.3",
+    "9",
+    "3.1"
+  ],
+  "notes": "Details are spaced by a gap, never by a divider character. Set `is_bad` on a value that is itself bad, such as a debt: it turns red, while ordinary values stay in the text colour. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+}
