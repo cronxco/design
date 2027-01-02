@@ -1,0 +1,14 @@
+<ul class="list surface-card">
+    @foreach ($rows as $row)
+        <li class="list-row items-start gap-3">
+            <span class="mt-1 grid size-7.5 place-items-center rounded-field" style="color: var(--domain-{{ $row['domain'] }}); background: color-mix(in oklab, currentColor 12%, transparent)">
+                <x-icon :name="$row['icon']" class="size-4" aria-hidden="true" />
+            </span>
+            <div class="min-w-0">
+                <p class="truncate text-base font-medium">{{ $row['title'] }}</p>
+                <p class="flex flex-wrap gap-x-3 text-base-content/70"><span>{{ $row['meta'] }}</span><time datetime="{{ $row['isoTime'] }}">{{ $row['time'] }}</time></p>
+            </div>
+            <p @class(['text-base font-semibold tabular-nums', 'text-error-ink' => $row['isBad'] ?? false])>{{ $row['value'] }}</p>
+        </li>
+    @endforeach
+</ul>

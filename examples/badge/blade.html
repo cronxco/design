@@ -1,0 +1,10 @@
+<div class="flex flex-wrap items-center gap-2">
+    @if ($failed > 0)
+        <span class="badge badge-error">{{ $failed }} need an update</span>
+    @elseif ($pending > 0)
+        <span class="badge badge-soft badge-warning"><x-icon name="fas.triangle-exclamation" class="size-3" aria-hidden="true" />{{ $pending }} waiting for you</span>
+    @endif
+    @foreach ($tags as $tag)
+        <a href="{{ $tag['url'] }}" class="badge min-h-6 {{ $tag['suggested'] ? 'badge-dash' : 'badge-outline' }}" @if ($tag['domain']) style="color: var(--domain-{{ $tag['domain'] }}-ink)" @endif>{{ $tag['name'] }}</a>
+    @endforeach
+</div>

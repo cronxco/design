@@ -1,0 +1,14 @@
+<ul class="list surface-card">
+    @foreach ($monitored as $item)
+        <li class="list-row items-center gap-3">
+            <span class="status status-{{ $item['state'] }} {{ ($item['busy'] ?? false) ? 'motion-safe:animate-pulse' : '' }}" aria-hidden="true"></span>
+            <div class="min-w-0">
+                <p class="truncate text-base font-medium">{{ $item['name'] }}</p>
+                <p class="text-base-content/70">{{ $item['detail'] }}</p>
+            </div>
+            @isset($item['action'])
+                <a href="{{ $item['url'] }}" class="badge badge-{{ $item['state'] }} min-h-6">{{ $item['action'] }}</a>
+            @endisset
+        </li>
+    @endforeach
+</ul>

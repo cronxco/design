@@ -1,0 +1,10 @@
+{
+  "summary": "daisyUI's Stat: a compact value with a comparison. The arrow and the amount are coloured by whether the change is good.",
+  "rules": [
+    "3.4",
+    "3.6",
+    "4",
+    "9"
+  ],
+  "notes": "`change` is the size of the change with its unit and no sign, such as \"4bpm\" or \"£9\". `is_good` comes from the metric, not the direction: a lower resting heart rate is good. Use `text-base-content/70` for both when the change is within the usual range. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+}

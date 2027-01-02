@@ -35,6 +35,26 @@ public enum CronxPalette {
     public static let spark7 = Color(.sRGB, red: 0.6000, green: 0.4510, blue: 0.0000, opacity: 1) // #997300
     public static let spark8 = Color(.sRGB, red: 0.4000, green: 0.3020, blue: 0.0000, opacity: 1) // #664d00
     public static let spark9 = Color(.sRGB, red: 0.2000, green: 0.1490, blue: 0.0000, opacity: 1) // #332600
+    public static let fern0 = Color(.sRGB, red: 0.9490, green: 0.9725, blue: 0.9608, opacity: 1) // #f2f8f5
+    public static let fern1 = Color(.sRGB, red: 0.8941, green: 0.9451, blue: 0.9255, opacity: 1) // #e4f1ec
+    public static let fern2 = Color(.sRGB, red: 0.8000, green: 0.8980, blue: 0.8588, opacity: 1) // #cce5db
+    public static let fern3 = Color(.sRGB, red: 0.7020, green: 0.8471, blue: 0.7882, opacity: 1) // #b3d8c9
+    public static let fern4 = Color(.sRGB, red: 0.5882, green: 0.7882, blue: 0.7098, opacity: 1) // #96c9b5
+    public static let fern5 = Color(.sRGB, red: 0.4784, green: 0.7294, blue: 0.6314, opacity: 1) // #7abaa1
+    public static let fern6 = Color(.sRGB, red: 0.2941, green: 0.5647, blue: 0.4588, opacity: 1) // #4b9075
+    public static let fern7 = Color(.sRGB, red: 0.1725, green: 0.4510, blue: 0.3490, opacity: 1) // #2c7359
+    public static let fern8 = Color(.sRGB, red: 0.1059, green: 0.2784, blue: 0.2157, opacity: 1) // #1b4737
+    public static let fern9 = Color(.sRGB, red: 0.0588, green: 0.1529, blue: 0.1176, opacity: 1) // #0f271e
+    public static let heather0 = Color(.sRGB, red: 0.9725, green: 0.9490, blue: 0.9569, opacity: 1) // #f8f2f4
+    public static let heather1 = Color(.sRGB, red: 0.9451, green: 0.8941, blue: 0.9137, opacity: 1) // #f1e4e9
+    public static let heather2 = Color(.sRGB, red: 0.8941, green: 0.8039, blue: 0.8431, opacity: 1) // #e4cdd7
+    public static let heather3 = Color(.sRGB, red: 0.8235, green: 0.6706, blue: 0.7333, opacity: 1) // #d2abbb
+    public static let heather4 = Color(.sRGB, red: 0.7569, green: 0.5490, blue: 0.6353, opacity: 1) // #c18ca2
+    public static let heather5 = Color(.sRGB, red: 0.6941, green: 0.4235, blue: 0.5373, opacity: 1) // #b16c89
+    public static let heather6 = Color(.sRGB, red: 0.6118, green: 0.3294, blue: 0.4510, opacity: 1) // #9c5473
+    public static let heather7 = Color(.sRGB, red: 0.5216, green: 0.2510, blue: 0.3765, opacity: 1) // #854060
+    public static let heather8 = Color(.sRGB, red: 0.3216, green: 0.1569, blue: 0.2353, opacity: 1) // #52283c
+    public static let heather9 = Color(.sRGB, red: 0.1765, green: 0.0863, blue: 0.1294, opacity: 1) // #2d1621
     public static let sky0 = Color(.sRGB, red: 0.9216, green: 0.9529, blue: 0.9765, opacity: 1) // #ebf3f9
     public static let sky1 = Color(.sRGB, red: 0.8471, green: 0.9059, blue: 0.9529, opacity: 1) // #d8e7f3
     public static let sky2 = Color(.sRGB, red: 0.6941, green: 0.8118, blue: 0.9059, opacity: 1) // #b1cfe7
@@ -55,16 +75,16 @@ public enum CronxPalette {
     public static let ocean7 = Color(.sRGB, red: 0.0863, green: 0.1882, blue: 0.3137, opacity: 1) // #163050
     public static let ocean8 = Color(.sRGB, red: 0.0549, green: 0.1216, blue: 0.2039, opacity: 1) // #0e1f34
     public static let ocean9 = Color(.sRGB, red: 0.0314, green: 0.0667, blue: 0.1098, opacity: 1) // #08111c
-    public static let flint0 = Color(.sRGB, red: 0.0706, green: 0.1608, blue: 0.4902, opacity: 1) // #12297d
-    public static let flint1 = Color(.sRGB, red: 0.0667, green: 0.1529, blue: 0.4745, opacity: 1) // #112779
-    public static let flint2 = Color(.sRGB, red: 0.0588, green: 0.1373, blue: 0.4196, opacity: 1) // #0f236b
-    public static let flint3 = Color(.sRGB, red: 0.0510, green: 0.1216, blue: 0.3686, opacity: 1) // #0d1f5e
-    public static let flint4 = Color(.sRGB, red: 0.0431, green: 0.0980, blue: 0.2980, opacity: 1) // #0b194c
-    public static let flint5 = Color(.sRGB, red: 0.0353, green: 0.0824, blue: 0.2510, opacity: 1) // #091540
-    public static let flint6 = Color(.sRGB, red: 0.0275, green: 0.0627, blue: 0.1922, opacity: 1) // #071031
-    public static let flint7 = Color(.sRGB, red: 0.0235, green: 0.0510, blue: 0.1569, opacity: 1) // #060d28
-    public static let flint8 = Color(.sRGB, red: 0.0157, green: 0.0353, blue: 0.1059, opacity: 1) // #04091b
-    public static let flint9 = Color(.sRGB, red: 0.0078, green: 0.0157, blue: 0.0510, opacity: 1) // #02040d
+    public static let basalt0 = Color(.sRGB, red: 0.0706, green: 0.1608, blue: 0.4902, opacity: 1) // #12297d
+    public static let basalt1 = Color(.sRGB, red: 0.0667, green: 0.1529, blue: 0.4745, opacity: 1) // #112779
+    public static let basalt2 = Color(.sRGB, red: 0.0588, green: 0.1373, blue: 0.4196, opacity: 1) // #0f236b
+    public static let basalt3 = Color(.sRGB, red: 0.0510, green: 0.1216, blue: 0.3686, opacity: 1) // #0d1f5e
+    public static let basalt4 = Color(.sRGB, red: 0.0431, green: 0.0980, blue: 0.2980, opacity: 1) // #0b194c
+    public static let basalt5 = Color(.sRGB, red: 0.0353, green: 0.0824, blue: 0.2510, opacity: 1) // #091540
+    public static let basalt6 = Color(.sRGB, red: 0.0275, green: 0.0627, blue: 0.1922, opacity: 1) // #071031
+    public static let basalt7 = Color(.sRGB, red: 0.0235, green: 0.0510, blue: 0.1569, opacity: 1) // #060d28
+    public static let basalt8 = Color(.sRGB, red: 0.0157, green: 0.0353, blue: 0.1059, opacity: 1) // #04091b
+    public static let basalt9 = Color(.sRGB, red: 0.0078, green: 0.0157, blue: 0.0510, opacity: 1) // #02040d
     public static let slate0 = Color(.sRGB, red: 0.0078, green: 0.2078, blue: 0.3686, opacity: 1) // #02355e
     public static let slate1 = Color(.sRGB, red: 0.0078, green: 0.1961, blue: 0.3529, opacity: 1) // #02325a
     public static let slate2 = Color(.sRGB, red: 0.0078, green: 0.1647, blue: 0.2941, opacity: 1) // #022a4b
@@ -88,44 +108,44 @@ public enum CronxPalette {
 }
 
 public enum CronxColor {
-    /// Page background. Web --color-base-100. Carries slate, slate-muted, and any step listed for its ground.
+    /// The page. Web --color-base-100. Also an item nested inside a card, which steps back to it.
     public static let base100 = adaptive(
-        light: Color(.sRGB, red: 0.9882, green: 0.9882, blue: 0.9882, opacity: 1),
+        light: Color(.sRGB, red: 0.9608, green: 0.9608, blue: 0.9608, opacity: 1),
         dark: Color(.sRGB, red: 0.0039, green: 0.0863, blue: 0.1529, opacity: 1)
     )
-    /// Recessed background — table stripes, wells, spotlight footer. Web --color-base-200.
+    /// A recess in the page: table stripes and wells. Not for cards. Web --color-base-200.
     public static let base200 = adaptive(
-        light: Color(.sRGB, red: 0.9608, green: 0.9608, blue: 0.9608, opacity: 1),
+        light: Color(.sRGB, red: 0.9294, green: 0.9294, blue: 0.9294, opacity: 1),
         dark: Color(.sRGB, red: 0.0039, green: 0.0667, blue: 0.1176, opacity: 1)
     )
-    /// Deepest recess and the divider colour. Web --color-base-300.
+    /// The deepest recess and the divider colour. Web --color-base-300.
     public static let base300 = adaptive(
-        light: Color(.sRGB, red: 0.9216, green: 0.9216, blue: 0.9216, opacity: 1),
+        light: Color(.sRGB, red: 0.9020, green: 0.9020, blue: 0.9020, opacity: 1),
         dark: Color(.sRGB, red: 0.0039, green: 0.0549, blue: 0.0980, opacity: 1)
     )
-    /// Cards, sheets and popovers lifted off base-100. White in light is deliberate: the Ash ramp starts at #fcfcfc, which is base-100 itself, so a raised card needs the one step above it.
+    /// Everything that sits above the page: cards, menus, modals, the navbar and the dock. Lighter than the page in both modes, so its shadow shows. Web bg-base-raised, or surface-card with the resting shadow.
     public static let baseRaised = adaptive(
         light: Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 1),
         dark: Color(.sRGB, red: 0.0078, green: 0.1412, blue: 0.2549, opacity: 1)
     )
-    /// Body and heading copy on base-100, base-200, base-300 and base-raised. 17.9:1 light, 17.9:1 dark.
+    /// Body and heading copy on every ground.
     public static let slate = adaptive(
         light: Color(.sRGB, red: 0.0039, green: 0.0863, blue: 0.1529, opacity: 1),
         dark: Color(.sRGB, red: 0.9882, green: 0.9882, blue: 0.9882, opacity: 1)
     )
-    /// Secondary copy, captions and timestamps on the same grounds as slate. 70% slate, as the web uses text-base-content/70. Resolves to about 6.8:1 light and 9:1 dark. The faintest any text may be: nothing below 70%. 50% and 40% are for decorative glyphs beside a label only.
+    /// Secondary copy, captions and timestamps. 70% slate, as the web uses text-base-content/70. The faintest any text may be.
     public static let slateMuted = adaptive(
         light: Color(.sRGB, red: 0.0039, green: 0.0863, blue: 0.1529, opacity: 0.702),
         dark: Color(.sRGB, red: 0.9882, green: 0.9882, blue: 0.9882, opacity: 0.702)
     )
-    /// Brand fill: primary buttons, the active tab, progress. A FILL in light mode, never text on a light ground (1.6:1). In dark mode it is also the hero value colour, through `hero`.
+    /// The main button, the active tab and progress. A fill in light mode, never text on a light ground.
     public static let primary = adaptive(
         light: Color(.sRGB, red: 1.0000, green: 0.7490, blue: 0.0000, opacity: 1),
         dark: Color(.sRGB, red: 1.0000, green: 0.8510, blue: 0.4000, opacity: 1)
     )
-    /// Text and icons on a primary fill. 11.1:1 on spark-5, 13.4:1 on spark-3.
+    /// Text and icons on a primary fill. 11.1:1 on cronx-spark-5, 13.4:1 on cronx-spark-3.
     public static let primaryContent = Color(.sRGB, red: 0.0039, green: 0.0863, blue: 0.1529, opacity: 1)
-    /// Secondary fill and the spotlight token border. Pair with secondary-content.
+    /// A second accent fill. Pair with secondary-content.
     public static let secondary = adaptive(
         light: Color(.sRGB, red: 0.9686, green: 0.5686, blue: 0.1608, opacity: 1),
         dark: Color(.sRGB, red: 0.9608, green: 0.6431, blue: 0.6000, opacity: 1)
@@ -135,7 +155,7 @@ public enum CronxColor {
         light: Color(.sRGB, red: 0.0824, green: 0.0275, blue: 0.0039, opacity: 1),
         dark: Color(.sRGB, red: 0.0039, green: 0.0863, blue: 0.1529, opacity: 1)
     )
-    /// Accent fill and link colour. Reads as text on light grounds at 8.1:1; on dark grounds use the dark value at 8.8:1.
+    /// Links that stand on their own, disclosure controls and quiet emphasis. Reads as text on every ground.
     public static let accent = adaptive(
         light: Color(.sRGB, red: 0.1412, green: 0.3098, blue: 0.5137, opacity: 1),
         dark: Color(.sRGB, red: 0.5529, green: 0.7255, blue: 0.8667, opacity: 1)
@@ -155,7 +175,7 @@ public enum CronxColor {
         light: Color(.sRGB, red: 0.9679, green: 0.9748, blue: 0.9817, opacity: 1),
         dark: Color(.sRGB, red: 0.9216, green: 0.9216, blue: 0.9216, opacity: 1)
     )
-    /// Informational fill. FILL ONLY in light mode — 2.6:1 on ash-1. As text it is legible only on dark grounds (6.3:1).
+    /// In progress, or for information. A fill. For text in light mode use `info-ink`.
     public static let info = adaptive(
         light: Color(.sRGB, red: 0.3922, green: 0.6196, blue: 0.7529, opacity: 1),
         dark: Color(.sRGB, red: 0.6549, green: 0.7804, blue: 0.8588, opacity: 1)
@@ -165,7 +185,7 @@ public enum CronxColor {
         light: Color(.sRGB, red: 0.0118, green: 0.0353, blue: 0.0549, opacity: 1),
         dark: Color(.sRGB, red: 0.0039, green: 0.0667, blue: 0.1176, opacity: 1)
     )
-    /// Positive fill — improving metrics, healthy integrations. FILL ONLY in light mode (1.9:1 on ash-1); 8.2:1 as text on dark grounds.
+    /// A good status: done, healthy, on track. A fill. For text in light mode use `success-ink`.
     public static let success = adaptive(
         light: Color(.sRGB, red: 0.4784, green: 0.7294, blue: 0.6314, opacity: 1),
         dark: Color(.sRGB, red: 0.7020, green: 0.8471, blue: 0.7882, opacity: 1)
@@ -175,7 +195,7 @@ public enum CronxColor {
         light: Color(.sRGB, red: 0.0000, green: 0.1717, blue: 0.1309, opacity: 1),
         dark: Color(.sRGB, red: 0.0039, green: 0.0667, blue: 0.1176, opacity: 1)
     )
-    /// Caution fill and the anomaly tint. FILL ONLY in light mode (3.8:1 on ash-1 — large text at 24px+ only); 4.7:1 as text on dark grounds.
+    /// A warning. A fill. For text in light mode use `warning-ink`, and always add an icon or a word.
     public static let warning = adaptive(
         light: Color(.sRGB, red: 0.6941, green: 0.4235, blue: 0.5373, opacity: 1),
         dark: Color(.sRGB, red: 0.8235, green: 0.6706, blue: 0.7333, opacity: 1)
@@ -185,168 +205,191 @@ public enum CronxColor {
         light: Color(.sRGB, red: 0.0471, green: 0.0157, blue: 0.0275, opacity: 1),
         dark: Color(.sRGB, red: 0.0039, green: 0.0667, blue: 0.1176, opacity: 1)
     )
-    /// Destructive fill and error copy. FILL ONLY in light mode (3.2:1 on ash-1); 5.6:1 as text on dark grounds. The one colour the web theme holds constant across modes.
+    /// Failed, overdue or owed. A fill. For text in light mode use `error-ink`.
     public static let error = Color(.sRGB, red: 0.8863, green: 0.4118, blue: 0.4118, opacity: 1)
     /// Text and icons on an error fill.
     public static let errorContent = adaptive(
         light: Color(.sRGB, red: 0.0706, green: 0.0157, blue: 0.0157, opacity: 1),
         dark: Color(.sRGB, red: 0.0039, green: 0.0667, blue: 0.1176, opacity: 1)
     )
-    /// Hairline dividers and input borders at 1px. Decorative only — 1.2:1 on base-100, so never the sole carrier of a boundary; pair it with spacing or a label.
+    /// Hairline dividers and input borders at 1px. Decorative only, so never the sole carrier of a boundary.
     public static let border = adaptive(
-        light: Color(.sRGB, red: 0.9216, green: 0.9216, blue: 0.9216, opacity: 1),
+        light: Color(.sRGB, red: 0.9020, green: 0.9020, blue: 0.9020, opacity: 1),
         dark: Color(.sRGB, red: 0.0039, green: 0.0549, blue: 0.0980, opacity: 1)
     )
-    /// Solid 2px keyboard focus ring. 8.1:1 on light grounds and 13.4:1 on dark — chosen to clear 3:1 on every surface it lands on.
+    /// Solid 2px keyboard focus ring. Clears 3:1 on every surface it lands on.
     public static let focusRing = adaptive(
         light: Color(.sRGB, red: 0.1412, green: 0.3098, blue: 0.5137, opacity: 1),
         dark: Color(.sRGB, red: 1.0000, green: 0.8510, blue: 0.4000, opacity: 1)
     )
-    /// Domain tint for health cards, widgets and glyphs. A fill: glyphs, ring and bar strokes, chart marks and 12–15% washes. Text in this domain uses the matching `-ink` token.
+    /// Domain tint for health cards, widgets and icons. A fill: icons, ring and bar strokes and chart marks. Text uses the matching `-ink` token and a card uses the `-wash` token.
     public static let domainHealth = Color(.sRGB, red: 0.4784, green: 0.7294, blue: 0.6314, opacity: 1)
-    /// Domain tint for activity and movement. A fill: glyphs, ring and bar strokes, chart marks and 12–15% washes. Text in this domain uses the matching `-ink` token.
+    /// Domain tint for activity and movement. A fill: icons, ring and bar strokes and chart marks. Text uses the matching `-ink` token and a card uses the `-wash` token.
     public static let domainActivity = Color(.sRGB, red: 0.9686, green: 0.5686, blue: 0.1608, opacity: 1)
-    /// Domain tint for money. A fill: glyphs, ring and bar strokes, chart marks and 12–15% washes. Text in this domain uses the matching `-ink` token.
+    /// Domain tint for money. A fill: icons, ring and bar strokes and chart marks. Text uses the matching `-ink` token and a card uses the `-wash` token.
     public static let domainMoney = Color(.sRGB, red: 1.0000, green: 0.7490, blue: 0.0000, opacity: 1)
-    /// Domain tint for media. A fill: glyphs, ring and bar strokes, chart marks and 12–15% washes. Text in this domain uses the matching `-ink` token.
+    /// Domain tint for media. A fill: icons, ring and bar strokes and chart marks. Text uses the matching `-ink` token and a card uses the `-wash` token.
     public static let domainMedia = Color(.sRGB, red: 0.9333, green: 0.3882, blue: 0.3216, opacity: 1)
-    /// Domain tint for knowledge and reading. A fill: glyphs, ring and bar strokes, chart marks and 12–15% washes. Text in this domain uses the matching `-ink` token.
+    /// Domain tint for knowledge and reading. A fill: icons, ring and bar strokes and chart marks. Text uses the matching `-ink` token and a card uses the `-wash` token.
     public static let domainKnowledge = Color(.sRGB, red: 0.2471, green: 0.5333, blue: 0.7725, opacity: 1)
-    /// Domain tint for anomalies and outliers. A fill: glyphs, ring and bar strokes, chart marks and 12–15% washes. Text in this domain uses the matching `-ink` token.
+    /// Domain tint for anomalies and outliers. A fill: icons, ring and bar strokes and chart marks. Text uses the matching `-ink` token and a card uses the `-wash` token.
     public static let domainAnomaly = Color(.sRGB, red: 0.6941, green: 0.4235, blue: 0.5373, opacity: 1)
-    /// Domain tint for online: calendar, email, web. The same hue as `accent`, so always pair it with the globe glyph and a label.
+    /// Domain tint for online: calendar, email, web. A fill: icons, ring and bar strokes and chart marks. Text uses the matching `-ink` token and a card uses the `-wash` token.
     public static let domainOnline = adaptive(
         light: Color(.sRGB, red: 0.1412, green: 0.3098, blue: 0.5137, opacity: 1),
         dark: Color(.sRGB, red: 0.5529, green: 0.7255, blue: 0.8667, opacity: 1)
     )
-    /// Health text: a domain chip label, a hero value in light mode. Clears 4.5:1 on light and dark grounds.
+    /// Health text: a label or the main value.
     public static let domainHealthInk = adaptive(
-        light: Color(.sRGB, red: 0.0000, green: 0.1717, blue: 0.1309, opacity: 1),
+        light: Color(.sRGB, red: 0.1725, green: 0.4510, blue: 0.3490, opacity: 1),
         dark: Color(.sRGB, red: 0.7020, green: 0.8471, blue: 0.7882, opacity: 1)
     )
-    /// Activity text. 5.1:1 on ash-1 in light, 7.9:1 on slate-5 in dark.
+    /// Activity text: a label or the main value.
     public static let domainActivityInk = adaptive(
         light: Color(.sRGB, red: 0.6549, green: 0.3412, blue: 0.0235, opacity: 1),
         dark: Color(.sRGB, red: 0.9686, green: 0.5686, blue: 0.1608, opacity: 1)
     )
-    /// Money text. 7.8:1 on ash-1 in light, 11.1:1 on slate-5 in dark. Never spark-5 as text on a light ground.
+    /// Money text: a label or the main value.
     public static let domainMoneyInk = adaptive(
         light: Color(.sRGB, red: 0.4000, green: 0.3020, blue: 0.0000, opacity: 1),
         dark: Color(.sRGB, red: 1.0000, green: 0.7490, blue: 0.0000, opacity: 1)
     )
-    /// Media text. 6.6:1 light, 5.7:1 dark.
+    /// Media text.
     public static let domainMediaInk = adaptive(
         light: Color(.sRGB, red: 0.6902, green: 0.1412, blue: 0.0667, opacity: 1),
-        dark: Color(.sRGB, red: 0.9333, green: 0.3882, blue: 0.3216, opacity: 1)
+        dark: Color(.sRGB, red: 0.9451, green: 0.5098, blue: 0.4549, opacity: 1)
     )
-    /// Knowledge text. 5.3:1 light, 8.8:1 dark.
+    /// Knowledge text: a label or the main value.
     public static let domainKnowledgeInk = adaptive(
         light: Color(.sRGB, red: 0.1922, green: 0.4314, blue: 0.6314, opacity: 1),
         dark: Color(.sRGB, red: 0.5529, green: 0.7255, blue: 0.8667, opacity: 1)
     )
-    /// Online text. 8.1:1 light, 8.8:1 dark.
+    /// Online text: a label or the main value.
     public static let domainOnlineInk = adaptive(
         light: Color(.sRGB, red: 0.1412, green: 0.3098, blue: 0.5137, opacity: 1),
         dark: Color(.sRGB, red: 0.5529, green: 0.7255, blue: 0.8667, opacity: 1)
     )
-    /// Anomaly text. Light mode uses slate and the glyph carries the hue; for warning text use `warning-ink`.
+    /// Anomaly text. The same as `warning-ink`.
     public static let domainAnomalyInk = adaptive(
-        light: Color(.sRGB, red: 0.0039, green: 0.0863, blue: 0.1529, opacity: 1),
+        light: Color(.sRGB, red: 0.5216, green: 0.2510, blue: 0.3765, opacity: 1),
         dark: Color(.sRGB, red: 0.8235, green: 0.6706, blue: 0.7333, opacity: 1)
     )
-    /// Text and glyph on a primary tag or reference pill (section 7.5). Light mode uses an ink step of the same hue, at least 6.7:1 on the pill's 20% hover tint; dark mode keeps primary itself, 10.9:1 on its 10% tint.
+    /// The flat background of a card that belongs to health. On it, the main value uses the text colour.
+    public static let domainHealthWash = adaptive(
+        light: Color(.sRGB, red: 0.9255, green: 0.9608, blue: 0.9451, opacity: 1),
+        dark: Color(.sRGB, red: 0.0706, green: 0.1922, blue: 0.1686, opacity: 1)
+    )
+    /// The flat background of a card that belongs to activity. On it, the main value uses the text colour.
+    public static let domainActivityWash = adaptive(
+        light: Color(.sRGB, red: 0.9961, green: 0.9373, blue: 0.8784, opacity: 1),
+        dark: Color(.sRGB, red: 0.2275, green: 0.1333, blue: 0.0353, opacity: 1)
+    )
+    /// The flat background of a card that belongs to money. On it, the main value uses the text colour.
+    public static let domainMoneyWash = adaptive(
+        light: Color(.sRGB, red: 1.0000, green: 0.9647, blue: 0.8588, opacity: 1),
+        dark: Color(.sRGB, red: 0.2000, green: 0.1608, blue: 0.0392, opacity: 1)
+    )
+    /// The flat background of a card that belongs to media. On it, the main value uses the text colour.
+    public static let domainMediaWash = adaptive(
+        light: Color(.sRGB, red: 0.9922, green: 0.9137, blue: 0.9059, opacity: 1),
+        dark: Color(.sRGB, red: 0.2549, green: 0.0941, blue: 0.0745, opacity: 1)
+    )
+    /// The flat background of a card that belongs to knowledge. On it, the main value uses the text colour.
+    public static let domainKnowledgeWash = adaptive(
+        light: Color(.sRGB, red: 0.8941, green: 0.9333, blue: 0.9686, opacity: 1),
+        dark: Color(.sRGB, red: 0.0510, green: 0.2000, blue: 0.3137, opacity: 1)
+    )
+    /// The flat background of a card that belongs to anomaly. On it, the main value uses the text colour.
+    public static let domainAnomalyWash = adaptive(
+        light: Color(.sRGB, red: 0.9569, green: 0.9176, blue: 0.9333, opacity: 1),
+        dark: Color(.sRGB, red: 0.2078, green: 0.1059, blue: 0.1608, opacity: 1)
+    )
+    /// The flat background of a card that belongs to online. On it, the main value uses the text colour.
+    public static let domainOnlineWash = adaptive(
+        light: Color(.sRGB, red: 0.8784, green: 0.9059, blue: 0.9333, opacity: 1),
+        dark: Color(.sRGB, red: 0.0745, green: 0.1882, blue: 0.3529, opacity: 1)
+    )
+    /// Primary as text or an icon, on the page, a card or its own soft tint. Dark mode keeps the role colour.
     public static let primaryInk = adaptive(
         light: Color(.sRGB, red: 0.4000, green: 0.3020, blue: 0.0000, opacity: 1),
         dark: Color(.sRGB, red: 1.0000, green: 0.8510, blue: 0.4000, opacity: 1)
     )
-    /// Text and glyph on a secondary tag or reference pill (section 7.5). Light mode uses an ink step of the same hue, at least 7.1:1 on the pill's 20% hover tint; dark mode keeps secondary itself, 8.0:1 on its 10% tint.
+    /// Secondary as text or an icon, on the page, a card or its own soft tint. Dark mode keeps the role colour.
     public static let secondaryInk = adaptive(
         light: Color(.sRGB, red: 0.4431, green: 0.2314, blue: 0.0157, opacity: 1),
         dark: Color(.sRGB, red: 0.9608, green: 0.6431, blue: 0.6000, opacity: 1)
     )
-    /// Text and glyph on a accent tag or reference pill (section 7.5). Light mode uses an ink step of the same hue, at least 5.6:1 on the pill's 20% hover tint; dark mode keeps accent itself, 7.5:1 on its 10% tint.
+    /// Accent as text or an icon, on the page, a card or its own soft tint. Dark mode keeps the role colour.
     public static let accentInk = adaptive(
         light: Color(.sRGB, red: 0.1412, green: 0.3098, blue: 0.5137, opacity: 1),
         dark: Color(.sRGB, red: 0.5529, green: 0.7255, blue: 0.8667, opacity: 1)
     )
-    /// Text and glyph on a info tag or reference pill (section 7.5). Light mode uses an ink step of the same hue, at least 6.3:1 on the pill's 20% hover tint; dark mode keeps info itself, 8.5:1 on its 10% tint.
+    /// Info as text or an icon, on the page, a card or its own soft tint. Dark mode keeps the role colour.
     public static let infoInk = adaptive(
         light: Color(.sRGB, red: 0.1451, green: 0.3255, blue: 0.4745, opacity: 1),
         dark: Color(.sRGB, red: 0.6549, green: 0.7804, blue: 0.8588, opacity: 1)
     )
-    /// Text and glyph on a success tag or reference pill (section 7.5). Light mode uses an ink step of the same hue, at least 10.0:1 on the pill's 20% hover tint; dark mode keeps success itself, 9.7:1 on its 10% tint.
+    /// Success as text or an icon, on the page, a card or its own soft tint. Dark mode keeps the role colour.
     public static let successInk = adaptive(
-        light: Color(.sRGB, red: 0.0000, green: 0.1717, blue: 0.1309, opacity: 1),
+        light: Color(.sRGB, red: 0.1725, green: 0.4510, blue: 0.3490, opacity: 1),
         dark: Color(.sRGB, red: 0.7020, green: 0.8471, blue: 0.7882, opacity: 1)
     )
-    /// Warning text, and text and glyph on a warning tag or reference pill (section 7.5). Mauve, 7.1:1 on the page, 6.1:1 on base-300 and 4.9:1 on the pill's 20% hover tint in light mode; dark mode keeps warning itself, 7.6:1 on its 10% tint.
+    /// Warning as text or an icon, on the page, a card or its own soft tint. Dark mode keeps the role colour.
     public static let warningInk = adaptive(
         light: Color(.sRGB, red: 0.5216, green: 0.2510, blue: 0.3765, opacity: 1),
         dark: Color(.sRGB, red: 0.8235, green: 0.6706, blue: 0.7333, opacity: 1)
     )
-    /// Text and glyph on a error tag or reference pill (section 7.5). Light mode uses an ink step of the same hue, at least 5.0:1 on the pill's 20% hover tint; dark mode keeps error itself, 5.1:1 on its 10% tint.
+    /// Error as text or an icon, on the page, a card or its own soft tint. Dark mode keeps the role colour.
     public static let errorInk = adaptive(
         light: Color(.sRGB, red: 0.6902, green: 0.1412, blue: 0.0667, opacity: 1),
         dark: Color(.sRGB, red: 0.8863, green: 0.4118, blue: 0.4118, opacity: 1)
     )
-    /// The hero value: the big number on a card or detail page. Light mode uses the card's domain ink (`domain-*-ink`), and this slate value only when there is no domain. Dark mode is always the brand amber, whatever the domain, at 13.4:1.
-    public static let hero = adaptive(
+    /// The main value on a card or page when it has no domain or sits on a wash. Otherwise use the domain's ink, or a status ink when the value itself is good or bad.
+    public static let mainValue = adaptive(
         light: Color(.sRGB, red: 0.0039, green: 0.0863, blue: 0.1529, opacity: 1),
-        dark: Color(.sRGB, red: 1.0000, green: 0.8510, blue: 0.4000, opacity: 1)
+        dark: Color(.sRGB, red: 0.9882, green: 0.9882, blue: 0.9882, opacity: 1)
     )
-    /// Facts picked out inside generated prose (Up to Speed, digests), at semibold weight. 8.1:1 light, 11.1:1 dark. One colour for every domain.
+    /// Links and key facts inside AI-written prose, at semibold weight. One colour for every domain.
     public static let highlight = adaptive(
         light: Color(.sRGB, red: 0.1412, green: 0.3098, blue: 0.5137, opacity: 1),
         dark: Color(.sRGB, red: 1.0000, green: 0.7490, blue: 0.0000, opacity: 1)
     )
-    /// Start of the generated surface gradient (spark-5 at 6% light, 10% dark), top-leading. Laid over the content surface for anything a model wrote.
+    /// Start of the generated surface gradient (cronx-spark-5 at 6% light, 10% dark), top-leading. Laid over the content surface for AI-generated content.
     public static let generatedFrom = adaptive(
         light: Color(.sRGB, red: 1.0000, green: 0.7490, blue: 0.0000, opacity: 0.059),
         dark: Color(.sRGB, red: 1.0000, green: 0.7490, blue: 0.0000, opacity: 0.102)
     )
-    /// End of the generated surface gradient (ember-5 at 16% light, 22% dark), bottom-trailing.
+    /// End of the generated surface gradient (cronx-ember-5 at 16% light, 22% dark), bottom-trailing.
     public static let generatedTo = adaptive(
         light: Color(.sRGB, red: 0.9686, green: 0.5686, blue: 0.1608, opacity: 0.161),
         dark: Color(.sRGB, red: 0.9686, green: 0.5686, blue: 0.1608, opacity: 0.22)
     )
-    /// The generated surface's 1px hairline (ember-5 at 30%). Full strength under Increase Contrast.
+    /// The generated surface's 1px hairline (cronx-ember-5 at 30%). Full strength under Increase Contrast.
     public static let generatedEdge = Color(.sRGB, red: 0.9686, green: 0.5686, blue: 0.1608, opacity: 0.302)
-    /// Place tag chips.
-    public static let tagPlace = adaptive(
-        light: Color(.sRGB, red: 0.4784, green: 0.7294, blue: 0.6314, opacity: 1),
-        dark: Color(.sRGB, red: 0.7020, green: 0.8471, blue: 0.7882, opacity: 1)
-    )
-    /// Topic tag chips.
-    public static let tagTopic = Color(.sRGB, red: 0.9686, green: 0.5686, blue: 0.1608, opacity: 1)
-    /// Person tag chips. This is Apple's system purple, which is what iOS Color.sparkTagPerson resolves to — the brand has no purple of its own. Replace it when one exists.
-    public static let tagPerson = adaptive(
-        light: Color(.sRGB, red: 0.6863, green: 0.3216, blue: 0.8706, opacity: 1),
-        dark: Color(.sRGB, red: 0.7490, green: 0.3529, blue: 0.9490, opacity: 1)
-    )
     /// The spark bolt in the logo. Constant in both themes.
     public static let logoMark = Color(.sRGB, red: 1.0000, green: 0.7490, blue: 0.0000, opacity: 1)
-    /// The wordmark beside the bolt. The lockup ships slate-7; on dark grounds set it to ash-1.
+    /// The wordmark beside the bolt.
     public static let logoWordmark = adaptive(
         light: Color(.sRGB, red: 0.0039, green: 0.0549, blue: 0.0980, opacity: 1),
         dark: Color(.sRGB, red: 0.9882, green: 0.9882, blue: 0.9882, opacity: 1)
     )
-    /// Check-in score 2 of 10 — the low end of the diverging scale. A FILL: the heatmap cell and nothing else. Every step is under 4.5:1 on a light ground, so it never carries the value on its own; the cell's accessibility label does.
+    /// Check-in score 2 of 10, the low end of the diverging scale. A FILL: the heatmap cell and nothing else. Every step is under 4.5:1 on a light ground, so it never carries the value on its own; the cell's accessibility label does.
     public static let mood2 = Color(.sRGB, red: 0.8314, green: 0.2392, blue: 0.3176, opacity: 1)
-    /// Check-in score 3 of 10 — the low end of the diverging scale. A FILL: the heatmap cell and nothing else. Every step is under 4.5:1 on a light ground, so it never carries the value on its own; the cell's accessibility label does.
+    /// Check-in score 3 of 10, the low end of the diverging scale. A FILL: the heatmap cell and nothing else. Every step is under 4.5:1 on a light ground, so it never carries the value on its own; the cell's accessibility label does.
     public static let mood3 = Color(.sRGB, red: 0.8863, green: 0.4510, blue: 0.3412, opacity: 1)
-    /// Check-in score 4 of 10 — the low end of the diverging scale. A FILL: the heatmap cell and nothing else. Every step is under 4.5:1 on a light ground, so it never carries the value on its own; the cell's accessibility label does.
+    /// Check-in score 4 of 10, the low end of the diverging scale. A FILL: the heatmap cell and nothing else. Every step is under 4.5:1 on a light ground, so it never carries the value on its own; the cell's accessibility label does.
     public static let mood4 = Color(.sRGB, red: 0.9216, green: 0.6275, blue: 0.4314, opacity: 1)
-    /// Check-in score 5 of 10 — the midpoint of the diverging scale. A FILL: the heatmap cell and nothing else. Every step is under 4.5:1 on a light ground, so it never carries the value on its own; the cell's accessibility label does.
+    /// Check-in score 5 of 10, the midpoint of the diverging scale. A FILL: the heatmap cell and nothing else. Every step is under 4.5:1 on a light ground, so it never carries the value on its own; the cell's accessibility label does.
     public static let mood5 = Color(.sRGB, red: 0.9490, green: 0.7922, blue: 0.5804, opacity: 1)
-    /// Check-in score 6 of 10 — the midpoint of the diverging scale. A FILL: the heatmap cell and nothing else. Every step is under 4.5:1 on a light ground, so it never carries the value on its own; the cell's accessibility label does.
+    /// Check-in score 6 of 10, the midpoint of the diverging scale. A FILL: the heatmap cell and nothing else. Every step is under 4.5:1 on a light ground, so it never carries the value on its own; the cell's accessibility label does.
     public static let mood6 = Color(.sRGB, red: 0.9922, green: 0.9451, blue: 0.7725, opacity: 1)
-    /// Check-in score 7 of 10 — the high end of the diverging scale. A FILL: the heatmap cell and nothing else. Every step is under 4.5:1 on a light ground, so it never carries the value on its own; the cell's accessibility label does.
+    /// Check-in score 7 of 10, the high end of the diverging scale. A FILL: the heatmap cell and nothing else. Every step is under 4.5:1 on a light ground, so it never carries the value on its own; the cell's accessibility label does.
     public static let mood7 = Color(.sRGB, red: 0.8039, green: 0.8392, blue: 0.6392, opacity: 1)
-    /// Check-in score 8 of 10 — the high end of the diverging scale. A FILL: the heatmap cell and nothing else. Every step is under 4.5:1 on a light ground, so it never carries the value on its own; the cell's accessibility label does.
+    /// Check-in score 8 of 10, the high end of the diverging scale. A FILL: the heatmap cell and nothing else. Every step is under 4.5:1 on a light ground, so it never carries the value on its own; the cell's accessibility label does.
     public static let mood8 = Color(.sRGB, red: 0.6000, green: 0.7373, blue: 0.5373, opacity: 1)
-    /// Check-in score 9 of 10 — the high end of the diverging scale. A FILL: the heatmap cell and nothing else. Every step is under 4.5:1 on a light ground, so it never carries the value on its own; the cell's accessibility label does.
+    /// Check-in score 9 of 10, the high end of the diverging scale. A FILL: the heatmap cell and nothing else. Every step is under 4.5:1 on a light ground, so it never carries the value on its own; the cell's accessibility label does.
     public static let mood9 = Color(.sRGB, red: 0.3765, green: 0.6353, blue: 0.4667, opacity: 1)
-    /// Check-in score 10 of 10 — the high end of the diverging scale. A FILL: the heatmap cell and nothing else. Every step is under 4.5:1 on a light ground, so it never carries the value on its own; the cell's accessibility label does.
+    /// Check-in score 10 of 10, the high end of the diverging scale. A FILL: the heatmap cell and nothing else. Every step is under 4.5:1 on a light ground, so it never carries the value on its own; the cell's accessibility label does.
     public static let mood10 = Color(.sRGB, red: 0.0000, green: 0.5294, blue: 0.4235, opacity: 1)
 
     static func adaptive(light: Color, dark: Color) -> Color {

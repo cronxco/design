@@ -1,0 +1,12 @@
+<ul class="list surface-card">
+    {% for item in monitored %}
+        <li class="list-row items-center gap-3">
+            <span class="status status-{{ item.state }}{% if item.busy %} motion-safe:animate-pulse{% endif %}" aria-hidden="true"></span>
+            <div class="min-w-0">
+                <p class="truncate text-base font-medium">{{ item.name }}</p>
+                <p class="text-base-content/70">{{ item.detail }}</p>
+            </div>
+            {% if item.action %}<a href="{{ item.url }}" class="badge badge-{{ item.state }} min-h-6">{{ item.action }}</a>{% endif %}
+        </li>
+    {% endfor %}
+</ul>

@@ -1,0 +1,7 @@
+{
+  "summary": "daisyUI's Toast: a brief confirmation that something finished, with Undo where that is possible.",
+  "rules": [
+    "10.5"
+  ],
+  "notes": "For saving, sending, deleting and work that finishes in the background. A control that already shows its new state needs none. Keep it for at least 6 seconds, and longer while it has focus or the pointer is over it. Keep the `role=\"status\"` element on the page and add the message to it, so screen readers announce it. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+}

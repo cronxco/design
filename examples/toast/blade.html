@@ -1,0 +1,9 @@
+<div class="toast toast-end z-50" role="status">
+    <div class="alert border-none bg-none bg-base-raised shadow-floating">
+        <x-icon name="fas.circle-check" class="size-5 text-success-ink" aria-hidden="true" />
+        <span>{{ $message }}</span>
+        @if ($undo)
+            <button type="button" class="btn btn-ghost h-11" wire:click="{{ $undo }}">Undo</button>
+        @endif
+    </div>
+</div>

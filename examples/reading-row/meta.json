@@ -1,9 +1,0 @@
-{
-  "summary": "Scannable facts on a state screen: glyph, label and trailing value, with no surface.",
-  "rules": [
-    "8",
-    "12.11",
-    "3.1"
-  ],
-  "notes": "Set `attention` only when the reading needs the reader, and make the value say why (\"Offline\"). Leave out rows with nothing to say. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
-}

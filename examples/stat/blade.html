@@ -1,0 +1,10 @@
+<div class="stat surface-card gap-1 border-e-0 p-4" @if ($domain) style="--value-ink: var(--domain-{{ $domain }}-ink)" @endif>
+    <p class="stat-title font-semibold text-base-content/70">{{ $label }}</p>
+    <p class="stat-value font-display text-[1.625rem] font-bold tabular-nums text-main-value">{{ $value }}<span class="value-unit">{{ $unit }}</span></p>
+    <p class="stat-desc flex flex-wrap items-center gap-1 whitespace-normal text-base-content/70">
+        <span @class(['flex items-center gap-1 font-semibold', 'text-success-ink' => $isGood, 'text-error-ink' => ! $isGood])>
+            <x-icon :name="$delta < 0 ? 'fas.arrow-down' : 'fas.arrow-up'" class="size-3" aria-hidden="true" />{{ $change }}
+        </span>
+        <span>{{ $delta < 0 ? 'below' : 'above' }} {{ $window }} trend</span>
+    </p>
+</div>

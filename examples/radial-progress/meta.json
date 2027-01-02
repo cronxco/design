@@ -1,0 +1,9 @@
+{
+  "summary": "daisyUI's Radial progress: a score out of 100, drawn once when the screen first opens.",
+  "rules": [
+    "8",
+    "10.2",
+    "3.6"
+  ],
+  "notes": "Only for a value with a maximum. The `draw-in` class does nothing until `enter()` from motion.js marks the first visit."
+}

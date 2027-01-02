@@ -2,56 +2,124 @@
 html {
     font-variant-numeric: tabular-nums;
 }
-
-/* Anything a model wrote sits on the generated surface (DESIGN_LANGUAGE.md
-   §3.5): a diagonal spark-to-ember wash over the card ground with an ember
-   hairline. Text on it stays base-content. One per card; rows inside stay
-   plain. */
-.surface-generated {
-    background-color: var(--color-base-200);
-    background-image: linear-gradient(
-        to bottom right,
-        color-mix(
-            in oklab,
-            var(--color-spark) var(--generated-spark),
-            transparent
-        ),
-        color-mix(
-            in oklab,
-            var(--color-ember) var(--generated-ember),
-            transparent
-        )
-    );
-    border: 1px solid color-mix(in oklab, var(--color-ember) 30%, transparent);
+/* Running prose reads better with its own digits. */
+.font-serif {
+    font-variant-numeric: proportional-nums;
 }
 
-@media (prefers-contrast: more) {
+@layer components {
+    /* A card (DESIGN_LANGUAGE.md 5.3): lighter than the page, with the resting
+       shadow. Set --card-wash to a domain's wash, such as
+       var(--domain-money-wash), to tint it. */
+    .surface-card {
+        --card-ground: var(--card-wash, var(--base-raised));
+        background-color: var(--card-ground);
+        border-radius: var(--radius-box);
+        box-shadow: var(--depth-resting);
+    }
+    /* A card that is a link changes its background. It never moves or lifts. */
+    .surface-card-link {
+        transition: background-color 150ms;
+    }
+    .surface-card-link:hover {
+        background-color: color-mix(
+            in oklab,
+            var(--color-base-content) 5%,
+            var(--card-ground)
+        );
+    }
+
+    /* AI-generated content (3.5): a diagonal cronx-spark to cronx-ember
+       gradient over the card ground, with a fine cronx-ember border. */
+    .surface-generated,
+    .surface-generated-band {
+        background-color: var(--base-raised);
+        background-image: linear-gradient(
+            to bottom right,
+            color-mix(in oklab, var(--cronx-spark-5) var(--generated-spark), transparent),
+            color-mix(in oklab, var(--cronx-ember-5) var(--generated-ember), transparent)
+        );
+        border: 1px solid color-mix(in oklab, var(--cronx-ember-5) 30%, transparent);
+    }
     .surface-generated {
-        border-color: var(--color-ember);
+        border-radius: var(--radius-box);
+        box-shadow: var(--depth-resting);
+    }
+    /* The same on a reading page, full width: lines above and below only. */
+    .surface-generated-band {
+        border-inline: 0;
+    }
+
+    /* The unit beside a main value (4): three quarters of its size, in a
+       slightly lighter shade of the same colour. */
+    .value-unit {
+        font-size: 0.75em;
+        color: color-mix(in oklab, currentColor 75%, transparent);
     }
 }
 
-/* The hero value colour (DESIGN_LANGUAGE.md §3.6): the card's domain ink
-   (`--hero-ink`, set by the card shell) in light mode, falling back to
-   base-content; the dark theme sets `--color-hero` to amber. */
-@utility text-hero {
-    color: var(--color-hero, var(--hero-ink, var(--color-base-content)));
+@media (prefers-contrast: more) {
+    .surface-generated,
+    .surface-generated-band {
+        border-color: var(--cronx-ember-5);
+    }
+    .surface-card {
+        outline: 1px solid color-mix(in oklab, var(--color-base-content) 50%, transparent);
+    }
 }
 
-/*
- * Linked event cards in Flint briefings (design language §7.3): the card's
- * domain tint at 9% mixed into base-100, so the fill stays opaque content,
- * not glass. The card sets --card-tint to its domain's fill token.
- */
-.surface-domain-tint {
-    background: color-mix(in oklab, var(--card-tint, transparent) 9%, var(--color-base-100));
+/* The main value (3.6): its domain's ink or a status ink through --value-ink,
+   and the text colour without one. */
+@utility text-main-value {
+    color: var(--value-ink, var(--color-base-content));
 }
 
-/* The bottom bar (DESIGN_LANGUAGE.md §12.12): daisyUI's Dock on the control
-   surface, with the current place marked in amber. The bold label carries the
-   same meaning, because amber on a light ground is too faint alone. */
+/* A key insight from AI (3.5): daisyUI's Aura as a still cronx-spark to
+   cronx-ember glow. aria-busy="true" sets it moving while the text is written. */
+.aura.hero-generated {
+    --aura-radius: var(--radius-box);
+    display: block;
+    color: var(--cronx-ember-5);
+    background-image: linear-gradient(120deg, var(--cronx-spark-5), var(--cronx-ember-5));
+    animation: none;
+}
+.hero-generated > * {
+    color: var(--color-base-content);
+}
+.hero-generated > .surface-generated {
+    border-color: transparent;
+    box-shadow: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .aura.hero-generated[aria-busy="true"] {
+        background-image: conic-gradient(
+            from var(--aura-angle),
+            var(--cronx-spark-5),
+            var(--cronx-ember-5),
+            transparent,
+            var(--cronx-spark-5)
+        );
+        animation: aura 3s linear infinite;
+    }
+}
+
+/* daisyUI writes soft, outlined and dashed styles in the fill colour, which is
+   too pale to read in light mode. These use the matching ink. */
+:is(.badge-soft, .badge-outline, .badge-dash, .alert-soft, .alert-outline, .alert-dash) {
+    &:is(.badge-primary) { color: var(--primary-ink); }
+    &:is(.badge-secondary) { color: var(--secondary-ink); }
+    &:is(.badge-accent) { color: var(--accent-ink); }
+    &:is(.badge-info, .alert-info) { color: var(--info-ink); }
+    &:is(.badge-success, .alert-success) { color: var(--success-ink); }
+    &:is(.badge-warning, .alert-warning) { color: var(--warning-ink); }
+    &:is(.badge-error, .alert-error) { color: var(--error-ink); }
+}
+
+/* The dock (12.12): the current place has a cronx-spark bar. The bold label
+   says the same, because cronx-spark is faint on a light ground. */
 .dock {
-    background-color: var(--color-base-200);
+    background-color: var(--base-raised);
+    box-shadow: var(--depth-raised);
 }
 .dock > [aria-current]::after {
     color: var(--color-primary);
@@ -61,4 +129,29 @@ html {
 }
 .dock .dock-label {
     font-size: 0.75rem;
+}
+
+/* Motion (10.2). motion.js sets data-enter the first time a screen opens, so
+   coming back doesn't replay any of it. Without it, everything is simply there. */
+@media (prefers-reduced-motion: no-preference) {
+    [data-enter] .rise-in {
+        animation: cronx-rise 400ms ease-out both;
+        animation-delay: calc(var(--i, 0) * 70ms);
+    }
+    [data-enter] .draw-in {
+        animation: cronx-draw 700ms ease-out both;
+    }
+    [data-enter] .radial-progress.draw-in {
+        animation-name: cronx-ring;
+    }
+}
+@keyframes cronx-rise {
+    from { opacity: 0; translate: 0 12px; }
+}
+@keyframes cronx-draw {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+}
+@keyframes cronx-ring {
+    from { --radialprogress: 0%; }
 }

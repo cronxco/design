@@ -1,8 +1,0 @@
-{
-  "summary": "The app's name, then search, add, notifications and the account menu, at every width.",
-  "rules": [
-    "12.12",
-    "6"
-  ],
-  "notes": "The account menu is the only home for settings. Leave out any button the app has no use for, but keep the order. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
-}

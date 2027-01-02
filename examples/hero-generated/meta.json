@@ -1,0 +1,8 @@
+{
+  "summary": "The one key insight on a screen: daisyUI's Aura with a still cronx-spark glow.",
+  "rules": [
+    "3.5",
+    "10.2"
+  ],
+  "notes": "At most one on a screen. Set `aria-busy=\"true\"` while the insight is being written: the glow moves, then stays still when it finishes. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+}

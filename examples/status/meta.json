@@ -1,0 +1,10 @@
+{
+  "summary": "daisyUI's Status: a dot for each monitored item, with words beside it, and a badge only where the reader has something to do.",
+  "rules": [
+    "12.7",
+    "12.9",
+    "3.1",
+    "11"
+  ],
+  "notes": "`state` is success, warning, error or info. Put problems first. Set `busy` while a sync is running: the dot pulses until it finishes."
+}

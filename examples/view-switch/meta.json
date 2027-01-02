@@ -1,8 +1,0 @@
-{
-  "summary": "A compact switch between two to four ways of showing the same data.",
-  "rules": [
-    "12.12",
-    "12.6"
-  ],
-  "notes": "The choice stays in the web address. In Livewire, mark the property `#[Url]`."
-}

@@ -1,7 +1,7 @@
 {
   "name": "@cronxco/design",
-  "version": "0.3.1",
-  "description": "Spark design tokens, daisyUI themes, design rules and a read-only MCP server.",
+  "version": "0.4.0",
+  "description": "The Cronx Design Framework: design tokens, daisyUI themes, design rules and a read-only MCP server.",
   "license": "MIT",
   "type": "module",
   "repository": {
@@ -15,6 +15,7 @@
     "./theme.css": "./dist/theme.css",
     "./cdn.css": "./dist/cdn.css",
     "./fonts.css": "./dist/fonts.css",
+    "./motion.js": "./dist/motion.js",
     "./tokens.json": "./dist/tokens.json",
     "./glyphs.json": "./dist/glyphs.json"
   },

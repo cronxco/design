@@ -1,9 +1,0 @@
-{
-  "summary": "A compact value with a comparison line. Polarity colours the arrow only.",
-  "rules": [
-    "3.4",
-    "4",
-    "9"
-  ],
-  "notes": "change is the size of the change with its unit and no sign, such as \"4bpm\" or \"£9\". is_good comes from the metric, not the direction: a lower resting heart rate is good. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
-}

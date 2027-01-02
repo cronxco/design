@@ -1,0 +1,8 @@
+{
+  "summary": "The main menu from 768px up: labelled icons on tablets, and a full menu on computers.",
+  "rules": [
+    "12.12",
+    "6"
+  ],
+  "notes": "Give the Admin item `version`: admins see the number at its right. Everyone else finds it in the account menu. Mark the item for the section the page belongs to, including on its detail pages. Without `data-expanded` the desktop menu is the same narrow menu as on tablets. Save the reader's choice and render the attribute from it, so the page does not jump. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+}

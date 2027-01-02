@@ -31,10 +31,10 @@ const closest = (q, names) => [...new Set(names)]
 
 server.registerTool('get_tokens', {
   title: 'Get design tokens',
-  description: 'Look up Spark design tokens: colours, type, spacing, radius and glyphs, with their light and dark values and the class to use. Call with no arguments to list the groups.',
+  description: 'Look up Cronx design tokens: colours, type, spacing, corners, shadows and icons (the glyph group), with their light and dark values and the class to use. Call with no arguments to list the groups.',
   inputSchema: {
-    group: z.enum(['color', 'type', 'spacing', 'radius', 'glyph']).optional(),
-    name: z.string().optional().describe('Exact name or prefix, such as domain-money'),
+    group: z.enum(['color', 'type', 'spacing', 'radius', 'shadow', 'glyph']).optional(),
+    name: z.string().optional().describe('Exact name or prefix, such as domain-money or cronx-spark'),
     platform: z.enum(['web', 'ios']).default('web'),
   },
   annotations,
@@ -45,9 +45,10 @@ server.registerTool('get_tokens', {
   if (!hits.length) return fail(`No token named "${name}"${group ? ` in ${group}` : ''}.`, closest(name, pool.map((t) => t.name)))
   const camel = (s) => s.replace(/-(\w)/g, (_, c) => c.toUpperCase())
   const ios = (t) => ({
-    color: `${/-\d$/.test(t.name) && !/^(base|mood)/.test(t.name) ? 'CronxPalette' : 'CronxColor'}.${camel(t.name)}`,
+    color: `${/^cronx-/.test(t.name) ? 'CronxPalette' : 'CronxColor'}.${camel(t.name.replace(/^cronx-/, ''))}`,
     spacing: `CronxSpacing.${t.name.replace('space-', '')}`,
     radius: `CronxRadius.${t.name.replace('radius-', '')}`,
+    shadow: `.cronxShadow(.${t.name})`,
     glyph: `CronxGlyph.${t.name}`,
   })[t.group] ?? null
   return ok({ tokens: hits.map(({ web, ...t }) => ({ ...t, use: platform === 'ios' ? ios(t) : web })) })
@@ -55,7 +56,7 @@ server.registerTool('get_tokens', {
 
 server.registerTool('get_rules', {
   title: 'Get design rules',
-  description: 'Read the Spark design rules by section number, or search them. Read the relevant sections before building or changing any UI. Call with no arguments for the list of sections.',
+  description: 'Read the Cronx design rules by section number, or search them. Read the relevant sections before building or changing any UI. Call with no arguments for the list of sections.',
   inputSchema: {
     section: z.string().optional().describe('A section number, such as 3.2'),
     query: z.string().optional().describe('Words to search for, such as "empty state"'),
@@ -89,9 +90,9 @@ server.registerTool('get_rules', {
 
 server.registerTool('get_example', {
   title: 'Get example markup',
-  description: 'Get correct daisyUI markup for a Spark UI pattern, in Blade or Jinja, with the rule sections it follows. Call with no arguments to list the patterns.',
+  description: 'Get correct daisyUI markup for a Cronx UI pattern, in Blade or Jinja, with the rule sections it follows. Call with no arguments to list the patterns.',
   inputSchema: {
-    pattern: z.string().optional().describe('Such as empty-state or block-card'),
+    pattern: z.string().optional().describe('Such as card, badge or reference-card'),
     stack: z.enum(['blade', 'jinja']).default('blade'),
   },
   annotations,

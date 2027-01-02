@@ -1,0 +1,7 @@
+<div class="toast toast-end z-50" role="status">
+    <div class="alert border-none bg-none bg-base-raised shadow-floating">
+        {{ icon('circle-check', 'size-5 text-success-ink') }}
+        <span>{{ message }}</span>
+        {% if undo_url %}<button type="button" class="btn btn-ghost h-11" hx-post="{{ undo_url }}">Undo</button>{% endif %}
+    </div>
+</div>
