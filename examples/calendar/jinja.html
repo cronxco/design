@@ -1,0 +1,8 @@
+<details class="dropdown">
+    <summary class="btn btn-outline h-11">{{ icon('calendar', 'size-4') }}{{ shown }}</summary>
+    <calendar-date class="cally dropdown-content z-40 mt-2 rounded-box bg-base-raised p-2 shadow-floating" value="{{ date }}" max="{{ latest }}" locale="en-GB" hx-get="{{ day_url }}" hx-trigger="change" hx-vals="js:{date: event.target.value}">
+        <span slot="previous">{{ icon('chevron-left', 'size-4') }}</span>
+        <span slot="next">{{ icon('chevron-right', 'size-4') }}</span>
+        <calendar-month></calendar-month>
+    </calendar-date>
+</details>

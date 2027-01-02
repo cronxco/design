@@ -8,8 +8,8 @@ The one set of design rules for every Cronx app, on the web and iOS, so a sleep 
 
 | Whose name | Names |
 |---|---|
-| daisyUI | Alert, Aura, Badge, Card, Dock, Drawer, Filter, Join, List, Loading, Menu, Modal, Navbar, Progress, Radial progress, Skeleton, Stat, Status, Tabs, Timeline, Toast |
-| CDF | Card label, main value, domain icon, reference card anchor, reference card peek, hero-generated, generated surface, generated band, live slot, state screen |
+| daisyUI | Alert, Aura, Badge, Calendar, Card, Chat bubble, Countdown, Dock, Drawer, Fieldset, File input, Filter, Join, List, Loading, Menu, Modal, Navbar, Pagination, Progress, Radial progress, Range slider, Rating, Skeleton, Stat, Status, Steps, Swap, Table, Tabs, Timeline, Toast, Tooltip, Validator |
+| CDF | Card label, main value, domain icon, reference card anchor, reference card peek, hero-generated, generated surface, generated band, live slot, state screen, check-in scale |
 
 Colours use their CDF name and shade, such as `cronx-spark-5`. daisyUI's own role names, such as `primary`, `success` and `warning`, stay as they are.
 
@@ -452,6 +452,8 @@ Motion **responds** (a press), **connects** (one screen to the next), **confirms
 |---|---|---|
 | A screen opens for the first time | Cards rise into place, 70ms apart. Charts and rings draw once. Coming back doesn't replay it | `enter()` from `motion.js`, with `rise-in` and `draw-in` |
 | A number changes while you look at it | It rolls briefly to its new value | `roll()` |
+| A timer where the seconds matter, such as a rest between sets | Its digits roll down. Otherwise say the time left in words | daisyUI Countdown, with `countdown()` |
+| You turn an icon button on or off, such as play and pause | One icon changes to the other | daisyUI Swap |
 | Something is really happening: a sync, a live workout, AI writing | It may pulse or loop, and stops when that finishes | `animate-pulse`, or `aria-busy` on `hero-generated` |
 | Something finishes | A toast, with Undo where that is possible (10.5) | daisyUI Toast |
 | A rare, real achievement, such as reaching a goal | A short celebration. Everyday actions don't get one. Each app lists its own achievements | `celebrate()` |
@@ -490,7 +492,7 @@ Haptics confirm separate events: a toggle, a successful submission, an error, or
 
 ### 10.5 Loading and completion
 
-- First loads use a skeleton with the content's real size. A background refresh keeps the content in place.
+- First loads use daisyUI's Skeleton, in the content's real size, so nothing jumps. A background refresh keeps the content in place.
 - Show loading when it says something useful. Avoid a spinner in every card.
 - **Finishing something shows a brief toast, with Undo where that is possible**: saving, sending, deleting, and work that finishes in the background. A control that already shows its new state, such as a toggle, doesn't need one.
 - A toast stays for at least 6 seconds, and longer while it has focus or the pointer is over it. Screen readers announce it.
@@ -587,6 +589,7 @@ A detail page (an event, object, block or integration) shows what the reader cam
 - The drawer is closed by default (`$showSidebar = false`). In it, the timeline is open and technical metadata is closed.
 - On iOS the same split is a scroll view of content surfaces, with the drawer as an inspector sheet opened from `fas.sliders` in the toolbar, the same icon as the web.
 - **Tags stay on the page.** They are links the reader acts on (7.5), so they sit in the main view after related items, not in the drawer.
+- **The timeline** is daisyUI's Timeline: what happened to this one record, newest first. Its icons are neutral, and hexagon-nodes marks what AI did. A day's events are rows or cards instead.
 - Times follow [section 9](#9-writing-data).
 
 ### 12.3 Sections inside a page
@@ -600,7 +603,7 @@ A detail page (an event, object, block or integration) shows what the reader cam
 - **Desktop (`lg` and up)**: filters are always visible, in a `surface-card` above the results, in one row: search (`flex-1`), then selects, then a "Clear filters" `btn-outline` aligned to the inputs with an empty label.
 - **Phone and tablet**: the same controls in a column inside a collapse headed "Filters", closed by default.
 - Use the same controls in both views. Search uses `wire:model.live.debounce.300ms`.
-- **Domain filters** use daisyUI's Filter. Unselected, a domain is its 14% tint with the label in its ink. Selected, it is the solid fill, and it is marked as pressed.
+- **Domain filters** use daisyUI's Filter with checkboxes, so every domain stays in view and several can be on at once. Unselected, a domain is its 14% tint with the label in its ink. Selected, it is the solid fill, and it is marked as checked. With radios, Filter hides the other choices once one is picked, which suits one choice from a few, such as a status.
 - On iOS, search is `.searchable`, and filters are a row of capsules or a `Menu`.
 
 ### 12.5 Forms
@@ -612,11 +615,23 @@ A detail page (an event, object, block or integration) shows what the reader cam
 | Small checkbox | Inline: `label.cursor-pointer.justify-start.gap-2` with `checkbox checkbox-sm` first | `Toggle` with `.toggleStyle(.checkbox)` on macOS only; a `Toggle` on iOS |
 | Radio group | `radio radio-primary` with a label and a one-line description, `space-y-3` | `Picker` (inline or menu) |
 
+| Date | The browser's own picker in a form. daisyUI's Calendar, under a button that shows the date, where someone moves between days | `DatePicker` |
+| File | `file-input`, with the kinds and the size it takes under it | `PhotosPicker` or `.fileImporter` |
+| Range slider | `range range-primary`, with the value beside its label. Only where roughly right is good enough: money and dates use an input | `Slider`, with its value shown |
+| Rating | daisyUI's Rating: five stars for your opinion of something, such as a book or a place, with "4 out of 5" beside them | Five star buttons, as one adjustable element |
+| Check-in scale | Five faces with words, for how you feel: Awful, Sad, Meh, Happy, Great | The same faces and words |
+
 Descriptions under toggles and radios use `text-xs text-base-content/70`.
+
+- **Errors sit under the field that caused them** and say how to fix it: "Enter an amount above £0". On the web this is daisyUI's Validator, with `aria-invalid` for errors the server finds, so both look the same.
+- Mark what is wrong, never what is right. A correct field doesn't turn green.
+- **Related choices** share a `fieldset`, with a `legend` that names them.
+- **Rating or check-in scale?** Stars judge a thing, and faces say how you are. Don't use one for the other.
 
 ### 12.6 Lists, tables and tabs
 
-- **Tables** (web): `overflow-x-auto` around `table table-zebra`. The first column holds the main information in `font-medium` with metadata below in `text-sm text-base-content/70`. Actions are right-aligned `btn-ghost btn-sm` icon buttons with an `aria-label`. A category may be an outlined badge (12.9).
+- **Tables** (web): `overflow-x-auto` around `table table-zebra`. The first column holds the main information in `font-medium` with metadata below in `text-sm text-base-content/70`. Actions are right-aligned `btn-ghost btn-sm` icon buttons with an `aria-label`. A category may be an outlined badge (12.9). Numbers line up on the right.
+- **A long table has Previous and Next** under it, with "1 to 20 of 48" between them, in place of a row of page numbers.
 - **Lists** (iOS): `List` with rows, or a `LazyVStack` of rows on a card.
 - **View modes** (cards, table, list) of the same data use daisyUI's Join, a compact switch of two to four options, bound to a property marked `#[Url]`, so the choice survives a refresh and can be linked to. On iOS, a segmented `Picker`.
 - **Separate subjects are separate pages**, linked by tabs under the header (12.12). Budgets and Spending are pages; Cards and Table are views.
@@ -749,6 +764,25 @@ Each app lists the parent of each kind of record. Spark's are in [17.5](#175-web
 
 Markup: the `navbar`, `menu`, `dock`, `tabs`, `join` and `detail-header` examples.
 
+### 12.13 Messages, questions and hints
+
+| To say | Use | Rules |
+|---|---|---|
+| Something is true of this page now: a bank stopped syncing | Alert, in its soft style | At most one on a page, above the content it affects. Say what happened, then offer the one action that helps |
+| Something just finished | Toast | See [10.5](#105-loading-and-completion) |
+| This will be lost for good | Modal | Name the thing, and say what goes and what stays. The button repeats the verb ("Delete receipt"), never "OK" or "Yes". The safe choice has focus first |
+| What an icon button does | Tooltip | One or two words, the same as its accessible name. Never the only place a fact appears, because touch screens don't show it |
+| A field is wrong | Validator | See [12.5](#125-forms) |
+
+- **If it can be undone, don't ask.** Do it, and show a toast with Undo.
+- Never use the browser's own pop-up (`confirm()`, `wire:confirm`).
+- On iOS, a question is a `.confirmationDialog` with a destructive button, and an icon button has an accessibility label in place of a tooltip.
+
+### 12.14 Guided steps and conversations
+
+- **Steps** show where you are in three to five steps that always run in the same order, such as connecting a bank. Steps that are done have a check icon, the current one is bold, and the rest are neutral. For one amount of progress, use Progress.
+- **A chat bubble** holds only what a person wrote. It sits on the trailing side, at `accent` 18%. The AI's answer is written straight on the page, under the icon and the app's name for it, as a wholly AI environment (3.5) with no bubble.
+
 ## 15. Checklist for a new screen
 
 - [ ] One subject, one main heading, one main action.
@@ -770,7 +804,8 @@ Markup: the `navbar`, `menu`, `dock`, `tabs`, `join` and `detail-header` example
 - [ ] Motion plays once on first opening, and there is a still version for Reduce Motion (10.2).
 - [ ] Finishing something shows a toast, with Undo where possible (10.5).
 - [ ] Spacing from the 5.1 table, and headings in order.
-- [ ] Filters collapse on phones, and form controls have visible labels (12.4, 12.5).
+- [ ] Filters collapse on phones, form controls have visible labels, and errors sit under their field (12.4, 12.5).
+- [ ] Anything that can't be undone asks first, in a modal that names what goes (12.13).
 - [ ] Empty, loading, missing and very large values are all designed (9, 10.5, 12.8).
 - [ ] The accessibility checks in 11 pass in both modes.
 

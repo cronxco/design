@@ -2,6 +2,7 @@
 // Run after build.mjs, which writes dist/.
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
+import { buildSync } from 'esbuild'
 import nunjucks from 'nunjucks'
 import { marked } from 'marked'
 import { source, glyphs, resolve, domains, ramps } from './tokens.mjs'
@@ -38,7 +39,8 @@ const render = (name) => {
     .replace(/<h1\b/g, '<div role="heading" aria-level="4"').replaceAll('</h1>', '</div>')
 }
 // Each preview appears twice, and the page's own menus use the same components, so ids in previews need their own names.
-const ids = (html, theme) => html.replace(/\b(id|for|aria-describedby|popovertarget)="([^"]+)"/g, `$1="$2-${theme}"`)
+const ids = (html, theme) => html.replace(/\b(id|for|aria-describedby|aria-labelledby|popovertarget)="([^"]+)"/g, (_, a, v) => `${a}="${v.split(' ').map((id) => `${id}-${theme}`).join(' ')}"`)
+  .replace(/(<input type="radio" name="[^"]+)"/g, `$1-${theme}"`)
 const component = (name) => {
   const e = examples.get(name), html = render(name)
   return { ...e, title: name.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()), light: safe(ids(html, 'light')), dark: safe(ids(html, 'dark')), links: e.rules.map(ruleLink), note: safe(marked.parseInline(e.notes.replace(/ ?Jinja: `icon\(.*$/, '').replace(/<[^>]+>/g, '`$&`'))) }
@@ -118,6 +120,8 @@ execFileSync('npx', ['tailwindcss', '-i', `${tmp}/in.css`, '-o', `${tmp}/out.css
 // Hosts that only know "light" and "dark" get the matching Spark theme.
 const css = readFileSync(`${tmp}/out.css`, 'utf8').replace(/\[data-theme="?(spark-dark|spark)"?\]/g, (m, t) => `:is(${m},[data-theme=${t === 'spark' ? 'light' : 'dark'}])`)
 rmSync(tmp, { recursive: true })
+// The calendar's library and the countdown helper, so those previews work as they do in an app.
+const live = buildSync({ entryPoints: [`${root}guide/live.js`], bundle: true, minify: true, format: 'iife', write: false, legalComments: 'none' }).outputFiles[0].text.trim().replaceAll('</script', '<\\/script')
 mkdirSync(`${root}docs`, { recursive: true })
-for (const [name, html] of Object.entries(pages)) writeFileSync(`${root}docs/${name}`, html.replace('@@FONTS@@', () => fontsFor(html)).replace('@@CSS@@', () => css).replace(/[ \t]+$/gm, ''))
+for (const [name, html] of Object.entries(pages)) writeFileSync(`${root}docs/${name}`, html.replace('@@FONTS@@', () => fontsFor(html)).replace('@@CSS@@', () => css).replace('@@SCRIPT@@', () => live).replace(/[ \t]+$/gm, ''))
 console.log(`guide: ${shown.length} components, ${Object.keys(glyphs.icons).length} glyphs, ${rules.size} rule sections`)

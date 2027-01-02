@@ -17,7 +17,7 @@
 <main id="main" tabindex="-1" class="outline-none">
 {% block content %}{% endblock %}
 </main>
-<footer class="border-t border-current/15"><div class="mx-auto max-w-6xl space-y-1 px-4 py-8 text-sm text-base-content/70 sm:px-6"><p>Generated from <a class="underline underline-offset-2" href="https://github.com/cronxco/design">cronxco/design</a>. All figures in the previews are sample data.</p><p>Version {{ version }}. Icons are Font Awesome Free {{ faVersion }} by Fonticons, Inc., under <a class="underline underline-offset-2" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Comfortaa, Allo, Newsreader and Geist Mono are under the SIL Open Font License 1.1.</p></div></footer>
+<footer class="border-t border-current/15"><div class="mx-auto max-w-6xl space-y-1 px-4 py-8 text-sm text-base-content/70 sm:px-6"><p>Generated from <a class="underline underline-offset-2" href="https://github.com/cronxco/design">cronxco/design</a>. All figures in the previews are sample data.</p><p>Version {{ version }}. Icons are Font Awesome Free {{ faVersion }} by Fonticons, Inc., under <a class="underline underline-offset-2" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Comfortaa, Allo, Newsreader and Geist Mono are under the SIL Open Font License 1.1. The calendar runs on Cally and Atomico, under the MIT licence.</p></div></footer>
 </div>
 </div>
 <div id="bar" class="contents">{{ shell.bottom }}</div>
@@ -48,5 +48,5 @@
   more.addEventListener('click', (e) => { if (e.target.closest('a')) more.hidePopover() })
 }
 </script>
-</body>
+{% block live %}{% endblock %}</body>
 </html>

@@ -15,7 +15,7 @@ function vars(mode, indent = '    ') {
   const v = [
     ...roles.map((r) => [`--color-${r}`, resolve(roleToken(r), mode)]),
     ['--highlight', resolve('highlight', mode)],
-    ...domains.flatMap((d) => [[`--domain-${d}`, resolve(`domain-${d}`, mode)], [`--domain-${d}-ink`, resolve(`domain-${d}-ink`, mode)], [`--domain-${d}-wash`, resolve(`domain-${d}-wash`, mode)]]),
+    ...domains.flatMap((d) => [[`--domain-${d}`, resolve(`domain-${d}`, mode)], [`--domain-${d}-ink`, resolve(`domain-${d}-ink`, mode)], [`--domain-${d}-content`, resolve(`domain-${d}-content`, mode)], [`--domain-${d}-wash`, resolve(`domain-${d}-wash`, mode)]]),
     ['--base-raised', resolve('base-raised', mode)],
     ...source.shadow.tokens.map((t) => [`--depth-${t.name}`, t.value[mode]]),
     ...inks.map((t) => [`--${t}`, resolve(t, mode)]),

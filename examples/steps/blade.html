@@ -1,0 +1,10 @@
+<ol class="steps w-full" aria-label="{{ $label }}">
+    @foreach ($steps as $step)
+        <li @class(['step text-sm', 'step-primary' => $step['done'] || $step['current'], 'font-semibold' => $step['current']]) @if ($step['current']) aria-current="step" @endif>
+            @if ($step['done'])
+                <span class="step-icon"><x-icon name="fas.circle-check" class="size-4" aria-hidden="true" /><span class="sr-only">Done</span></span>
+            @endif
+            {{ $step['name'] }}
+        </li>
+    @endforeach
+</ol>

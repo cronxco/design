@@ -1,0 +1,16 @@
+<div class="space-y-6">
+    <div>
+        <label for="budget" class="text-sm font-medium">Monthly budget</label>
+        <input id="budget" type="number" min="1" step="0.01" required wire:model.blur="budget" class="input validator mt-1 w-full" aria-describedby="budget-hint" @error('budget') aria-invalid="true" @enderror>
+        <p id="budget-hint" class="validator-hint mt-1 hidden"><span class="flex items-center gap-1.5"><x-icon name="fas.circle-xmark" class="size-3.5 shrink-0" aria-hidden="true" />{{ $errors->first('budget') ?: 'Enter an amount above £0.' }}</span></p>
+    </div>
+    <fieldset class="space-y-3">
+        <legend class="mb-2 text-sm font-medium">Warn me</legend>
+        @foreach ($choices as $choice)
+            <label class="flex cursor-pointer items-start gap-3">
+                <input type="radio" wire:model="warn" value="{{ $choice['value'] }}" class="radio radio-sm radio-primary mt-0.5">
+                <span><span class="block text-sm">{{ $choice['label'] }}</span><span class="block text-xs text-base-content/70">{{ $choice['help'] }}</span></span>
+            </label>
+        @endforeach
+    </fieldset>
+</div>

@@ -1,0 +1,7 @@
+<div class="alert alert-soft alert-{{ $tone }}" role="{{ $tone === 'error' ? 'alert' : 'status' }}">
+    <x-icon :name="$icon" class="size-5 shrink-0" aria-hidden="true" />
+    <span>{{ $message }}</span>
+    @isset($actionUrl)
+        <a href="{{ $actionUrl }}" wire:navigate class="btn btn-sm">{{ $actionLabel }}</a>
+    @endisset
+</div>

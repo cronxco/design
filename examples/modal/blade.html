@@ -1,0 +1,12 @@
+<button type="button" class="btn btn-outline" onclick="this.nextElementSibling.showModal()">Delete receipt</button>
+<dialog class="modal" aria-labelledby="delete-title" aria-describedby="delete-text" wire:ignore.self>
+    <div class="modal-box bg-base-raised shadow-floating">
+        <h2 id="delete-title" class="text-lg font-semibold">Delete this receipt?</h2>
+        <p id="delete-text" class="mt-2 text-sm text-base-content/70">{{ $consequence }}</p>
+        <form method="dialog" class="modal-action">
+            <button class="btn btn-ghost h-11" autofocus>Keep it</button>
+            <button class="btn btn-error h-11" wire:click="delete">Delete receipt</button>
+        </form>
+    </div>
+    <form method="dialog" class="modal-backdrop"><button>Close</button></form>
+</dialog>

@@ -1,0 +1,8 @@
+{
+  "summary": "A question about how you feel, answered with five named faces.",
+  "rules": [
+    "12.5",
+    "11"
+  ],
+  "notes": "The faces and words are the same on iOS. Every choice is named, so the score is never just a position or a colour. For an opinion of a thing, use Rating."
+}

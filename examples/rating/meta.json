@@ -1,0 +1,8 @@
+{
+  "summary": "daisyUI's Rating: your opinion of something, such as a book, an album or a place, out of five.",
+  "rules": [
+    "12.5",
+    "11"
+  ],
+  "notes": "The score is written beside the stars. Not for how you feel: that is the check-in scale. To show a rating that can't be changed, use the score as text, \"4 out of 5\"."
+}

@@ -1,0 +1,7 @@
+{
+  "summary": "daisyUI's Range slider, for a value that only needs to be roughly right, with the value beside its label.",
+  "rules": [
+    "12.5"
+  ],
+  "notes": "Money, dates and anything that must be exact use an input."
+}

@@ -1,0 +1,8 @@
+{
+  "summary": "daisyUI's Chat bubble for your question. The AI's answer is on the page, with no bubble.",
+  "rules": [
+    "12.14",
+    "3.5"
+  ],
+  "notes": "Only what a person wrote sits in a bubble. The answer is a wholly AI environment: the byline says who is writing. \"Flint\" is an example: use the name your app has chosen. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+}

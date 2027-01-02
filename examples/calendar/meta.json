@@ -1,0 +1,8 @@
+{
+  "summary": "daisyUI's Calendar: a date picker that opens under the button showing the date.",
+  "rules": [
+    "12.5",
+    "5.3"
+  ],
+  "notes": "daisyUI styles the calendar and Cally, a small library for any stack, runs it: `npm i cally`, then `import 'cally'`. Use it where someone moves between days. A date in a form keeps the browser's own picker. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+}

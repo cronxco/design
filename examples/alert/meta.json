@@ -1,0 +1,8 @@
+{
+  "summary": "daisyUI's Alert in its soft style: something that is true of the page now, with the one action that helps.",
+  "rules": [
+    "12.13",
+    "3.1"
+  ],
+  "notes": "`tone` is error, warning or info. At most one on a page, above the content it affects. Something that just finished gets a toast instead. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+}

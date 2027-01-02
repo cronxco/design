@@ -1,0 +1,7 @@
+<ol class="steps w-full" aria-label="{{ label }}">
+    {% for step in steps %}<li class="step text-sm{% if step.done or step.current %} step-primary{% endif %}{% if step.current %} font-semibold{% endif %}"{% if step.current %} aria-current="step"{% endif %}>
+        {% if step.done %}<span class="step-icon">{{ icon('circle-check', 'size-4') }}<span class="sr-only">Done</span></span>{% endif %}
+        {{ step.name }}
+    </li>
+    {% endfor %}
+</ol>

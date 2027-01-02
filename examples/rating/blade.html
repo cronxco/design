@@ -1,0 +1,11 @@
+<fieldset>
+    <legend class="mb-1 text-sm font-medium">Your rating</legend>
+    <div class="flex items-center gap-3">
+        <div class="rating rating-lg">
+            @foreach (range(1, 5) as $star)
+                <input type="radio" wire:model.live="rating" value="{{ $star }}" class="mask mask-star-2 bg-primary" aria-label="{{ $star }} out of 5">
+            @endforeach
+        </div>
+        <output class="text-sm text-base-content/70">{{ $rating ? "{$rating} out of 5" : 'Not rated' }}</output>
+    </div>
+</fieldset>

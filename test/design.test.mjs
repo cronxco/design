@@ -22,6 +22,7 @@ test('text pairings reach 4.5:1', () => {
     ...['slate', 'slate-muted', 'highlight', 'main-value', ...inks].flatMap((t) => ['base-100', 'base-200', 'base-300', 'base-raised'].map((g) => [t, g])),
     ...['primary', 'secondary', 'accent', 'neutral', 'info', 'success', 'warning', 'error'].map((r) => [`${r}-content`, r]),
     ...domains.flatMap((d) => ['base-100', 'base-raised'].map((g) => [`domain-${d}-ink`, g])),
+    ...domains.map((d) => [`domain-${d}-content`, `domain-${d}`]),
     ...domains.flatMap((d) => ['slate', 'slate-muted'].map((t) => [t, `domain-${d}-wash`])),
   ]
   const low = pairs.flatMap(([f, b]) => modes.map((m) => [f, b, m, contrast(resolve(f, m), resolve(b, m))])).filter((x) => x[3] < 4.5)

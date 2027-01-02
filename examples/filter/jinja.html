@@ -1,0 +1,9 @@
+<form hx-get="{{ results_url }}" hx-target="#results" hx-trigger="change">
+    <fieldset>
+        <legend class="mb-2 text-sm font-medium">Show</legend>
+        <div class="filter gap-x-1 gap-y-2">
+            {% for domain in domains %}<input type="checkbox" name="domain" value="{{ domain.name }}" aria-label="{{ domain.label }}" class="btn filter-domain h-11" style="--fill: var(--domain-{{ domain.name }}); --on-fill: var(--domain-{{ domain.name }}-content); --ink: var(--domain-{{ domain.name }}-ink)" {{ 'checked' if domain.on }}>
+            {% endfor %}
+        </div>
+    </fieldset>
+</form>

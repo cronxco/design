@@ -37,6 +37,7 @@ export function webUse(n) {
   if (n.startsWith('generated-')) return 'surface-generated'
   if (inks.includes(n)) return `text-${n}`
   if (/^domain-\w+-ink$/.test(n)) return `text-${n}`
+  if (/^domain-\w+-content$/.test(n)) return `color: var(--${n}), on a solid var(--${n.replace('-content', '')})`
   if (n.endsWith('-wash')) return `style="--card-wash: var(--${n})" on a surface-card`
   if (n.startsWith('domain-')) return `text-${n} on an icon; bg-${n}/12 as a tint`
   if (roles.includes(n)) return n.endsWith('-content') ? `text-${n}` : `bg-${n}`

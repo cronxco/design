@@ -1,0 +1,8 @@
+{
+  "summary": "daisyUI's Countdown: a live timer, such as a rest between sets, with digits that roll.",
+  "rules": [
+    "10.2",
+    "9"
+  ],
+  "notes": "Start it with `countdown(element, end)` from `motion.js`, which sets `--value` each second and resolves at zero. The digits are in the interface font, because digits in Comfortaa differ in width and a rolling digit would be cut off. Use it when the seconds matter. Otherwise say the time left in words, as in the live slot. For any other number that changes, use `roll()`."
+}

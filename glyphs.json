@@ -110,6 +110,8 @@
     "explore": "compass",
     "chat": "comment",
     "notifications": "bell",
-    "share": "arrow-up-from-bracket"
+    "share": "arrow-up-from-bracket",
+    "play": "play",
+    "pause": "pause"
   }
 }

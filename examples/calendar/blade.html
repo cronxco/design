@@ -1,0 +1,8 @@
+<details class="dropdown" wire:ignore.self>
+    <summary class="btn btn-outline h-11"><x-icon name="fas.calendar" class="size-4" aria-hidden="true" />{{ $shown }}</summary>
+    <calendar-date class="cally dropdown-content z-40 mt-2 rounded-box bg-base-raised p-2 shadow-floating" value="{{ $date }}" max="{{ $latest }}" locale="en-GB" x-on:change="$wire.set('date', $event.target.value)">
+        <span slot="previous"><x-icon name="fas.chevron-left" class="size-4" aria-hidden="true" /></span>
+        <span slot="next"><x-icon name="fas.chevron-right" class="size-4" aria-hidden="true" /></span>
+        <calendar-month></calendar-month>
+    </calendar-date>
+</details>
