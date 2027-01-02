@@ -161,7 +161,7 @@ AI-generated content is always distinguishable from content by people or trusted
 | **Generated band** | Content in a reading flow, such as an article's summary and takeaways | The same gradient across the full width, with fine lines above and below |
 | **Wholly AI environment** | A place where everything is AI-written, such as a chat or a guided briefing | The AI icon at the top, in a contrasting colour, says who is writing. It doesn't use the generated surface |
 
-- The icon is always `fas.hexagon-nodes`, with the word "Summary" or "Flint", never the icon alone. Flint and all generated content share it. Never put it beside text a person wrote.
+- The icon is always `fas.hexagon-nodes`, with a short name beside it, never the icon alone. Each app chooses its own name, such as "Summary", "Flint" or "Sommelier Intelligence", and uses it throughout. All generated content shares the icon. Never put it beside text a person wrote.
 - **Only AI-generated content has a gradient.** Domain washes are flat, so the two can't be confused.
 - Text on the surface stays `base-content`, apart from highlights (3.3).
 - One generated surface for each card, and never one inside another. Inside a list of generated items, the card carries the surface and the rows stay plain. Keep section spacing between two bands.
@@ -310,6 +310,8 @@ Block and event kinds (domains are in [3.2](#32-domain-colours)):
 | Link | `fas.link` |
 | Flint, AI-generated content | `fas.hexagon-nodes` |
 | Photo | `fas.image` |
+| Wine | `fas.wine-glass` |
+| Wine bottle, cellar | `fas.wine-bottle` |
 
 Interface icons:
 
@@ -318,6 +320,8 @@ Interface icons:
 | Add, create | `fas.plus` |
 | Edit | `fas.pen` |
 | Delete | `fas.trash` |
+| Close, dismiss | `fas.xmark` |
+| Take a photo | `fas.camera` |
 | Search | `fas.magnifying-glass` |
 | Filter | `fas.filter` |
 | Settings | `fas.gear` |
