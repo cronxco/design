@@ -1,6 +1,6 @@
 {
   "name": "@cronxco/design",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "The Cronx Design Framework: design tokens, daisyUI themes, design rules and a read-only MCP server.",
   "license": "MIT",
   "type": "module",
