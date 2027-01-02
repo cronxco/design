@@ -1,0 +1,7 @@
+{
+  "summary": "daisyUI's Skeleton: the shape of a card while it loads for the first time.",
+  "rules": [
+    "10.5"
+  ],
+  "notes": "Match the size of the content to come, so nothing jumps. Only for the first load: a refresh keeps what is there. In Livewire, return it from `placeholder()` on a lazy component."
+}

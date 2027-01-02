@@ -1,0 +1,10 @@
+<div class="surface-card flex items-center justify-between gap-3 p-4">
+    <div>
+        <p class="text-xs font-semibold text-base-content/70">{{ label }}</p>
+        <p role="timer" class="text-[1.625rem] font-bold text-main-value" data-ends="{{ ends_at }}">
+            <span class="countdown"><span data-unit="m" style="--value: {{ minutes }}">{{ minutes }}</span></span>m
+            <span class="countdown"><span data-unit="s" style="--value: {{ seconds }}; --digits: 2">{{ seconds }}</span></span>s
+        </p>
+    </div>
+    <button type="button" class="btn btn-outline h-11" hx-post="{{ skip_url }}">Skip</button>
+</div>

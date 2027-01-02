@@ -1,0 +1,7 @@
+{
+  "summary": "daisyUI's Steps: where you are in a fixed run of steps, such as connecting a bank.",
+  "rules": [
+    "12.14"
+  ],
+  "notes": "For three to five steps that always run in the same order. Mark the current one with `aria-current=\"step\"`. For one amount of progress, use Progress. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+}

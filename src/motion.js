@@ -35,6 +35,28 @@ export function roll(el, text, ms = 500) {
   requestAnimationFrame(step)
 }
 
+/**
+ * Runs a daisyUI Countdown to a time, in elements marked data-unit="h", "m" and "s". Resolves at zero.
+ * It reads the clock each time, so a sleeping tab catches up. Returns early if the element leaves the page.
+ */
+export function countdown(el, end) {
+  const until = new Date(end).getTime()
+  return new Promise((resolve) => {
+    const tick = () => {
+      if (!el.isConnected) return resolve(false)
+      const left = Math.max(0, Math.ceil((until - Date.now()) / 1000))
+      const parts = { h: Math.floor(left / 3600), m: Math.floor(left / 60) % 60, s: left % 60 }
+      for (const unit of el.querySelectorAll('[data-unit]')) {
+        const n = parts[unit.dataset.unit]
+        unit.style.setProperty('--value', n)
+        unit.textContent = n
+      }
+      left ? setTimeout(tick, 1000 - ((Date.now() - until) % 1000 + 1000) % 1000) : resolve(true)
+    }
+    tick()
+  })
+}
+
 /** A short burst of sparks around an element, for a rare achievement. Not for everyday actions. */
 export function celebrate(el, count = 14) {
   if (still()) return

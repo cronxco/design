@@ -1,0 +1,5 @@
+<div class="alert alert-soft alert-{{ tone }}" role="{{ 'alert' if tone == 'error' else 'status' }}">
+    {{ icon(glyph, 'size-5 shrink-0') }}
+    <span>{{ message }}</span>
+    {% if action_url %}<a href="{{ action_url }}" class="btn btn-sm">{{ action_label }}</a>{% endif %}
+</div>

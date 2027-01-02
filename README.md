@@ -18,7 +18,9 @@ The Cronx Design Framework: tokens, daisyUI themes, icon names, component exampl
 
 **Apps that load daisyUI from a CDN**: load `dist/cdn.css` after daisyUI, at a pinned version. It is plain CSS and defines its own classes for the domain colours, card surface and shadows.
 
-**Motion**: `@cronxco/design/motion.js` is a small script with no dependencies. `enter()` lets cards rise and charts draw the first time a screen opens, `roll(element, text)` rolls a number to its new value, and `celebrate(element)` marks a rare achievement. All three stay still under Reduce Motion.
+**Motion**: `@cronxco/design/motion.js` is a small script with no dependencies. `enter()` lets cards rise and charts draw the first time a screen opens, `roll(element, text)` rolls a number to its new value, `countdown(element, end)` runs a daisyUI Countdown, and `celebrate(element)` marks a rare achievement. Under Reduce Motion nothing travels, and numbers simply change.
+
+**Calendar**: daisyUI styles the calendar but doesn't run it. Apps that use the `calendar` example also need `npm i cally` and `import 'cally'`.
 
 **iOS**: add this repository as a Swift package and `import CronxDesign`. Names are prefixed (`CronxColor`, `CronxPalette`, `CronxSpacing`, `CronxRadius`, `CronxDepth`, `CronxGlyph`), so they can sit beside SparkUI's during the move.
 

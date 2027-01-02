@@ -1,0 +1,9 @@
+{
+  "summary": "daisyUI's Modal: asks before something is lost for good, naming what goes and what stays.",
+  "rules": [
+    "12.13",
+    "5.3",
+    "10.1"
+  ],
+  "notes": "The button repeats the verb, never \"OK\" or \"Yes\". The safe choice has focus first, and Escape closes it. If it can be undone, skip the question and show a toast with Undo. Jinja: add your CSRF field to the delete form."
+}

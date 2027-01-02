@@ -1,0 +1,9 @@
+<div class="flex gap-2">
+    @foreach ($actions as $action)
+        <div class="tooltip" data-tip="{{ $action['label'] }}">
+            <button type="button" class="btn btn-ghost btn-square size-11" aria-label="{{ $action['label'] }}" wire:click="{{ $action['method'] }}">
+                <x-icon :name="$action['icon']" class="size-5" aria-hidden="true" />
+            </button>
+        </div>
+    @endforeach
+</div>

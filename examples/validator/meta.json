@@ -1,0 +1,8 @@
+{
+  "summary": "daisyUI's Validator and Fieldset: an error under the field that caused it, and a group of related choices.",
+  "rules": [
+    "12.5",
+    "11"
+  ],
+  "notes": "Say how to fix it. Set `aria-invalid=\"true\"` for errors the server finds, so they look the same as errors the browser finds. The package stops Validator turning correct fields green. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+}

@@ -1,0 +1,4 @@
+<div x-data="{ value: @entangle('radius') }">
+    <div class="flex items-baseline justify-between gap-3 text-sm"><label for="radius" class="font-medium">{{ $label }}</label><output for="radius" x-text="value + '{{ $unit }}'"></output></div>
+    <input id="radius" type="range" min="{{ $min }}" max="{{ $max }}" step="{{ $step }}" x-model="value" class="range range-primary mt-2 w-full">
+</div>

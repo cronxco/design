@@ -1,0 +1,8 @@
+{
+  "summary": "daisyUI's Tooltip: the name of a button that only has an icon.",
+  "rules": [
+    "12.13",
+    "11"
+  ],
+  "notes": "One or two words, the same as the `aria-label`. Never the only place a fact appears, because touch screens don't show it. A reference card anchor opens a peek instead. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+}

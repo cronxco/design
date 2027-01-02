@@ -1,0 +1,21 @@
+<div class="space-y-3">
+    <div class="surface-card overflow-x-auto p-2">
+        <table class="table table-zebra" aria-label="{{ $label }}">
+            <thead><tr><th scope="col">Payment</th><th scope="col">Date</th><th scope="col" class="text-end">Amount</th></tr></thead>
+            <tbody>
+                @foreach ($payments as $payment)
+                    <tr wire:key="{{ $payment->id }}">
+                        <td><p class="font-medium">{{ $payment->title }}</p><p class="text-base-content/70">{{ $payment->category }}</p></td>
+                        <td class="whitespace-nowrap">{{ $payment->date }}</td>
+                        <td class="text-end font-medium">{{ $payment->amount }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+    <nav class="flex items-center justify-between gap-2" aria-label="Pages of {{ $label }}">
+        <button type="button" class="btn btn-outline h-11" wire:click="previousPage" @disabled($payments->onFirstPage())>Previous</button>
+        <span class="text-sm text-base-content/70">{{ $payments->firstItem() }} to {{ $payments->lastItem() }} of {{ $payments->total() }}</span>
+        <button type="button" class="btn btn-outline h-11" wire:click="nextPage" @disabled(! $payments->hasMorePages())>Next</button>
+    </nav>
+</div>

@@ -1,0 +1,13 @@
+<ol class="timeline timeline-vertical timeline-compact timeline-snap-icon">
+    @foreach ($history as $entry)
+        <li>
+            @unless ($loop->first)<hr class="w-px! bg-current/25!">@endunless
+            <div class="timeline-middle py-1 text-base-content/70"><x-icon :name="$entry['icon']" class="size-3.5" aria-hidden="true" /></div>
+            <div class="timeline-end mb-4 ms-3 mt-0.5">
+                <p class="text-sm font-medium">{{ $entry['text'] }}</p>
+                <time datetime="{{ $entry['isoTime'] }}" class="text-xs text-base-content/70">{{ $entry['time'] }}</time>
+            </div>
+            @unless ($loop->last)<hr class="w-px! bg-current/25!">@endunless
+        </li>
+    @endforeach
+</ol>

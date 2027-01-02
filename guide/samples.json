@@ -19,7 +19,9 @@
         "stat",
         "radial-progress",
         "list",
-        "reference-card"
+        "reference-card",
+        "table",
+        "timeline"
       ]
     },
     {
@@ -29,7 +31,8 @@
       "items": [
         "hero-generated",
         "generated-surface",
-        "generated-band"
+        "generated-band",
+        "chat-bubble"
       ]
     },
     {
@@ -39,18 +42,39 @@
       "items": [
         "status",
         "badge",
+        "alert",
         "toast",
-        "empty-state"
+        "modal",
+        "skeleton",
+        "empty-state",
+        "countdown"
       ]
     },
     {
       "id": "pages",
-      "title": "Page parts and input",
-      "intro": "One primary action on a page, and a visible label on every control.",
+      "title": "Page parts",
+      "intro": "One primary action on a page, and a name for every control.",
       "items": [
         "page-header",
         "filter-bar",
-        "form"
+        "filter",
+        "tooltip",
+        "swap"
+      ]
+    },
+    {
+      "id": "forms",
+      "title": "Forms and input",
+      "intro": "A visible label on every field, and an error beside the field that caused it.",
+      "items": [
+        "form",
+        "validator",
+        "calendar",
+        "check-in-scale",
+        "rating",
+        "range",
+        "file-input",
+        "steps"
       ]
     },
     {
@@ -709,6 +733,311 @@
         {
           "message": "Bookmark deleted",
           "undo_url": "#"
+        }
+      ]
+    },
+    "validator": {
+      "data": [
+        {
+          "budget": "-40",
+          "error": "Enter an amount above £0.",
+          "warn": "80",
+          "choices": [
+            {
+              "value": "80",
+              "label": "When 80% is spent",
+              "help": "Leaves time to change something."
+            },
+            {
+              "value": "100",
+              "label": "Only when it runs out",
+              "help": "One message, at the end."
+            }
+          ]
+        }
+      ]
+    },
+    "alert": {
+      "wrap": "space-y-3",
+      "data": [
+        {
+          "tone": "error",
+          "glyph": "circle-xmark",
+          "message": "Your bank stopped syncing on Tuesday.",
+          "action_url": "#",
+          "action_label": "Reconnect"
+        },
+        {
+          "tone": "warning",
+          "glyph": "triangle-exclamation",
+          "message": "Two payments have no category.",
+          "action_url": "#",
+          "action_label": "Review"
+        },
+        {
+          "tone": "info",
+          "glyph": "circle-info",
+          "message": "Last night's sleep is still arriving."
+        }
+      ]
+    },
+    "modal": {
+      "data": [
+        {
+          "consequence": "The payment stays. Only the receipt and its 14 items go.",
+          "delete_url": "#"
+        }
+      ]
+    },
+    "skeleton": {
+      "wrap": "grid gap-3 sm:grid-cols-2",
+      "data": [
+        {
+          "subject": "sleep"
+        },
+        {
+          "subject": "spending"
+        }
+      ]
+    },
+    "tooltip": {
+      "wrap": "pt-8 [&_.tooltip:first-child]:before:opacity-100! [&_.tooltip:first-child]:after:opacity-100!",
+      "data": [
+        {
+          "actions": [
+            {
+              "label": "Details",
+              "glyph": "sliders"
+            },
+            {
+              "label": "Share",
+              "glyph": "arrow-up-from-bracket"
+            },
+            {
+              "label": "More",
+              "glyph": "ellipsis-vertical"
+            }
+          ]
+        }
+      ]
+    },
+    "table": {
+      "data": [
+        {
+          "label": "Payments",
+          "rows": [
+            {
+              "title": "Supermarket",
+              "detail": "Groceries",
+              "date": "Today",
+              "amount": "£24.80"
+            },
+            {
+              "title": "Train",
+              "detail": "Transport",
+              "date": "Yesterday",
+              "amount": "£8.10"
+            },
+            {
+              "title": "Coffee",
+              "detail": "Eating out",
+              "date": "Yesterday",
+              "amount": "£3.40"
+            }
+          ],
+          "first": 1,
+          "last": 3,
+          "total": 48,
+          "next_url": "#"
+        }
+      ]
+    },
+    "timeline": {
+      "data": [
+        {
+          "history": [
+            {
+              "glyph": "hexagon-nodes",
+              "text": "Flint added the tag \"Travel\"",
+              "iso_time": "2027-01-02T09:12",
+              "time": "Today, 09:12"
+            },
+            {
+              "glyph": "link",
+              "text": "Matched to a receipt",
+              "iso_time": "2027-01-01T18:40",
+              "time": "Yesterday, 18:40"
+            },
+            {
+              "glyph": "plus",
+              "text": "Arrived from your bank",
+              "iso_time": "2027-01-01T18:37",
+              "time": "Yesterday, 18:37"
+            }
+          ]
+        }
+      ]
+    },
+    "filter": {
+      "data": [
+        {
+          "results_url": "#",
+          "domains": [
+            {
+              "name": "health",
+              "label": "Health",
+              "on": true
+            },
+            {
+              "name": "activity",
+              "label": "Activity",
+              "on": false
+            },
+            {
+              "name": "money",
+              "label": "Money",
+              "on": true
+            },
+            {
+              "name": "media",
+              "label": "Media",
+              "on": false
+            },
+            {
+              "name": "knowledge",
+              "label": "Knowledge",
+              "on": false
+            },
+            {
+              "name": "online",
+              "label": "Online",
+              "on": true
+            }
+          ]
+        }
+      ]
+    },
+    "check-in-scale": {
+      "data": [
+        {
+          "question": "How's your head?",
+          "name": "mental",
+          "score": 4,
+          "choices": [
+            {
+              "face": "😭",
+              "label": "Awful"
+            },
+            {
+              "face": "🥹",
+              "label": "Sad"
+            },
+            {
+              "face": "😕",
+              "label": "Meh"
+            },
+            {
+              "face": "😊",
+              "label": "Happy"
+            },
+            {
+              "face": "😄",
+              "label": "Great"
+            }
+          ]
+        }
+      ]
+    },
+    "rating": {
+      "data": [
+        {
+          "rating": 4
+        }
+      ]
+    },
+    "file-input": {
+      "data": [
+        {
+          "limit": "10MB"
+        }
+      ]
+    },
+    "range": {
+      "data": [
+        {
+          "label": "Radius",
+          "value": 150,
+          "unit": "m",
+          "min": 50,
+          "max": 500,
+          "step": 10
+        }
+      ]
+    },
+    "calendar": {
+      "wrap": "min-h-96",
+      "data": [
+        {
+          "shown": "Sat 2 Jan",
+          "date": "2027-01-02",
+          "latest": "2027-01-02",
+          "day_url": "#"
+        }
+      ]
+    },
+    "steps": {
+      "data": [
+        {
+          "label": "Connect your bank",
+          "steps": [
+            {
+              "name": "Choose",
+              "done": true
+            },
+            {
+              "name": "Sign in",
+              "current": true
+            },
+            {
+              "name": "Check",
+              "current": false
+            }
+          ]
+        }
+      ]
+    },
+    "chat-bubble": {
+      "data": [
+        {
+          "question": "Did I spend more than usual this week?",
+          "answer_html": "<p>A little less. You have <span class=\"font-semibold text-highlight\">spent £142</span>, and most weeks are nearer £150.</p>"
+        }
+      ]
+    },
+    "countdown": {
+      "data": [
+        {
+          "label": "Rest between sets",
+          "minutes": 1,
+          "seconds": "05",
+          "ends_at": "",
+          "skip_url": "#"
+        }
+      ]
+    },
+    "swap": {
+      "wrap": "flex gap-2",
+      "data": [
+        {
+          "label": "Play the briefing",
+          "glyph_on": "pause",
+          "glyph_off": "play"
+        },
+        {
+          "label": "Play the briefing",
+          "glyph_on": "pause",
+          "glyph_off": "play",
+          "on": true
         }
       ]
     }

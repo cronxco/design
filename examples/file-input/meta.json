@@ -1,0 +1,7 @@
+{
+  "summary": "daisyUI's File input, with a label above it and the limits below.",
+  "rules": [
+    "12.5"
+  ],
+  "notes": "Say which files it takes and how large they can be before someone chooses one. The form needs `enctype=\"multipart/form-data\"`."
+}

@@ -1,0 +1,6 @@
+<div class="flex gap-2">
+    {% for action in actions %}<div class="tooltip" data-tip="{{ action.label }}">
+        <button type="button" class="btn btn-ghost btn-square size-11" aria-label="{{ action.label }}">{{ icon(action.glyph, 'size-5') }}</button>
+    </div>
+    {% endfor %}
+</div>

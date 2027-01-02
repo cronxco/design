@@ -1,0 +1,12 @@
+<ol class="timeline timeline-vertical timeline-compact timeline-snap-icon">
+    {% for entry in history %}<li>
+        {% if not loop.first %}<hr class="w-px! bg-current/25!">{% endif %}
+        <div class="timeline-middle py-1 text-base-content/70">{{ icon(entry.glyph, 'size-3.5') }}</div>
+        <div class="timeline-end mb-4 ms-3 mt-0.5">
+            <p class="text-sm font-medium">{{ entry.text }}</p>
+            <time datetime="{{ entry.iso_time }}" class="text-xs text-base-content/70">{{ entry.time }}</time>
+        </div>
+        {% if not loop.last %}<hr class="w-px! bg-current/25!">{% endif %}
+    </li>
+    {% endfor %}
+</ol>

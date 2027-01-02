@@ -1,6 +1,6 @@
 {
   "name": "@cronxco/design",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "The Cronx Design Framework: design tokens, daisyUI themes, design rules and a read-only MCP server.",
   "license": "MIT",
   "type": "module",
@@ -51,6 +51,7 @@
     "@fortawesome/fontawesome-free": "6.7.2",
     "@modelcontextprotocol/sdk": "^1.32.3",
     "@tailwindcss/cli": "^4.3.3",
+    "cally": "^0.10.1",
     "daisyui": "^5.8.3",
     "esbuild": "^0.28.2",
     "marked": "^18.4.5",

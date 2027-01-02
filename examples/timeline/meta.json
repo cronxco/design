@@ -1,0 +1,8 @@
+{
+  "summary": "daisyUI's Timeline: what happened to one record, newest first, in its details drawer.",
+  "rules": [
+    "12.2",
+    "3.5"
+  ],
+  "notes": "Icons are neutral, and hexagon-nodes marks what Flint did. Not for a day's events: those are rows or cards. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+}

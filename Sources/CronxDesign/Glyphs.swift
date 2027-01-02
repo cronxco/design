@@ -106,6 +106,8 @@ public enum CronxGlyph: String, CaseIterable, Sendable {
     case chat
     case notifications
     case share
+    case play
+    case pause
 
     /// The Font Awesome icon name, without its style prefix.
     public var fontAwesomeName: String {
@@ -215,6 +217,8 @@ public enum CronxGlyph: String, CaseIterable, Sendable {
         case .chat: "comment"
         case .notifications: "bell"
         case .share: "arrow-up-from-bracket"
+        case .play: "play"
+        case .pause: "pause"
         }
     }
 }

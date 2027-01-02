@@ -1,0 +1,5 @@
+<div>
+    <label for="receipt" class="text-sm font-medium">Receipt</label>
+    <input id="receipt" type="file" accept="image/*,.pdf" wire:model="receipt" class="file-input mt-1 h-11 w-full" aria-describedby="receipt-help">
+    <p id="receipt-help" class="mt-1 text-xs text-base-content/70">A photo or PDF, up to {{ $limit }}. <span wire:loading wire:target="receipt">Uploading</span></p>
+</div>

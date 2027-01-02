@@ -274,6 +274,23 @@ public enum CronxColor {
         light: Color(.sRGB, red: 0.5216, green: 0.2510, blue: 0.3765, opacity: 1),
         dark: Color(.sRGB, red: 0.8235, green: 0.6706, blue: 0.7333, opacity: 1)
     )
+    /// Text on a solid health fill, such as a chosen domain filter.
+    public static let domainHealthContent = Color(.sRGB, red: 0.0039, green: 0.0863, blue: 0.1529, opacity: 1)
+    /// Text on a solid activity fill, such as a chosen domain filter.
+    public static let domainActivityContent = Color(.sRGB, red: 0.0039, green: 0.0863, blue: 0.1529, opacity: 1)
+    /// Text on a solid money fill, such as a chosen domain filter.
+    public static let domainMoneyContent = Color(.sRGB, red: 0.0039, green: 0.0863, blue: 0.1529, opacity: 1)
+    /// Text on a solid media fill, such as a chosen domain filter.
+    public static let domainMediaContent = Color(.sRGB, red: 0.0039, green: 0.0863, blue: 0.1529, opacity: 1)
+    /// Text on a solid knowledge fill, such as a chosen domain filter.
+    public static let domainKnowledgeContent = Color(.sRGB, red: 0.0039, green: 0.0863, blue: 0.1529, opacity: 1)
+    /// Text on a solid online fill, such as a chosen domain filter.
+    public static let domainOnlineContent = adaptive(
+        light: Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 1),
+        dark: Color(.sRGB, red: 0.0039, green: 0.0863, blue: 0.1529, opacity: 1)
+    )
+    /// Text on a solid anomaly fill, such as a chosen domain filter.
+    public static let domainAnomalyContent = Color(.sRGB, red: 0.0039, green: 0.0863, blue: 0.1529, opacity: 1)
     /// The flat background of a card that belongs to health. On it, the main value uses the text colour.
     public static let domainHealthWash = adaptive(
         light: Color(.sRGB, red: 0.9255, green: 0.9608, blue: 0.9451, opacity: 1),

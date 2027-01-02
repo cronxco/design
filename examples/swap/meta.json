@@ -1,0 +1,8 @@
+{
+  "summary": "daisyUI's Swap: one icon button that turns something on and off, such as play and pause.",
+  "rules": [
+    "10.2",
+    "6"
+  ],
+  "notes": "The label names what it turns on, and the checkbox says whether it is on. For a setting with a description, use a toggle. Jinja: `icon(name, classes)` is a helper each app supplies; it returns an inline Font Awesome Solid SVG with aria-hidden."
+}

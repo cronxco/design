@@ -1,0 +1,8 @@
+{
+  "summary": "daisyUI's Filter for domains: every domain stays in view, and several can be on at once.",
+  "rules": [
+    "12.4",
+    "3.2"
+  ],
+  "notes": "Use checkboxes. daisyUI hides the other choices when they are radios, which suits one choice from a few, such as a status."
+}

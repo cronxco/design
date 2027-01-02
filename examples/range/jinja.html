@@ -1,0 +1,4 @@
+<div>
+    <div class="flex items-baseline justify-between gap-3 text-sm"><label for="radius" class="font-medium">{{ label }}</label><output for="radius">{{ value }}{{ unit }}</output></div>
+    <input id="radius" name="radius" type="range" min="{{ min }}" max="{{ max }}" step="{{ step }}" value="{{ value }}" class="range range-primary mt-2 w-full" oninput="this.parentElement.querySelector('output').value = this.value + '{{ unit }}'">
+</div>

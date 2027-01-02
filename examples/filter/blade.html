@@ -1,0 +1,8 @@
+<fieldset>
+    <legend class="mb-2 text-sm font-medium">Show</legend>
+    <div class="filter gap-x-1 gap-y-2">
+        @foreach ($domains as $domain)
+            <input type="checkbox" wire:model.live="selected" value="{{ $domain['name'] }}" aria-label="{{ $domain['label'] }}" class="btn filter-domain h-11" style="--fill: var(--domain-{{ $domain['name'] }}); --on-fill: var(--domain-{{ $domain['name'] }}-content); --ink: var(--domain-{{ $domain['name'] }}-ink)">
+        @endforeach
+    </div>
+</fieldset>

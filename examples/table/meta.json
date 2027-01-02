@@ -1,0 +1,8 @@
+{
+  "summary": "daisyUI's Table on a card, with Previous and Next under it.",
+  "rules": [
+    "12.6",
+    "9"
+  ],
+  "notes": "Main fact first, with its detail underneath. Numbers line up on the right. Name what the table holds in its `aria-label`."
+}

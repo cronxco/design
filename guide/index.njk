@@ -125,7 +125,7 @@
 {% block script %}  // Previews are live, but they lead nowhere.
   for (const p of document.querySelectorAll('.preview')) {
     p.addEventListener('click', (e) => { if (e.target.closest('a')) e.preventDefault() })
-    p.addEventListener('submit', (e) => e.preventDefault())
+    p.addEventListener('submit', (e) => { if (e.target.method !== 'dialog') e.preventDefault(); e.target.closest('dialog')?.close() })
   }
   for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('click', async () => {
     const code = b.parentElement.querySelector('code')
@@ -135,4 +135,6 @@
   const box = document.getElementById('glyph-search'), items = [...document.querySelectorAll('#glyph-list li')]
   const find = () => { const q = box.value.trim().toLowerCase(); let n = 0; for (const i of items) { const ok = i.dataset.find.includes(q); i.hidden = !ok; i.style.display = ok ? '' : 'none'; n += ok } document.getElementById('glyph-none').hidden = n > 0 }
   box.addEventListener('input', find)
+{% endblock %}
+{% block live %}<script>@@SCRIPT@@</script>
 {% endblock %}
